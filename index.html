@@ -166,12 +166,13 @@ section{position:relative}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px;opacity:0;animation:fadeUp .9s .6s ease forwards}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 /* Pantalla de salidas (split-flap) */
-.board{display:inline-flex;flex-direction:column;gap:10px;padding:16px 18px;border-radius:16px;background:rgba(10,14,23,.75);border:1px solid var(--line2);max-width:100%;opacity:0;animation:fadeUp .9s .75s ease forwards}
+.board{display:flex;width:100%;max-width:600px;flex-direction:column;gap:10px;padding:16px 18px;border-radius:16px;background:rgba(10,14,23,.75);border:1px solid var(--line2);max-width:100%;opacity:0;animation:fadeUp .9s .75s ease forwards}
 .board-top{display:flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .board-top .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(45,212,191,.6);animation:ping 2s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(45,212,191,.6)}80%,100%{box-shadow:0 0 0 10px rgba(45,212,191,0)}}
-.board-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.flap{display:flex;gap:3px;min-height:38px}
+.board-row{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.flap{display:flex;flex-wrap:wrap;column-gap:12px;row-gap:6px;min-height:34px;max-width:100%}
+.flap .word{display:flex;gap:3px}
 .flap .ch{width:22px;height:34px;border-radius:5px;background:linear-gradient(#1b2438 50%,#141c2e 50%);display:grid;place-items:center;font-family:var(--font-h);font-weight:700;font-size:1.05rem;color:var(--go2);position:relative;box-shadow:inset 0 -1px 0 rgba(0,0,0,.4)}
 .flap .ch::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.55)}
 .flap .ch.sp{background:transparent;box-shadow:none;width:10px}
@@ -213,7 +214,7 @@ section{position:relative}
 .chip-soft small{color:var(--muted)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @media (min-width:980px){.hero-inner{grid-template-columns:1.08fr .92fr}.hero-visual{margin:0}}
-@media (max-width:520px){.chip-soft{right:0;top:-6px}.flap .ch{width:19px;height:30px;font-size:.92rem}}
+@media (max-width:520px){.chip-soft{right:0;top:-6px}.flap{min-height:66px;align-content:flex-start}.flap .ch{width:18px;height:30px;font-size:.9rem}}
 
 /* Marquesina de destinos */
 .marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:18px 0}
@@ -1383,32 +1384,35 @@ if (!reduce && window.matchMedia('(pointer:fine)').matches){
   });
 }
 const DESTINOS = [
-  ['EL EDEN','Camping El Edén · Isla de Maipo'],['CAJON MAIPO','Cajón del Maipo'],['VALPARAISO','Valparaíso y Viña del Mar'],
-  ['TORRES PAINE','Torres del Paine · Patagonia'],['SAN PEDRO','San Pedro de Atacama'],['MENDOZA','Mendoza · Argentina'],['COLCHAGUA','Valle de Colchagua']
+  ['CAMPING EL EDÉN','Isla de Maipo'],['CAJÓN DEL MAIPO','Región Metropolitana'],['VALPARAÍSO','Región de Valparaíso'],
+  ['TORRES DEL PAINE','Patagonia'],['SAN PEDRO DE ATACAMA','Norte de Chile'],['VALLE DE COLCHAGUA','Ruta del vino'],
+  ['PUCÓN','Región de La Araucanía'],['VALLE DEL ELQUI','Región de Coquimbo'],['MENDOZA','Argentina']
 ];
 const flap = $('#flap'), flapTag = $('#flapTag');
-const LARGO = 12, ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-const celdas = [];
-for (let i = 0; i < LARGO; i++){ const s = document.createElement('span'); s.className = 'ch sp'; s.textContent = ''; flap.appendChild(s); celdas.push(s); }
+const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+// Cada palabra va en su propio bloque: si el nombre no cabe en una línea, baja completa a la siguiente
 function pintar(texto){
-  const t = texto.padEnd(LARGO,' ').slice(0, LARGO);
-  celdas.forEach((c, i) => {
-    const fin = t[i];
-    const apagar = fin === ' ';
-    if (reduce){ c.textContent = apagar ? '' : fin; c.classList.toggle('sp', apagar); return; }
-    let vueltas = apagar ? 0 : 3 + Math.floor(Math.random() * 5);
-    c.classList.toggle('sp', apagar && !c.textContent);
-    const tick = () => {
-      if (vueltas <= 0){ c.textContent = apagar ? '' : fin; c.classList.toggle('sp', apagar); c.classList.remove('flip'); void c.offsetWidth; c.classList.add('flip'); return; }
-      c.classList.remove('sp');
+  flap.innerHTML = '';
+  let n = 0;
+  texto.split(' ').forEach(palabra => {
+    const w = document.createElement('span'); w.className = 'word';
+    for (const fin of palabra){
+      const c = document.createElement('span'); c.className = 'ch'; w.appendChild(c);
+      const i = n++;
+      if (reduce){ c.textContent = fin; continue; }
+      let vueltas = 3 + Math.floor(Math.random() * 5);
       c.textContent = ABC[Math.floor(Math.random() * ABC.length)];
-      c.classList.remove('flip'); void c.offsetWidth; c.classList.add('flip');
-      vueltas--; setTimeout(tick, 55 + i * 4);
-    };
-    setTimeout(tick, i * 30);
+      const tick = () => {
+        c.classList.remove('flip'); void c.offsetWidth; c.classList.add('flip');
+        if (vueltas <= 0){ c.textContent = fin; return; }
+        c.textContent = ABC[Math.floor(Math.random() * ABC.length)];
+        vueltas--; setTimeout(tick, 55 + i * 3);
+      };
+      setTimeout(tick, i * 25);
+    }
+    flap.appendChild(w);
   });
 }
-// En pantallas angostas se recorta la pantalla para no desbordar
 let di = 0;
 function siguiente(){
   const [n, tag] = DESTINOS[di % DESTINOS.length];
