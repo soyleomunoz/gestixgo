@@ -1,0 +1,94 @@
+{
+  "site": "https://soyleomunoz.github.io/gestixgo",
+  "nombre": "GestixGo",
+  "lang": "es-CL",
+  "favicon": "favicon.svg",
+  "firma": "GestixGo · Transporte y turismo",
+  "autor": {
+    "@type": "Organization",
+    "name": "GestixGo",
+    "url": "https://soyleomunoz.github.io/gestixgo/"
+  },
+  "ancla_blog": "#blog",
+  "logo_html": "Gestix<span style=\"color:#FF6B1A\">Go</span>",
+  "nav": [
+    [
+      "Servicios",
+      "#servicios"
+    ],
+    [
+      "Destinos",
+      "#destinos"
+    ],
+    [
+      "Blog",
+      "#blog"
+    ],
+    [
+      "Contacto",
+      "#contacto"
+    ]
+  ],
+  "cta": {
+    "titulo": "¿Planeas un viaje o un traslado?",
+    "texto": "Cuéntanos el destino, la fecha y los pasajeros, y te enviamos la cotización por WhatsApp.",
+    "boton": "Cotizar por WhatsApp",
+    "url": "https://wa.me/56975233425?text=Hola%20GestixGo%2C%20le%C3%AD%20su%20blog%20y%20quiero%20cotizar%20un%20servicio%20de%20transporte.",
+    "boton_corto": "WhatsApp"
+  },
+  "creditos_html": "GestixGo, transporte y turismo · Base en Santiago, Chile · Desarrollado por <a href=\"https://gestixpro.cl/\">GestixPro</a>",
+  "fuentes_html": "<style id=\"local-fonts\">\n/* Tipografías alojadas en el sitio (Fontsource, licencia OFL) */\n@font-face{font-family:\"Syne\";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/syne-latin-400-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"Syne\";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/syne-latin-600-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"Syne\";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/syne-latin-700-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"Syne\";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/syne-latin-800-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"DM Sans\";font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/dm-sans-latin-300-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"DM Sans\";font-style:italic;font-weight:300;font-display:swap;src:url(assets/fonts/dm-sans-latin-300-italic.woff2) format(\"woff2\")}\n@font-face{font-family:\"DM Sans\";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/dm-sans-latin-400-normal.woff2) format(\"woff2\")}\n@font-face{font-family:\"DM Sans\";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/dm-sans-latin-500-normal.woff2) format(\"woff2\")}\n</style>\n<script>/* Sin menú contextual (clic derecho o botón secundario, diestros y zurdos) ni arrastre de imágenes */document.addEventListener('contextmenu',function(e){e.preventDefault()},{capture:true});document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()},{capture:true});</script><style>img{-webkit-user-drag:none;-webkit-touch-callout:none}</style>",
+  "tema": {
+    "fondo": "#070B14",
+    "fondo2": "#111929",
+    "texto": "#E7ECF5",
+    "suave": "#9AA6BD",
+    "acento": "#FF6B1A",
+    "acento2": "#FFB020",
+    "borde": "rgba(255,255,255,0.09)",
+    "titulos": "#F7F9FC",
+    "boton_texto": "#0A0E17",
+    "fuente_titulos": "'Syne',sans-serif",
+    "fuente_texto": "'DM Sans',sans-serif",
+    "h1_min": "1.6rem",
+    "h1_max": "2.15rem"
+  },
+  "og_home": {
+    "imagen": null,
+    "kicker": "Transporte y turismo · Santiago",
+    "titulo": "Te llevamos donde el viaje empieza"
+  },
+  "fuente": {
+    "literal": "ARTICLES",
+    "formato": "html",
+    "campos": {
+      "slug": "slug",
+      "titulo": "title",
+      "resumen": "resumen",
+      "categoria": "cat",
+      "fecha": "fecha",
+      "lectura": "lectura",
+      "portada": "cover",
+      "cuerpo": "html",
+      "portada_alt": ""
+    }
+  },
+  "llms": {
+    "resumen": "GestixGo es una empresa de transporte con base en Santiago de Chile que ofrece turismo, traslado de pasajeros, transporte de personal y encomiendas, además de viajes especiales dentro de Chile (por ejemplo Camping El Edén en Isla de Maipo, Cajón del Maipo, Valparaíso, Torres del Paine) y fuera de Chile (por ejemplo Mendoza, Argentina). Opera con un software de gestión de transporte propio desarrollado por GestixPro, que próximamente estará disponible para otras empresas con un plan de prueba. Forma parte de la familia Gestix junto a GestixPro (agencia digital) y GestixHome (corredora de propiedades).",
+    "datos": [
+      "Base de operaciones: Santiago, Chile",
+      "Contacto: WhatsApp +56 9 7523 3425",
+      "Cliente principal: Camping El Edén, Isla de Maipo (https://campingeleden.cl/)",
+      "Busca conductores con vehículo propio",
+      "Empresa hermana: GestixPro (https://gestixpro.cl/)"
+    ],
+    "paginas": [
+      [
+        "Inicio",
+        "",
+        "servicios, destinos, Camping El Edén, software de gestión, conductores, blog, preguntas frecuentes y contacto"
+      ]
+    ],
+    "titulo_blog": "Blog de transporte y turismo"
+  }
+}

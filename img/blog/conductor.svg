@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070B14"/><stop offset="1" stop-color="#1A2240"/></linearGradient>
+<linearGradient id="go" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B1A"/><stop offset="1" stop-color="#FFB020"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFB020" stop-opacity=".95"/><stop offset=".6" stop-color="#FF6B1A" stop-opacity=".35"/><stop offset="1" stop-color="#FF6B1A" stop-opacity="0"/></radialGradient>
+<pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern></defs>
+<rect width="1200" height="630" fill="url(#sky)"/><rect width="1200" height="630" fill="url(#g)"/><circle cx="900" cy="250" r="220" fill="url(#sun)" opacity=".7"/>
+<path d="M0 630 L520 330 L680 330 L1200 630Z" fill="#141C33"/>
+<path d="M600 345 L600 630" stroke="#FFB020" stroke-width="10" stroke-dasharray="40 34"/>
+<g transform="translate(600 470)"><rect x="-190" y="-80" width="380" height="120" rx="34" fill="url(#go)"/><path d="M-130 -80 L-90 -150 H90 L130 -80Z" fill="#FF8A3D"/><path d="M-100 -88 L-70 -138 H-8 V-88Z M8 -88 V-138 H70 L100 -88Z" fill="#0D1322" opacity=".85"/>
+<circle cx="-110" cy="40" r="36" fill="#0A0E17"/><circle cx="110" cy="40" r="36" fill="#0A0E17"/><circle cx="-110" cy="40" r="14" fill="#9AA6BD"/><circle cx="110" cy="40" r="14" fill="#9AA6BD"/>
+<rect x="-176" y="-50" width="40" height="18" rx="9" fill="#FFF3D6"/><rect x="136" y="-50" width="40" height="18" rx="9" fill="#FFF3D6"/></g>
+<g transform="translate(170 170)"><rect width="250" height="150" rx="20" fill="#18223A" stroke="#FF6B1A" stroke-opacity=".5" stroke-width="2"/><rect x="24" y="28" width="70" height="90" rx="10" fill="#26304F"/><circle cx="59" cy="58" r="16" fill="#9AA6BD"/><path d="M33 108c4-18 48-18 52 0" fill="#9AA6BD"/>
+<rect x="112" y="36" width="110" height="14" rx="7" fill="#FFB020"/><rect x="112" y="64" width="90" height="10" rx="5" fill="#9AA6BD" opacity=".6"/><rect x="112" y="86" width="100" height="10" rx="5" fill="#9AA6BD" opacity=".6"/><text x="112" y="124" font-family="Arial" font-weight="700" font-size="22" fill="#F7F9FC">A2</text></g></svg>

@@ -1,0 +1,20 @@
+# GestixGo
+
+> GestixGo es una empresa de transporte con base en Santiago de Chile que ofrece turismo, traslado de pasajeros, transporte de personal y encomiendas, además de viajes especiales dentro de Chile (por ejemplo Camping El Edén en Isla de Maipo, Cajón del Maipo, Valparaíso, Torres del Paine) y fuera de Chile (por ejemplo Mendoza, Argentina). Opera con un software de gestión de transporte propio desarrollado por GestixPro, que próximamente estará disponible para otras empresas con un plan de prueba. Forma parte de la familia Gestix junto a GestixPro (agencia digital) y GestixHome (corredora de propiedades).
+
+- Base de operaciones: Santiago, Chile
+- Contacto: WhatsApp +56 9 7523 3425
+- Cliente principal: Camping El Edén, Isla de Maipo (https://campingeleden.cl/)
+- Busca conductores con vehículo propio
+- Empresa hermana: GestixPro (https://gestixpro.cl/)
+
+## Páginas principales
+
+- [Inicio](https://soyleomunoz.github.io/gestixgo/): servicios, destinos, Camping El Edén, software de gestión, conductores, blog, preguntas frecuentes y contacto
+
+## Blog de transporte y turismo
+
+- [Escapadas desde Santiago: 6 destinos para un día o un fin de semana](https://soyleomunoz.github.io/gestixgo/blog/escapadas-desde-santiago-destinos-un-dia-fin-de-semana.html): Seis escapadas desde Santiago para un día o un fin de semana: Isla de Maipo y el Camping El Edén, el Cajón del Maipo, Valparaíso y Viña del Mar, Casablanca, Colchagua y más, con datos para planificar.
+- [De Santiago a Mendoza por el Paso Los Libertadores: guía práctica](https://soyleomunoz.github.io/gestixgo/blog/santiago-a-mendoza-paso-los-libertadores-guia.html): Guía práctica para viajar de Santiago a Mendoza por el Paso Los Libertadores: distancia, horarios habituales, cierres por nieve, documentos y controles en la frontera.
+- [Qué necesitas para trabajar como conductor de pasajeros en Chile](https://soyleomunoz.github.io/gestixgo/blog/requisitos-conductor-transporte-pasajeros-chile.html): Qué licencia necesitas para trabajar como conductor de pasajeros en Chile (A1, A2 o A3), qué documentos debe tener tu vehículo y cómo emitir boleta o factura por tus servicios.
+- [Del Excel al software: cómo ordenar una empresa de transporte](https://soyleomunoz.github.io/gestixgo/blog/del-excel-al-software-gestion-empresa-de-transporte.html): Por qué los grupos de WhatsApp y las planillas Excel se quedan cortos para gestionar una empresa de transporte, y qué conviene automatizar primero con un software de gestión.

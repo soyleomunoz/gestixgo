@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070B14"/><stop offset="1" stop-color="#1A2240"/></linearGradient>
+<linearGradient id="go" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B1A"/><stop offset="1" stop-color="#FFB020"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFB020" stop-opacity=".95"/><stop offset=".6" stop-color="#FF6B1A" stop-opacity=".35"/><stop offset="1" stop-color="#FF6B1A" stop-opacity="0"/></radialGradient>
+<pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern></defs>
+<rect width="1200" height="630" fill="url(#sky)"/><rect width="1200" height="630" fill="url(#g)"/><circle cx="300" cy="230" r="190" fill="url(#sun)"/>
+<path d="M0 470 L120 330 L200 380 L330 180 L420 300 L520 150 L640 330 L760 210 L880 340 L1000 190 L1200 380 V630 H0Z" fill="#2A3557"/>
+<path d="M330 180 L372 236 L348 230 L330 246 L306 232 L290 236Z M520 150 L566 210 L540 204 L520 220 L496 206 L478 212Z M1000 190 L1040 240 L1016 236 L1000 250 L978 238Z" fill="#F7F9FC"/>
+<path d="M0 520 Q240 470 520 500 T1200 470 V630 H0Z" fill="#121A2E"/>
+<path d="M60 600 C340 560 420 470 600 450 S900 420 1150 380" fill="none" stroke="#FFB020" stroke-width="6" stroke-dasharray="18 14" stroke-linecap="round"/>
+<g font-family="Arial,Helvetica,sans-serif" font-weight="700"><rect x="40" y="560" width="150" height="46" rx="23" fill="#FF6B1A"/><text x="115" y="590" fill="#0A0E17" font-size="20" text-anchor="middle">SANTIAGO</text>
+<rect x="1000" y="320" width="160" height="46" rx="23" fill="#F7F9FC"/><text x="1080" y="350" fill="#0A0E17" font-size="20" text-anchor="middle">MENDOZA</text></g></svg>
