@@ -10,7 +10,7 @@
     "url": "https://soyleomunoz.github.io/gestixgo/"
   },
   "ancla_blog": "#blog",
-  "logo_html": "Gestix<span style=\"color:#FF6B1A\">Go</span>",
+  "logo_html": "<span style=\"display:inline-flex;flex-direction:column;align-items:flex-end;line-height:1\"><span>Gestix<span style=\"color:#FF6B1A\">Go</span></span><small style=\"display:block;font-family:'DM Sans',sans-serif;font-weight:500;font-size:.4em;letter-spacing:.14em;text-transform:uppercase;color:#9AA6BD;margin-top:.35em;white-space:nowrap\">Transporte de Pasajeros</small></span>",
   "nav": [
     [
       "Servicios",
