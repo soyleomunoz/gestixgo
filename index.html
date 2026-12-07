@@ -13,14 +13,14 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="GestixGo">
-<meta property="og:title" content="GestixGo | Transporte, turismo y viajes especiales desde Santiago">
+<meta property="og:title" content="GestixGo | Tú disfruta el viaje. Nosotros manejamos.">
 <meta property="og:description" content="Turismo, traslado de pasajeros, transporte de personal y encomiendas. Viajes especiales dentro de Chile y a Mendoza, con software de gestión propio.">
 <meta property="og:url" content="https://soyleomunoz.github.io/gestixgo/">
 <meta property="og:image" content="https://soyleomunoz.github.io/gestixgo/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GestixGo | Transporte, turismo y viajes especiales desde Santiago">
+<meta name="twitter:title" content="GestixGo | Tú disfruta el viaje. Nosotros manejamos.">
 <meta name="twitter:description" content="Turismo, traslados, transporte de personal y encomiendas desde Santiago, con software de gestión propio.">
 <meta name="twitter:image" content="https://soyleomunoz.github.io/gestixgo/og-image.jpg">
 <script>/* Sin menú contextual (clic derecho o botón secundario, diestros y zurdos) ni arrastre de imágenes */document.addEventListener('contextmenu',function(e){e.preventDefault()},{capture:true});document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault()},{capture:true});</script>
@@ -161,6 +161,7 @@ section{position:relative}
 .hero h1 .line>span{display:inline-block;transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
 .hero h1 .line:nth-child(2)>span{animation-delay:.12s}
 .hero h1 .line:nth-child(3)>span{animation-delay:.24s}
+.hero h1 .line:nth-child(4)>span{animation-delay:.36s}
 @keyframes rise{to{transform:none}}
 .hero-sub{font-size:clamp(1.02rem,1.6vw,1.2rem);color:var(--muted);max-width:580px;margin-bottom:30px;opacity:0;animation:fadeUp .9s .45s ease forwards}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px;opacity:0;animation:fadeUp .9s .6s ease forwards}
@@ -270,7 +271,8 @@ section{position:relative}
 .svc:hover::before{opacity:1}
 .svc .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(255,107,26,.12);color:var(--go);margin-bottom:20px;border:1px solid rgba(255,107,26,.25)}
 .svc .ic svg{width:28px;height:28px}
-.svc h3{font-size:1.35rem}
+.svc-tag{display:block;font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--go2);margin-bottom:8px}
+.svc h3{font-size:1.3rem}
 .svc p{color:var(--muted)}
 .svc ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px}
 .svc li{display:flex;gap:10px;font-size:.94rem;color:var(--text)}
@@ -699,16 +701,17 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
   </div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <span class="hero-badge"><b>Nuevo</b> Transporte y turismo con base en Santiago</span>
+      <span class="hero-badge"><b>Nuevo</b> Traslados privados con base en Santiago</span>
       <h1 id="hero-title">
-        <span class="line"><span>Te llevamos</span></span>
-        <span class="line"><span>donde el viaje</span></span>
-        <span class="line"><span class="grad-text">empieza.</span></span>
+        <span class="line"><span>Tú disfruta</span></span>
+        <span class="line"><span>el viaje.</span></span>
+        <span class="line"><span class="grad-text">Nosotros</span></span>
+        <span class="line"><span class="grad-text">manejamos.</span></span>
       </h1>
-      <p class="hero-sub">Turismo, traslado de pasajeros, transporte de personal y encomiendas. Coordinamos viajes especiales dentro de Chile y al extranjero, con un software de gestión propio que ordena cada servicio de principio a fin.</p>
+      <p class="hero-sub">Traslados, tours y viajes especiales desde Santiago, para familias, grupos, empresas y turistas. Cotiza gratis por WhatsApp y recibe tu propuesta sin vueltas.</p>
       <div class="hero-ctas">
-        <a class="btn btn-go" data-wa="general" href="#contacto"><svg aria-hidden="true"><use href="#i-wa"/></svg>Cotizar por WhatsApp</a>
-        <a class="btn btn-ghost" href="#servicios">Ver servicios <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-go" data-wa="general" href="#contacto"><svg aria-hidden="true"><use href="#i-wa"/></svg>Cotiza tu viaje por WhatsApp</a>
+        <a class="btn btn-ghost" href="#servicios">Ver destinos y servicios <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
 
@@ -825,41 +828,46 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="kicker">Servicios</span>
-      <h2 id="svc-title">Un solo equipo para mover <span class="grad-text">personas, equipos y encargos</span></h2>
-      <p>Operamos desde Santiago y coordinamos cada servicio a la medida: tú nos cuentas el origen, el destino y la fecha; nosotros nos encargamos del resto.</p>
+      <h2 id="svc-title">¿Qué necesitas <span class="grad-text">mover hoy?</span></h2>
+      <p>Cuéntanos de dónde sales, a dónde vas y cuándo. Nosotros nos encargamos del resto, desde Santiago a donde lo necesites.</p>
     </div>
     <div class="services">
       <article class="svc reveal">
         <span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-12 4 7 3-4 5 9z"/><circle cx="17" cy="5" r="2"/></svg></span>
-        <h3>Turismo</h3>
-        <p>Tours y salidas a los panoramas más buscados cerca de Santiago y en todo Chile, para chilenos y turistas extranjeros.</p>
+        <span class="svc-tag">Turismo</span>
+        <h3>Pasea sin preocuparte de manejar</h3>
+        <p>Tours y salidas a los panoramas más buscados cerca de Santiago y en todo Chile. Nadie del grupo se pierde la vista ni la degustación.</p>
         <ul><li>Escapadas de un día y fines de semana</li><li>Viñas, montaña, costa y campings</li><li>Itinerarios a la medida del grupo</li></ul>
         <a class="more" data-wa="turismo" href="#contacto">Cotizar un tour <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="svc reveal d1">
         <span class="ic"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
-        <h3>Transporte de pasajeros</h3>
+        <span class="svc-tag">Transporte de pasajeros</span>
+        <h3>Llega a tiempo, sin taxis ni estacionamientos</h3>
         <p>Traslados privados para personas, familias y grupos: aeropuerto, terminales, eventos, matrimonios y viajes programados.</p>
         <ul><li>Traslados al aeropuerto y terminales</li><li>Eventos, celebraciones y paseos</li><li>Viajes puerta a puerta</li></ul>
         <a class="more" data-wa="pasajeros" href="#contacto">Cotizar traslado <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="svc reveal d2">
         <span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>
-        <h3>Encomiendas</h3>
-        <p>Envío y retiro de paquetes y encargos con coordinación directa y aviso de entrega.</p>
+        <span class="svc-tag">Encomiendas</span>
+        <h3>Tu encargo, de un punto a otro, con aviso de entrega</h3>
+        <p>Retiramos y entregamos tus paquetes con coordinación directa, para que sepas cuándo llegan.</p>
         <ul><li>Retiro y entrega en el día según disponibilidad</li><li>Ideal para pymes y emprendedores</li><li>Envíos programados o puntuales</li></ul>
         <a class="more" data-wa="encomiendas" href="#contacto">Cotizar envío <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="svc reveal">
         <span class="ic"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
-        <h3>Transporte de personal</h3>
+        <span class="svc-tag">Transporte de personal</span>
+        <h3>Tu equipo llega puntual, todos los días</h3>
         <p>Traslado de trabajadores para empresas, faenas, turnos y eventos corporativos, con rutas y horarios planificados.</p>
         <ul><li>Rutas fijas por turno</li><li>Servicios recurrentes o por evento</li><li>Registro de cada viaje para tu control</li></ul>
         <a class="more" data-wa="personal" href="#contacto">Cotizar para mi empresa <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="svc wide reveal d1">
         <span class="ic"><svg aria-hidden="true"><use href="#i-globe"/></svg></span>
-        <h3>Viajes especiales dentro y fuera de Chile</h3>
+        <span class="svc-tag">Viajes especiales dentro y fuera de Chile</span>
+        <h3>¿Un viaje fuera de lo común? Lo armamos contigo</h3>
         <p>Coordinamos viajes a distintos puntos del país y del extranjero: desde un día en Valparaíso o el Cajón del Maipo, hasta la Patagonia, el norte de Chile o un viaje a Mendoza, en Argentina.</p>
         <ul><li>Viajes a regiones y a Argentina (ej.: Mendoza)</li><li>Grupos, familias, colegios y empresas</li><li>Planificación de horarios, paradas y logística</li></ul>
         <a class="more" href="#destinos">Ver destinos <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -873,8 +881,8 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="kicker">Viajes especiales</span>
-      <h2 id="dest-title">Destinos que <span class="grad-text">coordinamos para ti</span></h2>
-      <p>Estos son algunos de los viajes que puedes cotizar. ¿Tienes otro destino en mente? Cuéntanos y armamos la ruta.</p>
+      <h2 id="dest-title">¿A dónde quieres ir <span class="grad-text">este fin de semana?</span></h2>
+      <p>Elige tu destino y cotiza gratis. ¿Tienes otro en mente? Cuéntanos y armamos la ruta contigo.</p>
     </div>
     <div class="tabs reveal" role="tablist" aria-label="Tipo de destino">
       <button class="tab" role="tab" id="tab-cl" aria-selected="true" aria-controls="panel-cl">Dentro de Chile</button>
@@ -889,36 +897,36 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
             <h3>Camping El Edén</h3>
             <span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Isla de Maipo · a una hora de Santiago</span>
             <p>Piscinas, quinchos, tinajas y áreas verdes a orillas del río Maipo. Te llevamos y te traemos de vuelta, para que solo te preocupes de descansar.</p>
-            <a class="btn btn-go btn-sm" data-wa="destino" data-destino="Camping El Edén (Isla de Maipo)" href="#contacto">Cotizar traslado</a>
+            <a class="btn btn-go btn-sm" data-wa="destino" data-destino="Camping El Edén (Isla de Maipo)" href="#contacto">Quiero ir</a>
           </div>
         </article>
         <article class="dest reveal d1">
           <div class="dest-art" data-escena="montana"><span class="dest-badge">Región Metropolitana</span></div>
-          <div class="dest-body"><h3>Cajón del Maipo</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>San José de Maipo</span><p>Cordillera, ríos y miradores a minutos de la ciudad.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Cajón del Maipo" href="#contacto">Cotizar</a></div>
+          <div class="dest-body"><h3>Cajón del Maipo</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>San José de Maipo</span><p>Cordillera, ríos y miradores a minutos de la ciudad.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Cajón del Maipo" href="#contacto">Quiero ir</a></div>
         </article>
         <article class="dest reveal d2">
           <div class="dest-art" data-escena="costa"><span class="dest-badge">Región de Valparaíso</span></div>
-          <div class="dest-body"><h3>Valparaíso y Viña del Mar</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Litoral central</span><p>Cerros, ascensores, playa y gastronomía en un día.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Valparaíso y Viña del Mar" href="#contacto">Cotizar</a></div>
+          <div class="dest-body"><h3>Valparaíso y Viña del Mar</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Litoral central</span><p>Cerros, ascensores, playa y gastronomía en un día.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Valparaíso y Viña del Mar" href="#contacto">Quiero ir</a></div>
         </article>
         <article class="dest reveal">
           <div class="dest-art" data-escena="torres"><span class="dest-badge">Patagonia</span></div>
-          <div class="dest-body"><h3>Torres del Paine</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Región de Magallanes</span><p>Te ayudamos a coordinar el viaje, los traslados y la logística según tu itinerario.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Torres del Paine" href="#contacto">Cotizar</a></div>
+          <div class="dest-body"><h3>Torres del Paine</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Región de Magallanes</span><p>Te ayudamos a coordinar el viaje, los traslados y la logística según tu itinerario.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Torres del Paine" href="#contacto">Quiero ir</a></div>
         </article>
         <article class="dest reveal d1">
           <div class="dest-art" data-escena="valle"><span class="dest-badge">Región de O'Higgins</span></div>
-          <div class="dest-body"><h3>Valle de Colchagua</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Santa Cruz</span><p>Ruta del vino sin preocuparte de quién maneja.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Valle de Colchagua" href="#contacto">Cotizar</a></div>
+          <div class="dest-body"><h3>Valle de Colchagua</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Santa Cruz</span><p>Ruta del vino sin preocuparte de quién maneja.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Valle de Colchagua" href="#contacto">Quiero ir</a></div>
         </article>
         <article class="dest reveal d2">
           <div class="dest-art" data-escena="desierto"><span class="dest-badge">Norte de Chile</span></div>
-          <div class="dest-body"><h3>San Pedro de Atacama</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Región de Antofagasta</span><p>Desierto, salares y cielos limpios: coordinamos tu viaje.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="San Pedro de Atacama" href="#contacto">Cotizar</a></div>
+          <div class="dest-body"><h3>San Pedro de Atacama</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Región de Antofagasta</span><p>Desierto, salares y cielos limpios: coordinamos tu viaje.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="San Pedro de Atacama" href="#contacto">Quiero ir</a></div>
         </article>
         <article class="dest reveal">
           <div class="dest-art" data-escena="volcan"><span class="dest-badge">Sur de Chile</span></div>
-          <div class="dest-body"><h3>Pucón y Villarrica</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Región de La Araucanía</span><p>Lagos, volcanes y termas para un viaje en grupo.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Pucón y Villarrica" href="#contacto">Cotizar</a></div>
+          <div class="dest-body"><h3>Pucón y Villarrica</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Región de La Araucanía</span><p>Lagos, volcanes y termas para un viaje en grupo.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Pucón y Villarrica" href="#contacto">Quiero ir</a></div>
         </article>
         <article class="dest reveal d1">
           <div class="dest-art" data-escena="elqui"><span class="dest-badge">Región de Coquimbo</span></div>
-          <div class="dest-body"><h3>Valle del Elqui</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Vicuña y Pisco Elqui</span><p>Valle, pisco y observación de estrellas.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Valle del Elqui" href="#contacto">Cotizar</a></div>
+          <div class="dest-body"><h3>Valle del Elqui</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Vicuña y Pisco Elqui</span><p>Valle, pisco y observación de estrellas.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Valle del Elqui" href="#contacto">Quiero ir</a></div>
         </article>
       </div>
     </div>
@@ -931,7 +939,7 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
             <h3>Mendoza</h3>
             <span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Por el Paso Los Libertadores · Cristo Redentor</span>
             <p>Bodegas, gastronomía, compras y la cordillera de los Andes en uno de los cruces más lindos del continente. Coordinamos el viaje de tu grupo de ida y vuelta.</p>
-            <a class="btn btn-go btn-sm" data-wa="destino" data-destino="Mendoza, Argentina" href="#contacto">Cotizar viaje a Mendoza</a>
+            <a class="btn btn-go btn-sm" data-wa="destino" data-destino="Mendoza, Argentina" href="#contacto">Quiero ir a Mendoza</a>
           </div>
         </article>
         <article class="dest">
@@ -955,8 +963,8 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
     </div>
     <div class="eden-copy reveal d1">
       <span class="kicker">Nuestro cliente principal</span>
-      <h2 id="eden-title">Camping El Edén, en Isla de Maipo</h2>
-      <p>El Edén es un camping a orillas del río Maipo, a una hora de Santiago. GestixGo es su aliado de transporte: llevamos a familias, grupos y turistas extranjeros desde Santiago hasta el camping y de vuelta, para que disfruten sin preocuparse de manejar.</p>
+      <h2 id="eden-title">Un día de río y piscina, a una hora de Santiago <span class="grad-text">(y sin manejar)</span></h2>
+      <p>El Camping El Edén, en Isla de Maipo, está a orillas del río Maipo. GestixGo es su aliado de transporte: llevamos a familias, grupos y turistas extranjeros desde Santiago hasta el camping y de vuelta, para que disfruten sin preocuparse de manejar.</p>
       <ul class="eden-facts">
         <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Calle Crucero 488, sector La Villita, Isla de Maipo (unos 55 km desde Santiago centro).</span></li>
         <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Piscinas para adultos y niños, quinchos, tinajas de agua caliente, sauna y áreas verdes.</span></li>
@@ -972,7 +980,7 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
         <a class="social" href="https://www.instagram.com/camping.el.eden/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>@camping.el.eden</a>
         <a class="social" href="https://www.facebook.com/eledencampingislamaipo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a>
       </div>
-      <a class="btn btn-go" data-wa="eden" href="#contacto"><svg aria-hidden="true"><use href="#i-wa"/></svg>Cotizar traslado al Edén</a>
+      <a class="btn btn-go" data-wa="eden" href="#contacto"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quiero ir al Edén</a>
     </div>
   </div>
 </section>
@@ -982,8 +990,9 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
   <div class="wrap soft-grid">
     <div class="reveal">
       <span class="kicker">Tecnología propia</span>
-      <h2 id="soft-title" style="font-size:clamp(1.9rem,4vw,2.9rem)">Un software de gestión de transporte <span class="grad-text">único en su tipo</span></h2>
+      <h2 id="soft-title" style="font-size:clamp(1.9rem,4vw,2.9rem)">Cada viaje, controlado <span class="grad-text">de principio a fin</span></h2>
       <p class="by">Desarrollado por <a href="https://gestixpro.cl/" target="_blank" rel="noopener">GestixPro</a>, nuestra empresa hermana.</p>
+      <p style="color:var(--white)">Trabajamos con un software de gestión de transporte único en su tipo. Por eso sabemos siempre dónde va tu servicio y nada queda en un chat perdido.</p>
       <p style="color:var(--muted)">Mientras muchas empresas de transporte aún coordinan con grupos de WhatsApp y planillas Excel, en GestixGo cada servicio vive en un solo sistema: se programa, se asigna, se registra y se liquida sin perder información en el camino.</p>
       <ul class="feat">
         <li><span class="ic"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><span><b>Programación de servicios</b><span>Agenda de viajes por cliente, fecha, origen y destino.</span></span></li>
@@ -995,7 +1004,7 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
       <p style="color:var(--muted)">Pronto otras empresas de transporte podrán registrarse y usar el software con un <strong style="color:var(--white)">plan de prueba</strong>. Inscríbete en la lista de espera y te avisamos primero.</p>
       <div class="trial">
         <a class="btn btn-go" data-wa="software" href="#contacto">Quiero probarlo en mi empresa</a>
-        <small>Sin compromiso</small>
+        <small>Sé de los primeros en usarlo. Sin compromiso.</small>
       </div>
     </div>
     <div class="reveal d1">
@@ -1076,8 +1085,8 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
   <div class="wrap drivers-grid">
     <div class="reveal">
       <span class="kicker">Únete al equipo</span>
-      <h2 id="drv-title" style="font-size:clamp(1.9rem,4vw,2.8rem)">¿Tienes vehículo propio? <span class="grad-text">Maneja con GestixGo</span></h2>
-      <p style="color:var(--muted)">Buscamos conductores con su propio vehículo para servicios de turismo, traslados, transporte de personal y encomiendas en Santiago y viajes especiales.</p>
+      <h2 id="drv-title" style="font-size:clamp(1.9rem,4vw,2.8rem)">Tu auto puede <span class="grad-text">trabajar por ti</span></h2>
+      <p style="color:var(--muted)">Súmate con tu vehículo y recibe viajes ya coordinados: tú manejas, nosotros conseguimos los clientes. Turismo, traslados, transporte de personal y encomiendas en Santiago y viajes especiales.</p>
       <div class="perks">
         <div class="perk"><svg aria-hidden="true"><use href="#i-cal"/></svg><b>Servicios coordinados</b><span>Recibes viajes ya programados en nuestro sistema.</span></div>
         <div class="perk"><svg aria-hidden="true"><use href="#i-car"/></svg><b>Con tu vehículo</b><span>Trabajas con tu auto, SUV, van o minibús.</span></div>
@@ -1185,7 +1194,7 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
     <div class="sec-head reveal">
       <span class="kicker">Contacto</span>
       <h2 id="ct-title">Cotiza tu viaje <span class="grad-text">en minutos</span></h2>
-      <p>Completa el formulario y se abrirá WhatsApp con tu solicitud lista para enviar. Si prefieres, escríbenos directamente.</p>
+      <p>Cotizar es gratis y sin compromiso. Completa el formulario y se abrirá WhatsApp con tu solicitud lista para enviar, o escríbenos directamente.</p>
     </div>
     <div class="contact-grid">
       <div class="c-side reveal">
@@ -1213,7 +1222,7 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
           <div class="field full"><label for="fMsg">Mensaje <span class="opt">(opcional)</span></label><textarea id="fMsg" name="mensaje" placeholder="Horario, paradas, equipaje, ida y vuelta, etc."></textarea></div>
         </div>
         <div class="form-foot">
-          <button class="btn btn-go" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp</button>
+          <button class="btn btn-go" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar y recibir mi cotización</button>
           <p class="legal-mini">Tus datos se usan solo para responder tu solicitud. Revisa nuestra <a href="#politica-de-privacidad" data-privacidad>Política de privacidad</a>.</p>
         </div>
         <div class="form-ok" role="status"></div>
@@ -1226,10 +1235,10 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
 <section class="cta-final" aria-labelledby="cta-title">
   <div class="wrap">
     <div class="cta-box reveal">
-      <h2 id="cta-title">¿Listo para salir? Nosotros ponemos la ruta.</h2>
-      <p>Turismo, traslados, transporte de personal y encomiendas desde Santiago, con la tranquilidad de un servicio ordenado de principio a fin.</p>
+      <h2 id="cta-title">Escríbenos hoy y en minutos tienes tu cotización.</h2>
+      <p>Gratis y sin compromiso. Turismo, traslados, transporte de personal y encomiendas desde Santiago, con un servicio ordenado de principio a fin.</p>
       <div class="btns">
-        <a class="btn btn-ink" data-wa="general" href="#contacto"><svg aria-hidden="true"><use href="#i-wa"/></svg>Cotizar por WhatsApp</a>
+        <a class="btn btn-ink" data-wa="general" href="#contacto"><svg aria-hidden="true"><use href="#i-wa"/></svg>Cotiza tu viaje por WhatsApp</a>
         <a class="btn btn-line" href="#conductores">Quiero ser conductor</a>
       </div>
     </div>
