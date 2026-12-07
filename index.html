@@ -241,7 +241,14 @@ section{position:relative}
 .chip-soft small{color:var(--muted)}
 .chip-gp{color:var(--white);font-weight:600;transition:opacity .2s}.chip-gp span{color:#00c2e0}.chip-gp:hover{opacity:.8;text-decoration:underline;text-underline-offset:3px}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@media (min-width:980px){.hero-inner{grid-template-columns:1.08fr .92fr}.hero-visual{margin:0}}
+.hero-copy{order:1}.board{order:2}.hero-visual{order:3}
+@media (min-width:980px){
+  .hero-inner{grid-template-columns:1.08fr .92fr;grid-template-areas:"copy visual" "board board";align-items:stretch;row-gap:44px}
+  .hero-copy{grid-area:copy}
+  .hero-ctas{margin-bottom:0}
+  .hero-visual{grid-area:visual;margin:var(--vis-top,0px) 0 0;aspect-ratio:auto;max-width:none;height:auto;min-height:420px}
+  .board{grid-area:board;justify-self:center;max-width:640px}
+}
 @media (max-width:520px){.chip-soft{right:0;top:-6px}.hero-visual{margin-bottom:24px}.trip{bottom:-24px}}
 @media (max-width:380px){.hero-visual{margin-bottom:44px}.trip{bottom:-44px}}
 @media (max-width:340px){.trip-route{font-size:.8rem}.trip{width:92%;bottom:-48px}.hero-visual{margin-bottom:48px}}
@@ -702,25 +709,17 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
         <a class="btn btn-go" data-wa="general" href="#contacto"><svg aria-hidden="true"><use href="#i-wa"/></svg>Cotizar por WhatsApp</a>
         <a class="btn btn-ghost" href="#servicios">Ver servicios <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
-      <div class="board" role="group" aria-label="Destinos que coordinamos">
-        <div class="board-top"><span class="dot" aria-hidden="true"></span>Destinos que coordinamos</div>
-        <div class="board-row">
-          <div class="flap" id="flap" aria-live="off"></div>
-          <span class="board-tag" id="flapTag">Región Metropolitana</span>
-        </div>
-        <span class="sr-only">Camping El Edén, Cajón del Maipo, Valparaíso, Torres del Paine, San Pedro de Atacama y Mendoza, entre otros.</span>
-      </div>
     </div>
 
     <div class="hero-visual">
       <div class="map-card" data-depth="8" aria-hidden="true">
-        <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+        <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" style="overflow:visible">
           <defs>
             <linearGradient id="gradRoute" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B1A"/><stop offset="1" stop-color="#FFB020"/></linearGradient>
             <pattern id="mgrid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
             <linearGradient id="andes" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3557"/><stop offset="1" stop-color="#151D33"/></linearGradient>
           </defs>
-          <rect width="400" height="400" fill="url(#mgrid)"/>
+          <rect x="-400" y="-400" width="1200" height="1200" fill="url(#mgrid)"/>
           <!-- Argentina (contorno real, Natural Earth 1:10m) -->
           <path d="M260.0 -60.0L460.0 -60.0L460.0 460.0L233.0 460.0L235.7 454.1L252.6 449.5L252.6 440.0L250.2 430.5L250.1 430.0L250.1 420.5L254.3 399.8L253.5 398.1L252.0 396.9L250.0 395.0L248.2 392.3L248.9 391.7L250.8 391.4L252.6 390.1L254.2 386.1L253.2 375.6L253.9 371.1L255.4 368.9L259.5 365.1L260.6 362.4L262.1 356.1L263.1 353.2L267.1 348.9L267.8 346.5L267.1 343.2L265.8 339.3L264.5 335.1L264.7 332.2L265.7 331.1L266.4 330.4L271.9 329.7L274.5 330.1L277.0 330.7L281.5 332.3L281.8 331.9L282.0 331.0L281.9 330.3L289.4 327.4L289.5 326.0L287.6 322.7L283.9 317.0L282.7 315.1L281.4 313.0L281.5 311.6L281.7 310.5L281.7 308.4L280.3 298.1L279.0 291.9L277.4 288.1L274.7 287.3L273.2 287.9L271.9 287.3L271.5 283.6L271.2 278.4L271.1 275.9L266.8 265.1L266.2 262.4L266.7 260.8L270.1 257.8L271.0 256.5L270.6 254.4L266.7 249.6L265.0 247.5L264.9 244.7L265.7 237.1L265.0 235.6L264.3 234.5L264.1 233.3L264.2 231.9L264.9 231.3L266.7 230.5L267.5 230.1L267.5 228.5L266.6 222.1L266.5 220.0L267.3 218.0L269.4 214.3L269.8 212.3L269.2 209.5L266.1 204.5L263.7 197.1L260.5 193.7L255.9 191.1L251.8 189.3L247.9 189.7L244.4 196.5L241.3 197.0L236.2 188.5L234.6 186.5L229.7 183.0L227.7 180.9L226.3 178.5L225.7 175.7L226.1 168.0L225.1 165.2L223.4 162.8L222.1 160.5L222.7 157.8L224.1 156.5L227.6 155.8L228.6 154.7L229.4 152.7L229.4 147.1L229.3 144.5L230.6 141.0L230.2 139.1L228.3 137.9L225.6 136.6L223.2 135.3L218.7 131.3L210.9 123.3L208.4 119.1L202.4 104.1L201.7 101.1L201.6 98.6L201.3 97.4L201.9 96.3L204.4 96.5L205.5 96.1L202.3 92.3L201.8 89.9L201.2 87.4L200.7 84.6L198.4 81.8L196.4 80.0L191.3 77.2L188.3 72.7L186.6 62.8L184.5 60.4L182.4 58.2L179.7 57.1L177.6 56.5L176.1 55.3L174.6 52.0L174.3 50.6L173.8 48.3L173.5 46.9L172.8 45.5L170.9 42.4L170.1 40.8L170.3 39.4L170.6 37.4L170.4 36.0L169.7 35.1L167.4 33.5L166.7 32.1L166.1 29.6L165.9 28.4L164.8 27.2L162.3 25.0L161.6 23.8L161.7 22.2L163.0 20.7L165.2 21.3L170.5 23.5L173.4 23.7L174.4 22.6L174.2 17.6L175.0 15.6L175.5 14.0L175.9 12.2L174.9 9.7L173.2 7.3L170.6 4.6L167.7 2.4L165.3 0.8L160.2 -0.2L156.1 -0.2L151.8 -1.6L146.7 -6.3L145.0 -8.7L143.4 -11.9L142.3 -15.2L141.1 -21.0L139.4 -23.4L135.2 -27.7L126.3 -40.6L124.4 -44.1L123.8 -46.7L123.8 -52.6L123.2 -57.4L121.7 -60.0L260.0 -60.0Z" fill="url(#andes)" opacity=".9"/>
           <!-- Océano Pacífico (costa real de Chile) -->
@@ -782,7 +781,7 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
             </g></g>
           </g>
           <!-- Nodos -->
-          <g class="node main" transform="translate(170 210)"><circle class="pulso" r="9"/><circle class="pulso p2" r="9"/><circle class="halo" r="10"/><circle class="core" r="7"/><text x="-10" y="-24" text-anchor="middle">Santiago</text></g>
+          <g class="node main" transform="translate(170 210)"><circle class="pulso" r="9"/><circle class="pulso p2" r="9"/><circle class="halo" r="10"/><circle class="core" r="7"/><text x="0" y="-40" text-anchor="middle">Santiago</text></g>
           <g class="node" transform="translate(52 150)"><circle class="halo" r="8"/><circle class="core" r="5"/><text x="-4" y="-12">Valparaíso</text></g>
           <g class="node" transform="translate(126 272)"><circle class="halo" r="8"/><circle class="core" r="5"/><text x="-11" y="4" text-anchor="end">Camping El Edén</text></g>
           <g class="node" transform="translate(242 222)"><circle class="halo" r="8"/><circle class="core" r="5"/><text x="0" y="24" text-anchor="middle">Cajón del Maipo</text></g>
@@ -799,6 +798,15 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
         <div class="bar"><i></i></div>
         <div class="trip-meta"><span>Isla de Maipo</span><span>Seguimiento en el sistema</span></div>
       </div>
+    </div>
+
+    <div class="board" role="group" aria-label="Destinos que coordinamos">
+      <div class="board-top"><span class="dot" aria-hidden="true"></span>Destinos que coordinamos</div>
+      <div class="board-row">
+        <div class="flap" id="flap" aria-live="off"></div>
+        <span class="board-tag" id="flapTag">Región Metropolitana</span>
+      </div>
+      <span class="sr-only">Camping El Edén, Cajón del Maipo, Valparaíso, Torres del Paine, San Pedro de Atacama y Mendoza, entre otros.</span>
     </div>
   </div>
 </section>
@@ -1457,6 +1465,15 @@ if ('IntersectionObserver' in window && !reduce){
   $$('.reveal').forEach(el => io.observe(el));
 } else { $$('.reveal').forEach(el => el.classList.add('in')); }
 
+/* Hero: el gráfico empieza a la altura del título "Te llevamos" y termina con los botones */
+const heroCopy = $('.hero-copy'), heroTitle = $('#hero-title'), heroVis = $('.hero-visual');
+function alinearHero(){
+  if (window.innerWidth < 980){ heroVis.style.removeProperty('--vis-top'); return; }
+  const d = heroTitle.getBoundingClientRect().top - heroCopy.getBoundingClientRect().top;
+  heroVis.style.setProperty('--vis-top', Math.round(d) + 'px');
+}
+alinearHero(); window.addEventListener('resize', alinearHero);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(alinearHero);
 /* Movimiento reducido: detiene también las animaciones SMIL del mapa */
 if (reduce) $$('.map-card svg').forEach(sv => { try { sv.pauseAnimations(); } catch(e){} });
 /* ================= HERO: parallax y pantalla de salidas ================= */
