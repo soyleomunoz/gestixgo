@@ -194,8 +194,6 @@ section{position:relative}
 .node circle.halo{fill:none;stroke:var(--go);stroke-opacity:.5;animation:halo 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes halo{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.4);opacity:0}}
 /* Animaciones de cada ciudad en el mapa del hero */
-.ani-cerro .brillo{transform-box:fill-box;transform-origin:center;opacity:.25;animation:brilloVirgen 3s ease-in-out infinite}
-@keyframes brilloVirgen{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.55;transform:scale(1.15)}}
 .ani-boat .casco{transform-box:fill-box;transform-origin:50% 100%;animation:mecer 3s ease-in-out infinite}
 @keyframes mecer{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(1px)}}
 .ani-boat .olas{stroke-dasharray:4 3;animation:olas 2s linear infinite}.ani-boat .o2{animation-duration:2.6s;animation-direction:reverse}
@@ -744,20 +742,6 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
             <circle visibility="hidden" r="5" fill="#FF6B1A"><set attributeName="visibility" to="visible" begin="1s"/><animateMotion dur="3.6s" repeatCount="indefinite" begin="1s"><mpath href="#r2"/></animateMotion></circle>
             <circle visibility="hidden" r="5" fill="#2DD4BF"><set attributeName="visibility" to="visible" begin=".5s"/><animateMotion dur="3.2s" repeatCount="indefinite" begin=".5s"><mpath href="#r1"/></animateMotion></circle>
             <circle visibility="hidden" r="5" fill="#FFD27A"><set attributeName="visibility" to="visible" begin="1.5s"/><animateMotion dur="2.8s" repeatCount="indefinite" begin="1.5s"><mpath href="#r3"/></animateMotion></circle>
-          </g>
-          <!-- Santiago: cerro San Cristóbal con la Virgen iluminada y el teleférico -->
-          <g class="ani-cerro" transform="translate(170 157)">
-            <path d="M-24 0C-18 -5 -11 -13 -3 -16C3 -18 8 -13 12 -10C17 -7 21 -3 25 0Z" fill="#2F5D4A"/>
-            <path d="M-24 0C-18 -5 -11 -13 -3 -16C3 -18 8 -13 12 -10C17 -7 21 -3 25 0" fill="none" stroke="#3F7A60" stroke-width=".8"/>
-            <circle class="brillo" cx="-2.5" cy="-24.5" r="6" fill="#FFD27A"/>
-            <rect x="-5" y="-19.5" width="5" height="3" rx=".5" fill="#C9D3E6"/>
-            <path d="M-4.4 -19.5L-3.4 -27H-1.6L-.6 -19.5Z" fill="#F7F9FC"/>
-            <circle cx="-2.5" cy="-28.4" r="1.3" fill="#F7F9FC"/>
-            <path d="M-5.4 -25.4L-2.5 -24.4L.4 -25.4" fill="none" stroke="#F7F9FC" stroke-width=".9" stroke-linecap="round"/>
-            <path id="cableCerro" d="M22 -2L3 -14" fill="none" stroke="#9AA6BD" stroke-width=".6"/>
-            <g visibility="hidden"><set attributeName="visibility" to="visible" begin="0s"/>
-              <path d="M0 -2V0" stroke="#9AA6BD" stroke-width=".5"/><rect x="-1.6" y="0" width="3.2" height="2.6" rx=".6" fill="#FF6B1A"/>
-              <animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1;1;0;0" keyTimes="0;.4;.5;.9;1" calcMode="linear"><mpath href="#cableCerro"/></animateMotion></g>
           </g>
           <!-- Valparaíso: barquito meciéndose sobre las olas -->
           <g class="ani-boat" transform="translate(20 152)">
