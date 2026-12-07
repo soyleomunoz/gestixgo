@@ -196,7 +196,7 @@ section{position:relative}
 .node text{font-family:var(--font-b);font-size:11px;fill:var(--text);font-weight:500}
 .node.main circle.core{fill:var(--go2)}
 .float-card{position:absolute;border-radius:18px;background:rgba(17,25,41,.92);border:1px solid var(--line2);box-shadow:var(--shadow);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.trip{right:0;bottom:0;width:min(300px,78%);padding:16px 18px;animation:bob 6s ease-in-out infinite}
+.trip{left:0;bottom:0;width:min(300px,78%);padding:16px 18px;animation:bob 6s ease-in-out infinite}
 .trip-top{display:flex;justify-content:space-between;align-items:center;font-size:.74rem;color:var(--muted);margin-bottom:8px}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px}
 .pill.live{background:rgba(45,212,191,.14);color:var(--teal)}
@@ -214,9 +214,8 @@ section{position:relative}
 .chip-soft b{display:block;color:var(--white);font-size:.86rem}
 .chip-soft small{color:var(--muted)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@media (min-width:980px){.hero-inner{grid-template-columns:1.08fr .92fr;align-items:stretch}.hero-copy{align-self:center}.hero-visual{margin:0;aspect-ratio:auto;max-width:none;height:100%;min-height:520px}.map-card{inset:28px 0 52px 4%}}
-@media (max-width:979px){.hero-visual{aspect-ratio:auto;display:flex;flex-direction:column}.map-card{position:relative;inset:auto;aspect-ratio:1/1;margin-top:30px}.trip{position:relative;align-self:flex-end;margin-top:-58px}}
-@media (max-width:520px){.chip-soft{right:0;top:-6px}.trip{width:min(250px,64%)}}
+@media (min-width:980px){.hero-inner{grid-template-columns:1.08fr .92fr}.hero-visual{margin:0}}
+@media (max-width:520px){.chip-soft{right:0;top:-6px}}
 
 /* Marquesina de destinos */
 .marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:18px 0}
@@ -686,19 +685,19 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
 
     <div class="hero-visual" aria-hidden="true">
       <div class="map-card" data-depth="8">
-        <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" overflow="visible">
+        <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
           <defs>
             <linearGradient id="gradRoute" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B1A"/><stop offset="1" stop-color="#FFB020"/></linearGradient>
             <pattern id="mgrid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
             <linearGradient id="andes" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3557"/><stop offset="1" stop-color="#151D33"/></linearGradient>
           </defs>
-          <rect x="-400" y="-400" width="1200" height="1200" fill="url(#mgrid)"/>
+          <rect width="400" height="400" fill="url(#mgrid)"/>
           <!-- Cordillera -->
-          <path d="M248 -400 L248 0 L270 40 L258 70 L285 110 L268 150 L292 190 L276 230 L298 270 L282 310 L300 350 L290 400 L290 800 H800 V-400Z" fill="url(#andes)" opacity=".9"/>
+          <path d="M248 0 L270 40 L258 70 L285 110 L268 150 L292 190 L276 230 L298 270 L282 310 L300 350 L290 400 H400 V0Z" fill="url(#andes)" opacity=".9"/>
           <path d="M270 40 l8 12 l-8 -3 l-7 4z M285 110 l8 13 l-8 -4 l-7 4z M292 190 l8 12 l-8 -3 l-7 3z M298 270 l7 12 l-7 -3 l-7 3z" fill="#E7ECF5" opacity=".7"/>
           <text x="330" y="70" font-size="10" fill="#9AA6BD" font-family="DM Sans,sans-serif" letter-spacing="2">ANDES</text>
           <!-- Costa -->
-          <path d="M-400 -400 H40 V0 C30 60 52 110 36 160 C22 210 46 260 30 320 C22 360 34 380 30 400 V800 H-400Z" fill="#0E2A3A" opacity=".8"/>
+          <path d="M0 0 H40 C30 60 52 110 36 160 C22 210 46 260 30 320 C22 360 34 380 30 400 H0Z" fill="#0E2A3A" opacity=".8"/>
           <!-- Rutas -->
           <path id="r1" class="route base" d="M170 210 C130 200 90 170 52 150"/>
           <path class="route live" d="M170 210 C130 200 90 170 52 150"/>
@@ -717,7 +716,7 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
           <!-- Nodos -->
           <g class="node main" transform="translate(170 210)"><circle class="halo" r="10"/><circle class="core" r="7"/><text x="-12" y="24" text-anchor="end">Santiago · base</text></g>
           <g class="node" transform="translate(52 150)"><circle class="halo" r="8"/><circle class="core" r="5"/><text x="-4" y="-12">Valparaíso</text></g>
-          <g class="node" transform="translate(128 312)"><circle class="halo" r="8"/><circle class="core" r="5"/><text x="-11" y="4" text-anchor="end">Camping El Edén</text></g>
+          <g class="node" transform="translate(128 312)"><circle class="halo" r="8"/><circle class="core" r="5"/><text x="-30" y="22">Camping El Edén</text></g>
           <g class="node" transform="translate(242 222)"><circle class="halo" r="8"/><circle class="core" r="5"/><text x="12" y="20">Cajón del Maipo</text></g>
           <g class="node" transform="translate(352 160)"><circle class="halo" r="8"/><circle class="core" r="5"/><text x="-48" y="-12">Mendoza · ARG</text></g>
         </svg>
