@@ -471,24 +471,24 @@ fieldset.field{border:0;padding:0;margin:0}
 .btn-line:hover{background:rgba(255,255,255,.32)}
 
 /* Footer */
-.footer{background:#05080F;border-top:1px solid var(--line);padding:64px 0 28px}
-.f-grid{display:grid;gap:36px;grid-template-columns:1fr;margin-bottom:40px}
-.f-brand p{color:var(--muted);font-size:.93rem;max-width:340px;margin-top:14px}
-.f-col h4{font-size:.86rem;letter-spacing:.12em;text-transform:uppercase;color:var(--white);margin-bottom:16px;font-family:var(--font-b);font-weight:600}
-.f-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.footer{background:#05080F;border-top:1px solid var(--line);padding:40px 0 64px}
+.f-grid{display:grid;gap:24px;grid-template-columns:1fr;margin-bottom:24px}
+.f-brand p{color:var(--muted);font-size:.93rem;max-width:340px;margin-top:10px}
+.f-col h4{font-size:.86rem;letter-spacing:.12em;text-transform:uppercase;color:var(--white);margin-bottom:10px;font-family:var(--font-b);font-weight:600}
+.f-col ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .f-col a,.f-col li{color:var(--muted);font-size:.93rem;transition:color .2s}
 .f-col a:hover{color:var(--go2)}
 .f-col button.linklike{background:none;border:0;padding:0;color:var(--muted);cursor:pointer;font-size:.93rem;text-align:left}
 .f-col button.linklike:hover{color:var(--go2)}
-.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08)}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
 .footer-bottom p{margin:0;font-size:.86rem;color:rgba(231,236,245,.55)}
 /* FAMILIA GESTIX · inicio — bloque compartido: mismo código en gestixpro, gestixgo y gestixhome.
    Logos oficiales: si cambia un logo en cualquiera de las 3 webs, actualizar este bloque en las 3. */
-.gxf{margin-top:40px;padding:24px;border-radius:var(--gxf-radio,20px);border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.025);display:grid;gap:18px}
+.gxf{margin-top:24px;padding:16px 20px;border-radius:var(--gxf-radio,20px);border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.025);display:grid;gap:12px}
 .gxf-intro{margin:0;font-family:"DM Sans",system-ui,sans-serif;font-size:.92rem;line-height:1.6;color:rgba(231,236,245,.62)}
 .gxf-intro strong{display:block;color:#fff;font-weight:600;font-size:1rem}
-.gxf-list{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
-.gxf-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding:16px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);text-decoration:none;transition:border-color .25s,transform .25s}
+.gxf-list{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.gxf-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding:11px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);text-decoration:none;transition:border-color .25s,transform .25s}
 a.gxf-card:hover{border-color:rgba(255,255,255,.24);transform:translateY(-2px)}
 .gxf-tag{flex:none;font-family:"DM Sans",system-ui,sans-serif;font-size:.74rem;font-weight:500;line-height:1.4;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:rgba(231,236,245,.75);white-space:nowrap}
 .gxf-card.is-here{border-color:var(--gxf-borde);background:var(--gxf-fondo)}
@@ -506,10 +506,10 @@ a.gxf-card:hover{border-color:rgba(255,255,255,.24);transform:translateY(-2px)}
 .gxf-logo.home b{color:#C9974A}
 .gxf-logo.home small{margin-right:-.22em;margin-top:3px;font-size:.42em;font-weight:500;letter-spacing:.22em;color:#A9BDB8}
 @media (min-width:1080px){.gxf-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:480px){.gxf{padding:18px}.gxf-card{padding:14px}.gxf-logo{font-size:1.1rem}}
+@media (max-width:480px){.gxf{padding:14px}.gxf-card{padding:10px 12px}.gxf-logo{font-size:1.1rem}}
 /* FAMILIA GESTIX · fin */
 /* Familia Gestix · colores de este sitio (tarjeta "Estás aquí") */
-.gxf{--gxf-radio:var(--r-lg);--gxf-borde:rgba(255,107,26,.5);--gxf-fondo:rgba(255,107,26,.07);--gxf-etiqueta:var(--grad);--gxf-etiqueta-texto:var(--ink);margin:0 0 28px}
+.gxf{--gxf-radio:var(--r-lg);--gxf-borde:rgba(255,107,26,.5);--gxf-fondo:rgba(255,107,26,.07);--gxf-etiqueta:var(--grad);--gxf-etiqueta-texto:var(--ink);margin:0 0 16px}
 .footer-bottom a{color:var(--go2);font-weight:600;transition:color .2s}
 .footer-bottom a:hover{color:var(--white)}
 @media (min-width:720px){.f-grid{grid-template-columns:1.4fr 1fr 1fr}}
@@ -530,7 +530,7 @@ a.gxf-card:hover{border-color:rgba(255,255,255,.24);transform:translateY(-2px)}
 .gx-badge{position:fixed;left:16px;bottom:20px;z-index:90;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:linear-gradient(135deg,#C2410C,#9A3412);color:#fff;font-size:.82rem;font-weight:600;box-shadow:0 10px 24px -10px rgba(194,65,12,.8);transition:transform .25s,box-shadow .25s;border:1px solid rgba(255,255,255,.14)}
 .gx-badge:hover{transform:translateY(-3px);box-shadow:0 16px 30px -10px rgba(194,65,12,.95)}
 .gx-badge svg{width:15px;height:15px}
-@media (max-width:620px){.footer{padding-bottom:96px}.gx-badge{padding:7px 11px;font-size:.7rem;left:10px;bottom:24px}.wa-float{right:14px;bottom:16px;width:56px;height:56px}.to-top{right:18px;bottom:88px;width:44px;height:44px}}
+@media (max-width:620px){.footer{padding-bottom:84px}.gx-badge{padding:7px 11px;font-size:.7rem;left:10px;bottom:24px}.wa-float{right:14px;bottom:16px;width:56px;height:56px}.to-top{right:18px;bottom:88px;width:44px;height:44px}}
 
 /* Modales */
 dialog.modal{width:min(820px,calc(100% - 24px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line2);border-radius:24px;background:#0D1322;color:var(--text);box-shadow:0 40px 100px rgba(0,0,0,.7);overflow:hidden}
