@@ -225,22 +225,6 @@ section{position:relative}
 .marquee-track span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--go);opacity:.8}
 @keyframes marq{to{transform:translateX(-50%)}}
 
-/* Familia Gestix */
-.family{padding:56px 0 0}
-.family-box{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:26px;border-radius:var(--r-lg);border:1px solid var(--line);background:linear-gradient(120deg,rgba(255,107,26,.06),rgba(255,255,255,.02))}
-.family-box>p{margin:0;color:var(--muted);font-size:.95rem}
-.family-list{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
-.fam>span:first-child{min-width:0}
-.fam{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);transition:border-color .25s,transform .25s}
-a.fam:hover{border-color:var(--line2);transform:translateY(-2px)}
-.fam .wm{font-family:var(--font-h);font-weight:800;font-size:1.15rem;color:var(--white);letter-spacing:-.02em}
-.fam .wm .p{color:#00c2e0}.fam .wm .h{color:#C9D3E6}
-.fam small{display:block;color:var(--muted);font-size:.8rem;font-family:var(--font-b);font-weight:400;letter-spacing:0}
-.fam .tag{font-size:.72rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
-.fam.here{border-color:rgba(255,107,26,.5);background:rgba(255,107,26,.07)}
-.fam.here .tag{background:var(--grad);color:var(--ink);border-color:transparent;font-weight:600}
-@media (min-width:860px){.family-box{grid-template-columns:240px 1fr;align-items:center}.family-list{grid-template-columns:repeat(3,1fr)}}
-
 /* Servicios */
 .services{display:grid;gap:18px;grid-template-columns:1fr}
 .svc{position:relative;padding:30px 26px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);overflow:hidden;transition:transform .35s ease,border-color .35s ease;display:flex;flex-direction:column}
@@ -498,10 +482,38 @@ fieldset.field{border:0;padding:0;margin:0}
 .f-col button.linklike:hover{color:var(--go2)}
 .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08)}
 .footer-bottom p{margin:0;font-size:.86rem;color:rgba(231,236,245,.55)}
+/* FAMILIA GESTIX · inicio — bloque compartido: mismo código en gestixpro, gestixgo y gestixhome.
+   Logos oficiales: si cambia un logo en cualquiera de las 3 webs, actualizar este bloque en las 3. */
+.gxf{margin-top:40px;padding:24px;border-radius:var(--gxf-radio,20px);border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.025);display:grid;gap:18px}
+.gxf-intro{margin:0;font-family:"DM Sans",system-ui,sans-serif;font-size:.92rem;line-height:1.6;color:rgba(231,236,245,.62)}
+.gxf-intro strong{display:block;color:#fff;font-weight:600;font-size:1rem}
+.gxf-list{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.gxf-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding:16px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);text-decoration:none;transition:border-color .25s,transform .25s}
+a.gxf-card:hover{border-color:rgba(255,255,255,.24);transform:translateY(-2px)}
+.gxf-tag{flex:none;font-family:"DM Sans",system-ui,sans-serif;font-size:.74rem;font-weight:500;line-height:1.4;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:rgba(231,236,245,.75);white-space:nowrap}
+.gxf-card.is-here{border-color:var(--gxf-borde);background:var(--gxf-fondo)}
+.gxf-card.is-here .gxf-tag{background:var(--gxf-etiqueta);color:var(--gxf-etiqueta-texto);border-color:transparent;font-weight:600}
+.gxf-logo{display:inline-flex;flex-direction:column;align-items:flex-end;font-family:"Syne",system-ui,sans-serif;font-weight:800;font-size:1.25rem;line-height:1.05;color:#fff;white-space:nowrap}
+.gxf-logo b{font-weight:800}
+.gxf-logo small{display:block;font-family:"DM Sans",system-ui,sans-serif;text-transform:uppercase}
+.gxf-logo.pro{letter-spacing:-.02em}
+.gxf-logo.pro b{color:#00c2e0}
+.gxf-logo.pro small{margin-right:-.22em;margin-top:3px;font-size:.42em;font-weight:600;letter-spacing:.22em;color:#7a8eab}
+.gxf-logo.go{letter-spacing:-.02em;line-height:1}
+.gxf-logo.go b{color:#FF6B1A}
+.gxf-logo.go small{margin-top:.35em;font-size:.4em;font-weight:500;letter-spacing:.14em;color:#9AA6BD}
+.gxf-logo.home{letter-spacing:-.01em}
+.gxf-logo.home b{color:#C9974A}
+.gxf-logo.home small{margin-right:-.22em;margin-top:3px;font-size:.42em;font-weight:500;letter-spacing:.22em;color:#A9BDB8}
+@media (min-width:1080px){.gxf-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:480px){.gxf{padding:18px}.gxf-card{padding:14px}.gxf-logo{font-size:1.1rem}}
+/* FAMILIA GESTIX · fin */
+/* Familia Gestix · colores de este sitio (tarjeta "Estás aquí") */
+.gxf{--gxf-radio:var(--r-lg);--gxf-borde:rgba(255,107,26,.5);--gxf-fondo:rgba(255,107,26,.07);--gxf-etiqueta:var(--grad);--gxf-etiqueta-texto:var(--ink);margin:0 0 28px}
 .footer-bottom a{color:var(--go2);font-weight:600;transition:color .2s}
 .footer-bottom a:hover{color:var(--white)}
 @media (min-width:720px){.f-grid{grid-template-columns:1.4fr 1fr 1fr}}
-@media (min-width:1080px){.f-grid{grid-template-columns:1.6fr 1fr 1fr 1fr 1.1fr}}
+@media (min-width:1080px){.f-grid{grid-template-columns:1.6fr 1fr 1fr 1.1fr}}
 
 /* Flotantes */
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:90;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.6);animation:popIn .6s 1s cubic-bezier(.2,1.4,.4,1) both;transition:transform .25s}
@@ -722,20 +734,6 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
     <span>Camping El Edén</span><span>Cajón del Maipo</span><span>Valparaíso</span><span>Viña del Mar</span><span>Valle de Colchagua</span><span>Torres del Paine</span><span>San Pedro de Atacama</span><span>Pucón</span><span>Valle del Elqui</span><span>Mendoza · Argentina</span>
   </div>
 </div>
-
-<!-- Familia Gestix -->
-<section class="family" aria-labelledby="fam-title">
-  <div class="wrap">
-    <div class="family-box reveal">
-      <p id="fam-title"><strong style="color:var(--white)">Parte de la familia Gestix.</strong> Tres empresas hermanas que comparten una misma forma de trabajar: orden, tecnología y trato directo.</p>
-      <div class="family-list">
-        <a class="fam" href="https://gestixpro.cl/" target="_blank" rel="noopener"><span><span class="wm">Gestix<span class="p">Pro</span></span><small>Agencia digital</small></span><span class="tag">Visitar</span></a>
-        <div class="fam"><span><span class="wm">Gestix<span class="h">Home</span></span><small>Corredora de propiedades</small></span><span class="tag">Próximamente</span></div>
-        <div class="fam here"><span><span class="wm">Gestix<span class="grad-text">Go</span></span><small>Transporte y turismo</small></span><span class="tag">Estás aquí</span></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- SERVICIOS -->
 <section class="sec" id="servicios" aria-labelledby="svc-title">
@@ -1164,9 +1162,18 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
       </div>
       <div class="f-col"><h4>Servicios</h4><ul><li><a href="#servicios">Turismo</a></li><li><a href="#servicios">Transporte de pasajeros</a></li><li><a href="#servicios">Transporte de personal</a></li><li><a href="#servicios">Encomiendas</a></li><li><a href="#destinos">Viajes especiales</a></li></ul></div>
       <div class="f-col"><h4>GestixGo</h4><ul><li><a href="#el-eden">Camping El Edén</a></li><li><a href="#software">Software de gestión</a></li><li><a href="#conductores">Trabaja con nosotros</a></li><li><a href="#blog">Blog</a></li><li><a href="#faq">Preguntas frecuentes</a></li></ul></div>
-      <div class="f-col"><h4>Familia Gestix</h4><ul><li><a href="https://gestixpro.cl/" target="_blank" rel="noopener">GestixPro · Agencia digital</a></li><li>GestixHome · Corredora de propiedades (próximamente)</li></ul></div>
       <div class="f-col"><h4>Contacto</h4><ul><li><a data-wa="general" href="#contacto">WhatsApp +56 9 7523 3425</a></li><li>Santiago, Chile</li><li><a href="#politica-de-privacidad" data-privacidad>Política de privacidad</a></li><li id="cookiePrefsLi" hidden><button type="button" class="linklike" id="cookiePrefs">Preferencias de cookies</button></li></ul></div>
     </div>
+    <!-- FAMILIA GESTIX · inicio (bloque compartido: mismo código en las 3 webs; solo cambia la tarjeta "Estás aquí") -->
+    <div class="gxf" role="group" aria-labelledby="gxf-titulo">
+      <p class="gxf-intro" id="gxf-titulo"><strong>Parte de la familia Gestix.</strong>Tres empresas hermanas que comparten una misma forma de trabajar: orden, tecnología y trato directo.</p>
+      <div class="gxf-list">
+        <a class="gxf-card" href="https://gestixpro.cl/" target="_blank" rel="noopener" aria-label="GestixPro, Agencia Digital: visitar sitio"><span class="gxf-logo pro"><span>Gestix<b>Pro</b></span><small>Agencia Digital</small></span><span class="gxf-tag">Visitar</span></a>
+        <div class="gxf-card is-here" aria-current="page" aria-label="GestixGo, Transporte de Pasajeros: estás aquí"><span class="gxf-logo go"><span>Gestix<b>Go</b></span><small>Transporte de Pasajeros</small></span><span class="gxf-tag">Estás aquí</span></div>
+        <a class="gxf-card" href="https://soyleomunoz.github.io/gestixhome/" target="_blank" rel="noopener" aria-label="GestixHome, Venta de Propiedades: visitar sitio"><span class="gxf-logo home"><span>Gestix<b>Home</b></span><small>Venta de Propiedades</small></span><span class="gxf-tag">Visitar</span></a>
+      </div>
+    </div>
+    <!-- FAMILIA GESTIX · fin -->
     <div class="footer-bottom">
       <p>© <span id="year"></span> GestixGo. Todos los derechos reservados.</p>
       <p>Hecho con 💛 en Santiago, Chile · Desarrollado por <a href="https://gestixpro.cl/" target="_blank" rel="noopener">GestixPro</a></p>
