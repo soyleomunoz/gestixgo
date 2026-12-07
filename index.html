@@ -713,7 +713,7 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
 
     <div class="hero-visual">
       <div class="map-card" data-depth="8" aria-hidden="true">
-        <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" style="overflow:visible">
+        <svg viewBox="-40 0 400 400" preserveAspectRatio="xMidYMid meet" style="overflow:visible">
           <defs>
             <linearGradient id="gradRoute" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B1A"/><stop offset="1" stop-color="#FFB020"/></linearGradient>
             <pattern id="mgrid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
@@ -733,14 +733,14 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
           <path class="route live" d="M170 210 C166 244 150 272 126 272"/>
           <path id="r3" class="route base" d="M170 210 C200 200 220 190 242 222"/>
           <path class="route live" d="M170 210 C200 200 220 190 242 222"/>
-          <path id="r4" class="route base" d="M170 210 C220 150 300 130 352 160"/>
-          <path class="route live" d="M170 210 C220 150 300 130 352 160"/>
+          <path id="r4" class="route base" d="M170 210 C215 150 270 130 312 160"/>
+          <path class="route live" d="M170 210 C215 150 270 130 312 160"/>
           <!-- Vehículo en ruta -->
           <g>
             <circle r="6" fill="#FFB020"><animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#r4"/></animateMotion></circle>
-            <circle r="5" fill="#FF6B1A"><animateMotion dur="3.6s" repeatCount="indefinite" begin="1s"><mpath href="#r2"/></animateMotion></circle>
-            <circle r="5" fill="#2DD4BF"><animateMotion dur="3.2s" repeatCount="indefinite" begin=".5s"><mpath href="#r1"/></animateMotion></circle>
-            <circle r="5" fill="#FFD27A"><animateMotion dur="2.8s" repeatCount="indefinite" begin="1.5s"><mpath href="#r3"/></animateMotion></circle>
+            <circle visibility="hidden" r="5" fill="#FF6B1A"><set attributeName="visibility" to="visible" begin="1s"/><animateMotion dur="3.6s" repeatCount="indefinite" begin="1s"><mpath href="#r2"/></animateMotion></circle>
+            <circle visibility="hidden" r="5" fill="#2DD4BF"><set attributeName="visibility" to="visible" begin=".5s"/><animateMotion dur="3.2s" repeatCount="indefinite" begin=".5s"><mpath href="#r1"/></animateMotion></circle>
+            <circle visibility="hidden" r="5" fill="#FFD27A"><set attributeName="visibility" to="visible" begin="1.5s"/><animateMotion dur="2.8s" repeatCount="indefinite" begin="1.5s"><mpath href="#r3"/></animateMotion></circle>
           </g>
           <!-- Valparaíso: barquito meciéndose sobre las olas -->
           <g class="ani-boat" transform="translate(20 152)">
@@ -769,7 +769,7 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
             </g>
           </g>
           <!-- Mendoza: botella que sirve vino en una copa -->
-          <g class="ani-wine" transform="translate(352 132)">
+          <g class="ani-wine" transform="translate(312 132)">
             <defs><clipPath id="copaClip"><path d="M-6 -10h12c0 7-2.5 10-6 10s-6-3-6-10Z"/></clipPath></defs>
             <path class="chorro" d="M2 -17.5V-2" stroke="#9F1239" stroke-width="1.6" stroke-linecap="round"/>
             <g clip-path="url(#copaClip)"><rect class="vino" x="-7" y="-10" width="14" height="11" fill="#9F1239"/></g>
@@ -785,7 +785,7 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
           <g class="node" transform="translate(52 150)"><circle class="halo" r="8"/><circle class="core" r="5"/><text x="-4" y="-27">Valparaíso</text></g>
           <g class="node" transform="translate(126 272)"><circle class="halo" r="8"/><circle class="core" r="5"/><text x="-23" y="4" text-anchor="end">Camping El Edén</text></g>
           <g class="node" transform="translate(242 222)"><circle class="halo" r="8"/><circle class="core" r="5"/><text x="0" y="34" text-anchor="middle">Cajón del Maipo</text></g>
-          <g class="node" transform="translate(352 160)"><circle class="halo" r="8"/><circle class="core" r="5"/><text x="0" y="34" text-anchor="middle">Mendoza · ARG</text></g>
+          <g class="node" transform="translate(312 160)"><circle class="halo" r="8"/><circle class="core" r="5"/><text x="0" y="34" text-anchor="middle">Mendoza · ARG</text></g>
         </svg>
       </div>
       <div class="float-card chip-soft" data-depth="-12">
