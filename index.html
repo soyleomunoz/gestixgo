@@ -517,6 +517,8 @@ a.gxf-card:hover{border-color:rgba(255,255,255,.24);transform:translateY(-2px)}
 .gxf{--gxf-radio:var(--r-lg);--gxf-borde:rgba(255,107,26,.5);--gxf-fondo:rgba(255,107,26,.07);--gxf-etiqueta:var(--grad);--gxf-etiqueta-texto:var(--ink);--gxf-brillo:rgba(255,107,26,.22);margin:0 0 16px}
 .footer-bottom a{color:var(--go2);font-weight:600;transition:color .2s}
 .footer-bottom a:hover{color:var(--white)}
+.footer-bottom .marca-txt{color:var(--white);font-weight:inherit}.marca-txt .go{color:var(--go)}.marca-txt .pro{color:#00c2e0}
+.footer-bottom a.marca-txt:hover{opacity:.8}
 @media (min-width:720px){.f-grid{grid-template-columns:1.4fr 1fr 1fr}}
 @media (min-width:1080px){.f-grid{grid-template-columns:1.6fr 1fr 1fr 1.1fr}}
 
@@ -1180,8 +1182,8 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
     </div>
     <!-- FAMILIA GESTIX · fin -->
     <div class="footer-bottom">
-      <p>© <span id="year"></span> GestixGo. Todos los derechos reservados.</p>
-      <p>Hecho con 💛 en Santiago, Chile · Desarrollado por <a href="https://gestixpro.cl/" target="_blank" rel="noopener">GestixPro</a></p>
+      <p>© <span id="year"></span> <span class="marca-txt">Gestix<span class="go">Go</span></span>. Todos los derechos reservados.</p>
+      <p>Hecho con 💛 en Santiago, Chile · Desarrollado por <a class="marca-txt" href="https://gestixpro.cl/" target="_blank" rel="noopener">Gestix<span class="pro">Pro</span></a></p>
     </div>
   </div>
 </footer>
