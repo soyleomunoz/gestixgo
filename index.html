@@ -217,6 +217,7 @@ section{position:relative}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @media (min-width:980px){.hero-inner{grid-template-columns:1.08fr .92fr}.hero-visual{margin:0}}
 @media (max-width:520px){.chip-soft{right:0;top:-6px}.hero-visual{margin-bottom:24px}.trip{bottom:-24px}}
+@media (max-width:380px){.hero-visual{margin-bottom:44px}.trip{bottom:-44px}}
 @media (max-width:340px){.trip-route{font-size:.8rem}.trip{width:92%;bottom:-48px}.hero-visual{margin-bottom:48px}}
 
 /* Marquesina de destinos */
@@ -703,8 +704,8 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
           <!-- Rutas -->
           <path id="r1" class="route base" d="M170 210 C130 200 90 170 52 150"/>
           <path class="route live" d="M170 210 C130 200 90 170 52 150"/>
-          <path id="r2" class="route base" d="M170 210 C166 236 148 256 126 256"/>
-          <path class="route live" d="M170 210 C166 236 148 256 126 256"/>
+          <path id="r2" class="route base" d="M170 210 C166 244 150 272 126 272"/>
+          <path class="route live" d="M170 210 C166 244 150 272 126 272"/>
           <path id="r3" class="route base" d="M170 210 C200 200 220 190 242 222"/>
           <path class="route live" d="M170 210 C200 200 220 190 242 222"/>
           <path id="r4" class="route base" d="M170 210 C220 150 300 130 352 160"/>
@@ -714,11 +715,12 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
             <circle r="6" fill="#FFB020"><animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#r4"/></animateMotion></circle>
             <circle r="5" fill="#FF6B1A"><animateMotion dur="3.6s" repeatCount="indefinite" begin="1s"><mpath href="#r2"/></animateMotion></circle>
             <circle r="5" fill="#2DD4BF"><animateMotion dur="3.2s" repeatCount="indefinite" begin=".5s"><mpath href="#r1"/></animateMotion></circle>
+            <circle r="5" fill="#FFD27A"><animateMotion dur="2.8s" repeatCount="indefinite" begin="1.5s"><mpath href="#r3"/></animateMotion></circle>
           </g>
           <!-- Nodos -->
           <g class="node main" transform="translate(170 210)"><circle class="halo" r="10"/><circle class="core" r="7"/><text x="-10" y="-24" text-anchor="middle">Santiago</text></g>
           <g class="node" transform="translate(52 150)"><circle class="halo" r="8"/><circle class="core" r="5"/><text x="-4" y="-12">Valparaíso</text></g>
-          <g class="node" transform="translate(126 256)"><circle class="halo" r="8"/><circle class="core" r="5"/><text x="-11" y="4" text-anchor="end">Camping El Edén</text></g>
+          <g class="node" transform="translate(126 272)"><circle class="halo" r="8"/><circle class="core" r="5"/><text x="-11" y="4" text-anchor="end">Camping El Edén</text></g>
           <g class="node" transform="translate(242 222)"><circle class="halo" r="8"/><circle class="core" r="5"/><text x="0" y="24" text-anchor="middle">Cajón del Maipo</text></g>
           <g class="node" transform="translate(352 160)"><circle class="halo" r="8"/><circle class="core" r="5"/><text x="0" y="24" text-anchor="middle">Mendoza · ARG</text></g>
         </svg>
