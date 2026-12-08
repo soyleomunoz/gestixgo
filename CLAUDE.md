@@ -16,3 +16,12 @@ Es **el mismo código en las 3 webs** (soyleomunoz/gestixpro, soyleomunoz/gestix
 - **Si cambia el logo (nombre, texto pequeño, colores, tipografía) de cualquiera de las 3 empresas, actualizar de inmediato
   la franja en las 3 webs**, para que los logos oficiales queden siempre en sintonía. Lo mismo si cambia el dominio de alguna
   (enlaces de "Visitar": hoy gestixpro.cl y soyleomunoz.github.io/gestixgo|gestixhome).
+
+## Regla fija: lista de clientes (la lee la web Familia Gestix)
+
+En `index.html`, justo antes de la sección `<!-- EL EDÉN -->`, va el bloque `<script type="application/json" id="clientes-gestixgo">`
+con la lista de clientes de GestixGo. **Cada vez que se sume un cliente (o cambie uno), actualizar esa lista**: nombre, descripción,
+imagen (ruta dentro de este repo), alt, url de su web (opcional) y etiqueta (ej. "Cliente principal", "Cliente").
+La web de la familia Gestix (soyleomunoz/familiagestix) la lee sola cada hora y actualiza su sección "Proyectos y clientes".
+No cambiar el `id` del bloque ni el formato JSON.
+
