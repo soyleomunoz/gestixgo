@@ -10,11 +10,11 @@
 
 ## Páginas principales
 
-- [Inicio](https://soyleomunoz.github.io/gestixgo/): servicios, destinos, Camping El Edén, software de gestión, conductores, blog, preguntas frecuentes y contacto
+- [Inicio](https://www.gestixgo.cl/): servicios, destinos, Camping El Edén, software de gestión, conductores, blog, preguntas frecuentes y contacto
 
 ## Blog de transporte y turismo
 
-- [Escapadas desde Santiago: 6 destinos para un día o un fin de semana](https://soyleomunoz.github.io/gestixgo/blog/escapadas-desde-santiago-destinos-un-dia-fin-de-semana.html): Seis escapadas desde Santiago para un día o un fin de semana: Isla de Maipo y el Camping El Edén, el Cajón del Maipo, Valparaíso y Viña del Mar, Casablanca, Colchagua y más, con datos para planificar.
-- [De Santiago a Mendoza por el Paso Los Libertadores: guía práctica](https://soyleomunoz.github.io/gestixgo/blog/santiago-a-mendoza-paso-los-libertadores-guia.html): Guía práctica para viajar de Santiago a Mendoza por el Paso Los Libertadores: distancia, horarios habituales, cierres por nieve, documentos y controles en la frontera.
-- [Qué necesitas para trabajar como conductor de pasajeros en Chile](https://soyleomunoz.github.io/gestixgo/blog/requisitos-conductor-transporte-pasajeros-chile.html): Qué licencia necesitas para trabajar como conductor de pasajeros en Chile (A1, A2 o A3), qué documentos debe tener tu vehículo y cómo emitir boleta o factura por tus servicios.
-- [Del Excel al software: cómo ordenar una empresa de transporte](https://soyleomunoz.github.io/gestixgo/blog/del-excel-al-software-gestion-empresa-de-transporte.html): Por qué los grupos de WhatsApp y las planillas Excel se quedan cortos para gestionar una empresa de transporte, y qué conviene automatizar primero con un software de gestión.
+- [Escapadas desde Santiago: 6 destinos para un día o un fin de semana](https://www.gestixgo.cl/blog/escapadas-desde-santiago-destinos-un-dia-fin-de-semana.html): Seis escapadas desde Santiago para un día o un fin de semana: Isla de Maipo y el Camping El Edén, el Cajón del Maipo, Valparaíso y Viña del Mar, Casablanca, Colchagua y más, con datos para planificar.
+- [De Santiago a Mendoza por el Paso Los Libertadores: guía práctica](https://www.gestixgo.cl/blog/santiago-a-mendoza-paso-los-libertadores-guia.html): Guía práctica para viajar de Santiago a Mendoza por el Paso Los Libertadores: distancia, horarios habituales, cierres por nieve, documentos y controles en la frontera.
+- [Qué necesitas para trabajar como conductor de pasajeros en Chile](https://www.gestixgo.cl/blog/requisitos-conductor-transporte-pasajeros-chile.html): Qué licencia necesitas para trabajar como conductor de pasajeros en Chile (A1, A2 o A3), qué documentos debe tener tu vehículo y cómo emitir boleta o factura por tus servicios.
+- [Del Excel al software: cómo ordenar una empresa de transporte](https://www.gestixgo.cl/blog/del-excel-al-software-gestion-empresa-de-transporte.html): Por qué los grupos de WhatsApp y las planillas Excel se quedan cortos para gestionar una empresa de transporte, y qué conviene automatizar primero con un software de gestión.

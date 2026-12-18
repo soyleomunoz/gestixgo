@@ -21,4 +21,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://soyleomunoz.github.io/gestixgo/sitemap.xml
+Sitemap: https://www.gestixgo.cl/sitemap.xml
