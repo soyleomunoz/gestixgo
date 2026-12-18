@@ -15,7 +15,7 @@ Es **el mismo código en las 3 webs** (soyleomunoz/gestixpro, soyleomunoz/gestix
   `--gxf-*` del bloque "Familia Gestix · colores de este sitio", que va fuera de los marcadores y es propio de cada web.
 - **Si cambia el logo (nombre, texto pequeño, colores, tipografía) de cualquiera de las 3 empresas, actualizar de inmediato
   la franja en las 3 webs**, para que los logos oficiales queden siempre en sintonía. Lo mismo si cambia el dominio de alguna
-  (enlaces de "Visitar": hoy gestixpro.cl, www.gestixgo.cl y soyleomunoz.github.io/gestixhome).
+  (enlaces de "Visitar": hoy gestixpro.cl, www.gestixgo.cl y www.gestixhome.cl).
 
 ## Regla fija: lista de clientes (la lee la web Familia Gestix)
 
