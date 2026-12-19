@@ -554,6 +554,27 @@ a.gxf-card:hover{border-color:rgba(255,255,255,.24);transform:translateY(-2px)}
 /* FAMILIA GESTIX · fin */
 /* Familia Gestix · colores de este sitio (tarjeta "Estás aquí") */
 .gxf{--gxf-radio:var(--r-lg);--gxf-borde:rgba(255,107,26,.5);--gxf-fondo:rgba(255,107,26,.07);--gxf-etiqueta:var(--grad);--gxf-etiqueta-texto:var(--ink);--gxf-brillo:rgba(255,107,26,.22);margin:0 0 16px}
+/* PUBLICIDAD FAMILIA GESTIX · inicio — publicidad de las empresas hermanas al final de cada entrada del blog (modal).
+   Mismo CSS en gestixpro y gestixgo (GestixHome no tiene blog). Usa los logos, colores y animación de la franja
+   Familia Gestix del footer (clases .gxf-logo y keyframes gxf-pulso / gxf-brillo) y la altura de la publicidad de KenpoChile.
+   Cada tarjeta lleva los colores de la tarjeta "Estás aquí" de su propia web. */
+.gxa{container-type:inline-size;margin:1.6rem 0 .4rem}
+.gxa-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gxa-card{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;padding:15px 16px 10px;border-radius:14px;border:1px solid var(--gxa-borde);background:linear-gradient(var(--gxa-fondo),var(--gxa-fondo)),var(--gxa-base);color:#fff;text-decoration:none;--gxf-brillo:var(--gxa-brillo);animation:gxf-pulso 3.2s ease-in-out infinite;transition:transform .25s,filter .25s}
+.gxa-card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,transparent 35%,var(--gxa-brillo) 50%,transparent 65%);background-size:250% 100%;animation:gxf-brillo 5.2s ease-in-out infinite}
+.gxa-card + .gxa-card::after{animation-delay:-2.6s}
+.gxa a.gxa-card{color:#fff;text-decoration:none}
+a.gxa-card:hover{transform:translateY(-2px);filter:brightness(1.08)}
+a.gxa-card:focus-visible{outline:2px solid var(--gxa-borde);outline-offset:2px}
+.gxa-pub{position:absolute;top:3px;left:16px;font-family:"DM Sans",system-ui,sans-serif;font-size:.55rem;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;color:rgba(231,236,245,.4)}
+.gxa .gxf-logo{font-size:1.25rem}
+.gxa-tag{flex:none;font-family:"DM Sans",system-ui,sans-serif;font-size:.74rem;font-weight:600;line-height:1.4;padding:6px 14px;border-radius:999px;background:var(--gxa-etiqueta);color:var(--gxa-etiqueta-texto);white-space:nowrap}
+.gxa-card.pro{--gxa-base:#091836;--gxa-borde:rgba(0,194,224,.5);--gxa-fondo:rgba(0,194,224,.07);--gxa-etiqueta:linear-gradient(135deg,#0a4bda,#1e6fff);--gxa-etiqueta-texto:#fff;--gxa-brillo:rgba(0,194,224,.22)}
+.gxa-card.go{--gxa-base:#05080F;--gxa-borde:rgba(255,107,26,.5);--gxa-fondo:rgba(255,107,26,.07);--gxa-etiqueta:linear-gradient(135deg,#FF6B1A 0%,#FF8A2A 45%,#FFB020 100%);--gxa-etiqueta-texto:#0A0E17;--gxa-brillo:rgba(255,107,26,.22)}
+.gxa-card.home{--gxa-base:#0A2321;--gxa-borde:rgba(201,151,74,.6);--gxa-fondo:rgba(201,151,74,.08);--gxa-etiqueta:#C9974A;--gxa-etiqueta-texto:#1A1508;--gxa-brillo:rgba(201,151,74,.24)}
+@container (max-width:600px){.gxa-list{gap:8px}.gxa-card{flex-direction:column;justify-content:center;gap:7px;padding:17px 8px 10px}.gxa-pub{left:0;right:0;text-align:center}.gxa .gxf-logo{font-size:1.02rem}.gxa-tag{font-size:.7rem;padding:5px 12px}}
+@media (prefers-reduced-motion:reduce){.gxa-card,.gxa-card::after{animation:none}a.gxa-card:hover{transform:none}}
+/* PUBLICIDAD FAMILIA GESTIX · fin */
 .footer-bottom a{color:var(--go2);font-weight:600;transition:color .2s}
 .footer-bottom a:hover{color:var(--white)}
 .footer-bottom .marca-txt{color:var(--white);font-weight:inherit}.marca-txt .go{color:var(--go)}.marca-txt .pro{color:#00c2e0}
@@ -1912,12 +1933,14 @@ const ARTICLES = {
 };
 const SITE_URL = 'https://www.gestixgo.cl/';
 const bm = $('#blogModal'), bmBody = $('#bmBody');
+// Publicidad de las empresas hermanas (GestixPro y GestixHome), al final de cada entrada (CSS: PUBLICIDAD FAMILIA GESTIX).
+const GXA_HTML = '<aside class="gxa" aria-label="Publicidad de la familia Gestix"><div class="gxa-list"><a class="gxa-card pro" href="https://gestixpro.cl/" target="_blank" rel="noopener" aria-label="Publicidad: GestixPro, Agencia Digital. Visitar web"><span class="gxa-pub">Publicidad</span><span class="gxf-logo pro"><span>Gestix<b>Pro</b></span><small>Agencia Digital</small></span><span class="gxa-tag">Visitar web</span></a><a class="gxa-card home" href="https://www.gestixhome.cl/" target="_blank" rel="noopener" aria-label="Publicidad: GestixHome, Venta de Propiedades. Visitar web"><span class="gxa-pub">Publicidad</span><span class="gxf-logo home"><span>Gestix<b>Home</b></span><small>Venta de Propiedades</small></span><span class="gxa-tag">Visitar web</span></a></div></aside>';
 function esc(t){ const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
 function abrirArticulo(clave, origen){
   const a = ARTICLES[clave]; if (!a) return;
   origenFoco = origen || null;
   bmBody.innerHTML = '<span class="post-cat" style="display:block;color:var(--go2);font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">' + esc(a.cat) + '</span><h2 id="bmTitle">' + esc(a.title) + '</h2><p class="meta">' + esc(a.date) + '</p><figure class="cover"><img src="' + a.cover + '" alt="" width="1200" height="630"></figure>' + a.html +
-    '<div class="art-cta"><p><strong>¿Quieres coordinar un viaje o un servicio con nosotros?</strong> Escríbenos y te respondemos a la brevedad.</p><a class="btn btn-go" target="_blank" rel="noopener" href="' + waUrl(clave === 'software' ? MENSAJES.software : clave === 'conductor' ? MENSAJES.conductor : MENSAJES.general) + '">Escribir por WhatsApp</a></div>';
+    '<div class="art-cta"><p><strong>¿Quieres coordinar un viaje o un servicio con nosotros?</strong> Escríbenos y te respondemos a la brevedad.</p><a class="btn btn-go" target="_blank" rel="noopener" href="' + waUrl(clave === 'software' ? MENSAJES.software : clave === 'conductor' ? MENSAJES.conductor : MENSAJES.general) + '">Escribir por WhatsApp</a></div>' + GXA_HTML;
   $$('a[href^="https://wa.me"]', bmBody).forEach(x => x.addEventListener('click', () => evento('Contact')));
   window.gxArticuloActual = { url: 'blog/' + a.slug + '.html', titulo: a.title };
   abrirModal(bm); bmBody.scrollTop = 0;
