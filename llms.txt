@@ -11,6 +11,8 @@
 ## Páginas principales
 
 - [Inicio](https://www.gestixgo.cl/): servicios, destinos, Camping El Edén, software de gestión, conductores, blog, preguntas frecuentes y contacto
+- [English version](https://www.gestixgo.cl/en/): the same site in English (generated from the Spanish page)
+- [Versão em português](https://www.gestixgo.cl/pt/): o mesmo site em português (gerado a partir da página em espanhol)
 
 ## Blog de transporte y turismo
 

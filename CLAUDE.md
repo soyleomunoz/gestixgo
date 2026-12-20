@@ -37,3 +37,20 @@ publicidad de KenpoChile. Cada tarjeta lleva los colores de la tarjeta "Estás a
 - GestixGo: GestixPro (izquierda) y GestixHome (derecha). HTML en la constante `GXA_HTML`, que se agrega en `abrirArticulo`.
 - GestixHome: GestixPro (izquierda) y GestixGo (derecha). GestixHome aún no tiene blog; cuando lo tenga, copiar el bloque CSS y agregar la fila.
 - Si cambia un logo, color o dominio de alguna empresa, actualizar también estas tarjetas en las webs que las tienen.
+
+## Regla fija: idiomas (español, inglés y portugués)
+
+Mismo enfoque que campingeleden.cl (repo soyleomunoz/eden). `index.html` (español) es la **única fuente**;
+`en/index.html` y `pt/index.html` se generan con `python3 tools/generar_idiomas.py` y **no se editan a mano**.
+
+- Cada texto visible lleva `data-i="clave"` (contenido) o `data-ia="atributo:clave"` (alt, aria-label, placeholder...),
+  y su traducción va en el objeto `I18N` del script principal (`I18N.en` y `I18N.pt`). `I18N.es` solo guarda los textos
+  que arma el JavaScript (mensajes de WhatsApp, errores del formulario, etc.). Los artículos traducidos van en `ARTICLES_I18N`.
+- **Al agregar o cambiar un texto visible, agregar o actualizar también su `data-i` y sus traducciones**; si falta,
+  ese texto queda en español en /en/ y /pt/ (el script lo avisa).
+- La franja Familia Gestix, la publicidad del blog (`GXA_HTML`) y el botón Compartir no llevan marcas, para que su código
+  siga idéntico en las 3 webs: se traducen dentro de `tools/generar_idiomas.py` (`BLOQUES`). Si cambian sus textos, actualizar ahí.
+- La acción "Generar idiomas" regenera /en/ y /pt/ sola en cada push a main que cambie index.html.
+- Las rutas de imágenes, fuentes y enlaces del blog van absolutas (`/img/...`, `/blog/...`) para que funcionen en /en/ y /pt/.
+- La política de privacidad queda en español (versión que rige), con un aviso traducido arriba (`pp_aviso`).
+- El selector guarda la elección en `localStorage` (`gg-idioma`) y el script del `<head>` lleva a la página de ese idioma.

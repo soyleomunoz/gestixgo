@@ -87,9 +87,29 @@
         "Inicio",
         "",
         "servicios, destinos, Camping El Edén, software de gestión, conductores, blog, preguntas frecuentes y contacto"
+      ],
+      [
+        "English version",
+        "en/",
+        "the same site in English (generated from the Spanish page)"
+      ],
+      [
+        "Versão em português",
+        "pt/",
+        "o mesmo site em português (gerado a partir da página em espanhol)"
       ]
     ],
     "titulo_blog": "Blog de transporte y turismo"
   },
-  "nombre_html": "<span style=\"color:#F7F9FC\">Gestix</span><span style=\"color:#FF6B1A\">Go</span>"
+  "nombre_html": "<span style=\"color:#F7F9FC\">Gestix</span><span style=\"color:#FF6B1A\">Go</span>",
+  "paginas_extra": [
+    {
+      "ruta": "en/",
+      "lastmod": "2026-12-20"
+    },
+    {
+      "ruta": "pt/",
+      "lastmod": "2026-12-20"
+    }
+  ]
 }

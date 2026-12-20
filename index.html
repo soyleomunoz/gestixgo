@@ -7,11 +7,36 @@
 <meta name="description" content="GestixGo es una empresa de transporte con base en Santiago: turismo, traslado de pasajeros, transporte de personal y encomiendas, con viajes especiales dentro y fuera de Chile y software de gestión propio.">
 <meta name="keywords" content="transporte de pasajeros Santiago, turismo Chile, transfer Santiago, transporte de personal, encomiendas Santiago, viaje a Mendoza, traslado Camping El Edén, Torres del Paine, conductores con vehículo propio, software gestión de transporte">
 <link rel="canonical" href="https://www.gestixgo.cl/">
+<link rel="alternate" hreflang="es" href="https://www.gestixgo.cl/">
+<link rel="alternate" hreflang="en" href="https://www.gestixgo.cl/en/">
+<link rel="alternate" hreflang="pt" href="https://www.gestixgo.cl/pt/">
+<link rel="alternate" hreflang="x-default" href="https://www.gestixgo.cl/">
+<script>
+/* Cada idioma tiene su propia dirección: / (español), /en/ (inglés), /pt/ (portugués).
+   /en/ y /pt/ se generan desde este archivo con tools/generar_idiomas.py (ver ese archivo).
+   Enlaces con ?lang=en o ?lang=pt, y quien ya eligió otro idioma, pasan a su página. */
+var IDIOMA_PAGINA = "es";
+(function(){
+  try{
+    var q = new URLSearchParams(location.search), p = q.get("lang"), g = null;
+    try{ g = localStorage.getItem("gg-idioma"); }catch(e){}
+    var ok = { es:1, en:1, pt:1 };
+    var destino = ok[p] ? p : (IDIOMA_PAGINA === "es" && (g === "en" || g === "pt") ? g : null);
+    if(destino && destino !== IDIOMA_PAGINA){
+      q.delete("lang");
+      var s = q.toString();
+      location.replace((destino === "es" ? "/" : "/" + destino + "/") + (s ? "?" + s : "") + location.hash);
+    }
+  }catch(e){}
+})();
+</script>
 <meta name="theme-color" content="#070B14">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:site_name" content="GestixGo">
 <meta property="og:title" content="GestixGo | Tú disfruta el viaje. Nosotros manejamos.">
 <meta property="og:description" content="Turismo, traslado de pasajeros, transporte de personal y encomiendas. Viajes especiales dentro de Chile y a Mendoza, con software de gestión propio.">
@@ -56,11 +81,11 @@
 </script>
 <style>
 /* Tipografías alojadas en el sitio (Fontsource, licencia OFL) */
-@font-face{font-family:"Syne";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/syne-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Syne";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/syne-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"Syne";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/syne-latin-800-normal.woff2) format("woff2")}
-@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/dm-sans-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/dm-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Syne";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/syne-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Syne";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/syne-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Syne";font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/syne-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/dm-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/dm-sans-latin-500-normal.woff2) format("woff2")}
 
 :root{
   --bg:#070B14;--bg2:#0B1120;--surface:#111929;--surface2:#172036;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
@@ -138,6 +163,20 @@ section{position:relative}
 .mobile-menu a:not(.btn){font-family:var(--font-h);font-size:1.5rem;font-weight:700;color:var(--white);padding:12px 0;border-bottom:1px solid var(--line)}
 .mobile-menu .btn{margin-top:20px}
 @media (min-width:1080px){.nav-links,.nav-cta{display:flex}.burger,.mobile-menu{display:none}}
+/* Selector de idioma (mismo enfoque que campingeleden.cl): /, /en/ y /pt/ */
+.nav-end{display:flex;align-items:center;gap:12px;flex:none}
+.idiomas{position:relative;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line2);flex:none}
+.idiomas__pastilla{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--grad);box-shadow:0 6px 16px -6px rgba(255,107,26,.7);transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1);z-index:0}
+.idioma{position:relative;z-index:1;display:flex;align-items:center;gap:6px;min-height:34px;padding:0 10px;border:0;border-radius:999px;background:none;font:700 .74rem/1 var(--font-b);letter-spacing:.06em;color:var(--muted);cursor:pointer;transition:color .3s}
+.idioma:hover{color:var(--white)}
+.idioma[aria-pressed="true"]{color:var(--ink)}
+.idioma:focus-visible{outline:2px solid var(--go2);outline-offset:2px}
+.idioma img{width:18px;height:12px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+body.cambiando main,body.cambiando .footer{opacity:.35;transition:opacity .2s}
+.pp-aviso{margin:0 0 18px;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,176,32,.35);background:rgba(255,176,32,.08);color:var(--text);font-size:.92rem}
+@media (max-width:479px){.idioma__c{display:none}.idioma{padding:0 6px}.nav-end{gap:8px}.nav-inner{gap:10px}.logo{font-size:1.25rem}}
+@media (max-width:359px){.logo small{letter-spacing:.06em}.idioma{padding:0 5px}}
+@media (min-width:1080px) and (max-width:1279px){.nav-links{gap:18px}.idioma img{display:none}.idioma{padding:0 9px}}
 
 /* HERO */
 .hero{min-height:100vh;min-height:100svh;padding:calc(var(--nav-h) + 40px) 0 70px;display:flex;align-items:center;overflow:hidden;isolation:isolate}
@@ -652,36 +691,44 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
 </style>
 </head>
 <body>
-<a class="skip" href="#contenido">Saltar al contenido</a>
+<a class="skip" href="#contenido" data-i="skip">Saltar al contenido</a>
 
 <!-- NAV -->
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a href="#inicio" class="logo" aria-label="GestixGo, Transporte de Pasajeros, ir al inicio"><span class="wm">Gestix<span>Go</span></span><small>Transporte de Pasajeros</small></a>
-    <nav aria-label="Navegación principal">
+    <a href="#inicio" class="logo" aria-label="GestixGo, Transporte de Pasajeros, ir al inicio" data-ia="aria-label:logo_label"><span class="wm">Gestix<span>Go</span></span><small data-i="logo_s">Transporte de Pasajeros</small></a>
+    <nav aria-label="Navegación principal" data-ia="aria-label:nav_label">
       <ul class="nav-links">
-        <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#destinos">Destinos</a></li>
+        <li><a href="#servicios" data-i="nav_serv">Servicios</a></li>
+        <li><a href="#destinos" data-i="nav_dest">Destinos</a></li>
         <li><a href="#el-eden">El Edén</a></li>
         <li><a href="#software">Software</a></li>
-        <li><a href="#conductores">Conductores</a></li>
+        <li><a href="#conductores" data-i="nav_cond">Conductores</a></li>
         <li><a href="#blog">Blog</a></li>
-        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#contacto" data-i="nav_cont">Contacto</a></li>
       </ul>
     </nav>
-    <a class="btn btn-go btn-sm nav-cta" data-wa="general" href="#contacto">Cotizar viaje</a>
-    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
+    <div class="nav-end">
+      <div class="idiomas" role="group" aria-label="Idioma" data-ia="aria-label:lang_label">
+        <span class="idiomas__pastilla" aria-hidden="true"></span>
+        <button class="idioma" type="button" data-lang="es" aria-pressed="true" lang="es" aria-label="Español"><img src="/img/flag-cl.svg" alt="" width="18" height="12"><span class="idioma__c">ES</span></button>
+        <button class="idioma" type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English"><img src="/img/flag-us.svg" alt="" width="18" height="12"><span class="idioma__c">EN</span></button>
+        <button class="idioma" type="button" data-lang="pt" aria-pressed="false" lang="pt" aria-label="Português"><img src="/img/flag-br.svg" alt="" width="18" height="12"><span class="idioma__c">PT</span></button>
+      </div>
+      <a class="btn btn-go btn-sm nav-cta" data-wa="general" href="#contacto" data-i="nav_cta">Cotizar viaje</a>
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu" data-ia="aria-label:menu_open"><span></span></button>
+    </div>
   </div>
 </header>
-<div class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
-  <a href="#servicios">Servicios</a>
-  <a href="#destinos">Destinos</a>
+<div class="mobile-menu" id="mobileMenu" aria-label="Menú móvil" data-ia="aria-label:mm_label">
+  <a href="#servicios" data-i="nav_serv">Servicios</a>
+  <a href="#destinos" data-i="nav_dest">Destinos</a>
   <a href="#el-eden">Camping El Edén</a>
   <a href="#software">Software</a>
-  <a href="#conductores">Conductores</a>
+  <a href="#conductores" data-i="nav_cond">Conductores</a>
   <a href="#blog">Blog</a>
-  <a href="#contacto">Contacto</a>
-  <a class="btn btn-wa" data-wa="general" href="#contacto"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Cotizar por WhatsApp</a>
+  <a href="#contacto" data-i="nav_cont">Contacto</a>
+  <a class="btn btn-wa" data-wa="general" href="#contacto" data-i="mm_wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Cotizar por WhatsApp</a>
 </div>
 
 <!-- Iconos SVG reutilizables -->
@@ -722,17 +769,17 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
   </div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <span class="hero-badge"><b>Nuevo</b> Traslados privados con base en Santiago</span>
+      <span class="hero-badge" data-i="h_badge"><b>Nuevo</b> Traslados privados con base en Santiago</span>
       <h1 id="hero-title">
-        <span class="line"><span>Tú disfruta</span></span>
-        <span class="line"><span>el viaje.</span></span>
-        <span class="line"><span class="grad-text">Nosotros</span></span>
-        <span class="line"><span class="grad-text">manejamos.</span></span>
+        <span class="line"><span data-i="h_l1">Tú disfruta</span></span>
+        <span class="line"><span data-i="h_l2">el viaje.</span></span>
+        <span class="line"><span class="grad-text" data-i="h_l3">Nosotros</span></span>
+        <span class="line"><span class="grad-text" data-i="h_l4">manejamos.</span></span>
       </h1>
-      <p class="hero-sub">Traslados, tours y viajes especiales desde Santiago, para familias, grupos, empresas y turistas. Cotiza gratis por WhatsApp y recibe tu propuesta sin vueltas.</p>
+      <p class="hero-sub" data-i="h_sub">Traslados, tours y viajes especiales desde Santiago, para familias, grupos, empresas y turistas. Cotiza gratis por WhatsApp y recibe tu propuesta sin vueltas.</p>
       <div class="hero-ctas">
-        <a class="btn btn-go" data-wa="general" href="#contacto"><svg aria-hidden="true"><use href="#i-wa"/></svg>Cotiza tu viaje por WhatsApp</a>
-        <a class="btn btn-ghost" href="#servicios">Ver destinos y servicios <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-go" data-wa="general" href="#contacto" data-i="h_cta"><svg aria-hidden="true"><use href="#i-wa"/></svg>Cotiza tu viaje por WhatsApp</a>
+        <a class="btn btn-ghost" href="#servicios" data-i="h_cta2">Ver destinos y servicios <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
 
@@ -815,23 +862,23 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
       </div>
       <div class="float-card chip-soft" data-depth="-12">
         <span class="ic" aria-hidden="true"><svg><use href="#i-cpu"/></svg></span>
-        <span><b>Software propio</b><small>Desarrollado por <a class="chip-gp" href="https://gestixpro.cl/" target="_blank" rel="noopener">Gestix<span>Pro</span></a></small></span>
+        <span><b data-i="chip_b">Software propio</b><small data-i="chip_s">Desarrollado por <a class="chip-gp" href="https://gestixpro.cl/" target="_blank" rel="noopener">Gestix<span>Pro</span></a></small></span>
       </div>
       <div class="float-card trip" data-depth="-20" aria-hidden="true">
-        <div class="trip-top"><span>Servicio programado</span><span class="pill live">En ruta</span></div>
+        <div class="trip-top"><span data-i="trip_t">Servicio programado</span><span class="pill live" data-i="trip_live">En ruta</span></div>
         <div class="trip-route">Santiago <svg><use href="#i-arrow"/></svg> Camping El Edén</div>
         <div class="bar"><i></i></div>
-        <div class="trip-meta"><span>Isla de Maipo</span><span>Seguimiento en el sistema</span></div>
+        <div class="trip-meta"><span>Isla de Maipo</span><span data-i="trip_seg">Seguimiento en el sistema</span></div>
       </div>
     </div>
 
-    <div class="board" role="group" aria-label="Destinos que coordinamos">
-      <div class="board-top"><span class="dot" aria-hidden="true"></span>Destinos que coordinamos</div>
+    <div class="board" role="group" aria-label="Destinos que coordinamos" data-ia="aria-label:board_label">
+      <div class="board-top" data-i="board_t"><span class="dot" aria-hidden="true"></span>Destinos que coordinamos</div>
       <div class="board-row">
         <div class="flap" id="flap" aria-live="off"></div>
-        <span class="board-tag" id="flapTag">Región Metropolitana</span>
+        <span class="board-tag" id="flapTag" data-i="board_tag">Región Metropolitana</span>
       </div>
-      <span class="sr-only">Camping El Edén, Cajón del Maipo, Valparaíso, Torres del Paine, San Pedro de Atacama y Mendoza, entre otros.</span>
+      <span class="sr-only" data-i="board_sr">Camping El Edén, Cajón del Maipo, Valparaíso, Torres del Paine, San Pedro de Atacama y Mendoza, entre otros.</span>
     </div>
   </div>
 </section>
@@ -848,50 +895,50 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
 <section class="sec" id="servicios" aria-labelledby="svc-title">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker">Servicios</span>
-      <h2 id="svc-title">¿Qué necesitas <span class="grad-text">mover hoy?</span></h2>
-      <p>Cuéntanos de dónde sales, a dónde vas y cuándo. Nosotros nos encargamos del resto, desde Santiago a donde lo necesites.</p>
+      <span class="kicker" data-i="svc_k">Servicios</span>
+      <h2 id="svc-title" data-i="svc_h">¿Qué necesitas <span class="grad-text">mover hoy?</span></h2>
+      <p data-i="svc_p">Cuéntanos de dónde sales, a dónde vas y cuándo. Nosotros nos encargamos del resto, desde Santiago a donde lo necesites.</p>
     </div>
     <div class="services">
       <article class="svc reveal">
         <span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-12 4 7 3-4 5 9z"/><circle cx="17" cy="5" r="2"/></svg></span>
-        <span class="svc-tag">Turismo</span>
-        <h3>Pasea sin preocuparte de manejar</h3>
-        <p>Tours y salidas a los panoramas más buscados cerca de Santiago y en todo Chile. Nadie del grupo se pierde la vista ni la degustación.</p>
-        <ul><li>Escapadas de un día y fines de semana</li><li>Viñas, montaña, costa y campings</li><li>Itinerarios a la medida del grupo</li></ul>
-        <a class="more" data-wa="turismo" href="#contacto">Cotizar un tour <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <span class="svc-tag" data-i="svc1_tag">Turismo</span>
+        <h3 data-i="svc1_h">Pasea sin preocuparte de manejar</h3>
+        <p data-i="svc1_p">Tours y salidas a los panoramas más buscados cerca de Santiago y en todo Chile. Nadie del grupo se pierde la vista ni la degustación.</p>
+        <ul><li data-i="svc1_l1">Escapadas de un día y fines de semana</li><li data-i="svc1_l2">Viñas, montaña, costa y campings</li><li data-i="svc1_l3">Itinerarios a la medida del grupo</li></ul>
+        <a class="more" data-wa="turismo" href="#contacto" data-i="svc1_a">Cotizar un tour <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="svc reveal d1">
         <span class="ic"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
-        <span class="svc-tag">Transporte de pasajeros</span>
-        <h3>Llega a tiempo, sin taxis ni estacionamientos</h3>
-        <p>Traslados privados para personas, familias y grupos: aeropuerto, terminales, eventos, matrimonios y viajes programados.</p>
-        <ul><li>Traslados al aeropuerto y terminales</li><li>Eventos, celebraciones y paseos</li><li>Viajes puerta a puerta</li></ul>
-        <a class="more" data-wa="pasajeros" href="#contacto">Cotizar traslado <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <span class="svc-tag" data-i="svc2_tag">Transporte de pasajeros</span>
+        <h3 data-i="svc2_h">Llega a tiempo, sin taxis ni estacionamientos</h3>
+        <p data-i="svc2_p">Traslados privados para personas, familias y grupos: aeropuerto, terminales, eventos, matrimonios y viajes programados.</p>
+        <ul><li data-i="svc2_l1">Traslados al aeropuerto y terminales</li><li data-i="svc2_l2">Eventos, celebraciones y paseos</li><li data-i="svc2_l3">Viajes puerta a puerta</li></ul>
+        <a class="more" data-wa="pasajeros" href="#contacto" data-i="svc2_a">Cotizar traslado <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="svc reveal d2">
         <span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>
-        <span class="svc-tag">Encomiendas</span>
-        <h3>Tu encargo, de un punto a otro, con aviso de entrega</h3>
-        <p>Retiramos y entregamos tus paquetes con coordinación directa, para que sepas cuándo llegan.</p>
-        <ul><li>Retiro y entrega en el día según disponibilidad</li><li>Ideal para pymes y emprendedores</li><li>Envíos programados o puntuales</li></ul>
-        <a class="more" data-wa="encomiendas" href="#contacto">Cotizar envío <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <span class="svc-tag" data-i="svc3_tag">Encomiendas</span>
+        <h3 data-i="svc3_h">Tu encargo, de un punto a otro, con aviso de entrega</h3>
+        <p data-i="svc3_p">Retiramos y entregamos tus paquetes con coordinación directa, para que sepas cuándo llegan.</p>
+        <ul><li data-i="svc3_l1">Retiro y entrega en el día según disponibilidad</li><li data-i="svc3_l2">Ideal para pymes y emprendedores</li><li data-i="svc3_l3">Envíos programados o puntuales</li></ul>
+        <a class="more" data-wa="encomiendas" href="#contacto" data-i="svc3_a">Cotizar envío <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="svc reveal">
         <span class="ic"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
-        <span class="svc-tag">Transporte de personal</span>
-        <h3>Tu equipo llega puntual, todos los días</h3>
-        <p>Traslado de trabajadores para empresas, faenas, turnos y eventos corporativos, con rutas y horarios planificados.</p>
-        <ul><li>Rutas fijas por turno</li><li>Servicios recurrentes o por evento</li><li>Registro de cada viaje para tu control</li></ul>
-        <a class="more" data-wa="personal" href="#contacto">Cotizar para mi empresa <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <span class="svc-tag" data-i="svc4_tag">Transporte de personal</span>
+        <h3 data-i="svc4_h">Tu equipo llega puntual, todos los días</h3>
+        <p data-i="svc4_p">Traslado de trabajadores para empresas, faenas, turnos y eventos corporativos, con rutas y horarios planificados.</p>
+        <ul><li data-i="svc4_l1">Rutas fijas por turno</li><li data-i="svc4_l2">Servicios recurrentes o por evento</li><li data-i="svc4_l3">Registro de cada viaje para tu control</li></ul>
+        <a class="more" data-wa="personal" href="#contacto" data-i="svc4_a">Cotizar para mi empresa <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="svc wide reveal d1">
         <span class="ic"><svg aria-hidden="true"><use href="#i-globe"/></svg></span>
-        <span class="svc-tag">Viajes especiales dentro y fuera de Chile</span>
-        <h3>¿Un viaje fuera de lo común? Lo armamos contigo</h3>
-        <p>Coordinamos viajes a distintos puntos del país y del extranjero: desde un día en Valparaíso o el Cajón del Maipo, hasta la Patagonia, el norte de Chile o un viaje a Mendoza, en Argentina.</p>
-        <ul><li>Viajes a regiones y a Argentina (ej.: Mendoza)</li><li>Grupos, familias, colegios y empresas</li><li>Planificación de horarios, paradas y logística</li></ul>
-        <a class="more" href="#destinos">Ver destinos <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <span class="svc-tag" data-i="svc5_tag">Viajes especiales dentro y fuera de Chile</span>
+        <h3 data-i="svc5_h">¿Un viaje fuera de lo común? Lo armamos contigo</h3>
+        <p data-i="svc5_p">Coordinamos viajes a distintos puntos del país y del extranjero: desde un día en Valparaíso o el Cajón del Maipo, hasta la Patagonia, el norte de Chile o un viaje a Mendoza, en Argentina.</p>
+        <ul><li data-i="svc5_l1">Viajes a regiones y a Argentina (ej.: Mendoza)</li><li data-i="svc5_l2">Grupos, familias, colegios y empresas</li><li data-i="svc5_l3">Planificación de horarios, paradas y logística</li></ul>
+        <a class="more" href="#destinos" data-i="svc5_a">Ver destinos <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </article>
     </div>
   </div>
@@ -901,53 +948,53 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
 <section class="sec" id="destinos" aria-labelledby="dest-title" style="padding-top:20px">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker">Viajes especiales</span>
-      <h2 id="dest-title">¿A dónde quieres ir <span class="grad-text">este fin de semana?</span></h2>
-      <p>Elige tu destino y cotiza gratis. ¿Tienes otro en mente? Cuéntanos y armamos la ruta contigo.</p>
+      <span class="kicker" data-i="dest_k">Viajes especiales</span>
+      <h2 id="dest-title" data-i="dest_h">¿A dónde quieres ir <span class="grad-text">este fin de semana?</span></h2>
+      <p data-i="dest_p">Elige tu destino y cotiza gratis. ¿Tienes otro en mente? Cuéntanos y armamos la ruta contigo.</p>
     </div>
-    <div class="tabs reveal" role="tablist" aria-label="Tipo de destino">
-      <button class="tab" role="tab" id="tab-cl" aria-selected="true" aria-controls="panel-cl">Dentro de Chile</button>
-      <button class="tab" role="tab" id="tab-int" aria-selected="false" aria-controls="panel-int" tabindex="-1">Fuera de Chile</button>
+    <div class="tabs reveal" role="tablist" aria-label="Tipo de destino" data-ia="aria-label:dest_tabs">
+      <button class="tab" role="tab" id="tab-cl" aria-selected="true" aria-controls="panel-cl" data-i="dest_tab1">Dentro de Chile</button>
+      <button class="tab" role="tab" id="tab-int" aria-selected="false" aria-controls="panel-int" tabindex="-1" data-i="dest_tab2">Fuera de Chile</button>
     </div>
 
     <div class="dest-panel" id="panel-cl" role="tabpanel" aria-labelledby="tab-cl">
       <div class="dest-grid">
         <article class="dest feature reveal">
-          <div class="dest-art"><img src="img/eden/hero.webp" alt="Camping El Edén a orillas del río Maipo, en Isla de Maipo" width="1200" height="457" loading="lazy"><span class="dest-badge hot">Cliente principal</span></div>
+          <div class="dest-art"><img src="/img/eden/hero.webp" alt="Camping El Edén a orillas del río Maipo, en Isla de Maipo" width="1200" height="457" loading="lazy" data-ia="alt:eden_alt"><span class="dest-badge hot" data-i="dest_main">Cliente principal</span></div>
           <div class="dest-body">
             <h3>Camping El Edén</h3>
-            <span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Isla de Maipo · a una hora de Santiago</span>
-            <p>Piscinas, quinchos, tinajas y áreas verdes a orillas del río Maipo. Te llevamos y te traemos de vuelta, para que solo te preocupes de descansar.</p>
-            <a class="btn btn-go btn-sm" data-wa="destino" data-destino="Camping El Edén (Isla de Maipo)" href="#contacto">Quiero ir</a>
+            <span class="dest-loc" data-i="d1_loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Isla de Maipo · a una hora de Santiago</span>
+            <p data-i="d1_p">Piscinas, quinchos, tinajas y áreas verdes a orillas del río Maipo. Te llevamos y te traemos de vuelta, para que solo te preocupes de descansar.</p>
+            <a class="btn btn-go btn-sm" data-wa="destino" data-destino="Camping El Edén (Isla de Maipo)" href="#contacto" data-i="d_go">Quiero ir</a>
           </div>
         </article>
         <article class="dest reveal d1">
-          <div class="dest-art" data-escena="montana"><span class="dest-badge">Región Metropolitana</span></div>
-          <div class="dest-body"><h3>Cajón del Maipo</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>San José de Maipo</span><p>Cordillera, ríos y miradores a minutos de la ciudad.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Cajón del Maipo" href="#contacto">Quiero ir</a></div>
+          <div class="dest-art" data-escena="montana"><span class="dest-badge" data-i="d2_b">Región Metropolitana</span></div>
+          <div class="dest-body"><h3>Cajón del Maipo</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>San José de Maipo</span><p data-i="d2_p">Cordillera, ríos y miradores a minutos de la ciudad.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Cajón del Maipo" href="#contacto" data-i="d_go">Quiero ir</a></div>
         </article>
         <article class="dest reveal d2">
-          <div class="dest-art" data-escena="costa"><span class="dest-badge">Región de Valparaíso</span></div>
-          <div class="dest-body"><h3>Valparaíso y Viña del Mar</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Litoral central</span><p>Cerros, ascensores, playa y gastronomía en un día.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Valparaíso y Viña del Mar" href="#contacto">Quiero ir</a></div>
+          <div class="dest-art" data-escena="costa"><span class="dest-badge" data-i="d3_b">Región de Valparaíso</span></div>
+          <div class="dest-body"><h3 data-i="d3_h">Valparaíso y Viña del Mar</h3><span class="dest-loc" data-i="d3_loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Litoral central</span><p data-i="d3_p">Cerros, ascensores, playa y gastronomía en un día.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Valparaíso y Viña del Mar" href="#contacto" data-i="d_go" data-ia="data-destino:wd_valpo">Quiero ir</a></div>
         </article>
         <article class="dest reveal">
-          <div class="dest-art" data-escena="torres"><span class="dest-badge">Patagonia</span></div>
-          <div class="dest-body"><h3>Torres del Paine</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Región de Magallanes</span><p>Te ayudamos a coordinar el viaje, los traslados y la logística según tu itinerario.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Torres del Paine" href="#contacto">Quiero ir</a></div>
+          <div class="dest-art" data-escena="torres"><span class="dest-badge" data-i="d4_b">Patagonia</span></div>
+          <div class="dest-body"><h3>Torres del Paine</h3><span class="dest-loc" data-i="d4_loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Región de Magallanes</span><p data-i="d4_p">Te ayudamos a coordinar el viaje, los traslados y la logística según tu itinerario.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Torres del Paine" href="#contacto" data-i="d_go">Quiero ir</a></div>
         </article>
         <article class="dest reveal d1">
-          <div class="dest-art" data-escena="valle"><span class="dest-badge">Región de O'Higgins</span></div>
-          <div class="dest-body"><h3>Valle de Colchagua</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Santa Cruz</span><p>Ruta del vino sin preocuparte de quién maneja.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Valle de Colchagua" href="#contacto">Quiero ir</a></div>
+          <div class="dest-art" data-escena="valle"><span class="dest-badge" data-i="d5_b">Región de O'Higgins</span></div>
+          <div class="dest-body"><h3>Valle de Colchagua</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Santa Cruz</span><p data-i="d5_p">Ruta del vino sin preocuparte de quién maneja.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Valle de Colchagua" href="#contacto" data-i="d_go">Quiero ir</a></div>
         </article>
         <article class="dest reveal d2">
-          <div class="dest-art" data-escena="desierto"><span class="dest-badge">Norte de Chile</span></div>
-          <div class="dest-body"><h3>San Pedro de Atacama</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Región de Antofagasta</span><p>Desierto, salares y cielos limpios: coordinamos tu viaje.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="San Pedro de Atacama" href="#contacto">Quiero ir</a></div>
+          <div class="dest-art" data-escena="desierto"><span class="dest-badge" data-i="d6_b">Norte de Chile</span></div>
+          <div class="dest-body"><h3>San Pedro de Atacama</h3><span class="dest-loc" data-i="d6_loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Región de Antofagasta</span><p data-i="d6_p">Desierto, salares y cielos limpios: coordinamos tu viaje.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="San Pedro de Atacama" href="#contacto" data-i="d_go">Quiero ir</a></div>
         </article>
         <article class="dest reveal">
-          <div class="dest-art" data-escena="volcan"><span class="dest-badge">Sur de Chile</span></div>
-          <div class="dest-body"><h3>Pucón y Villarrica</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Región de La Araucanía</span><p>Lagos, volcanes y termas para un viaje en grupo.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Pucón y Villarrica" href="#contacto">Quiero ir</a></div>
+          <div class="dest-art" data-escena="volcan"><span class="dest-badge" data-i="d7_b">Sur de Chile</span></div>
+          <div class="dest-body"><h3 data-i="d7_h">Pucón y Villarrica</h3><span class="dest-loc" data-i="d7_loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Región de La Araucanía</span><p data-i="d7_p">Lagos, volcanes y termas para un viaje en grupo.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Pucón y Villarrica" href="#contacto" data-i="d_go" data-ia="data-destino:wd_pucon">Quiero ir</a></div>
         </article>
         <article class="dest reveal d1">
-          <div class="dest-art" data-escena="elqui"><span class="dest-badge">Región de Coquimbo</span></div>
-          <div class="dest-body"><h3>Valle del Elqui</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Vicuña y Pisco Elqui</span><p>Valle, pisco y observación de estrellas.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Valle del Elqui" href="#contacto">Quiero ir</a></div>
+          <div class="dest-art" data-escena="elqui"><span class="dest-badge" data-i="d8_b">Región de Coquimbo</span></div>
+          <div class="dest-body"><h3>Valle del Elqui</h3><span class="dest-loc" data-i="d8_loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Vicuña y Pisco Elqui</span><p data-i="d8_p">Valle, pisco y observación de estrellas.</p><a class="btn btn-ghost btn-sm" data-wa="destino" data-destino="Valle del Elqui" href="#contacto" data-i="d_go">Quiero ir</a></div>
         </article>
       </div>
     </div>
@@ -958,17 +1005,17 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
           <div class="dest-art" data-escena="mendoza"><span class="dest-badge hot">Argentina</span></div>
           <div class="dest-body">
             <h3>Mendoza</h3>
-            <span class="dest-loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Por el Paso Los Libertadores · Cristo Redentor</span>
-            <p>Bodegas, gastronomía, compras y la cordillera de los Andes en uno de los cruces más lindos del continente. Coordinamos el viaje de tu grupo de ida y vuelta.</p>
-            <a class="btn btn-go btn-sm" data-wa="destino" data-destino="Mendoza, Argentina" href="#contacto">Quiero ir a Mendoza</a>
+            <span class="dest-loc" data-i="d9_loc"><svg aria-hidden="true"><use href="#i-pin"/></svg>Por el Paso Los Libertadores · Cristo Redentor</span>
+            <p data-i="d9_p">Bodegas, gastronomía, compras y la cordillera de los Andes en uno de los cruces más lindos del continente. Coordinamos el viaje de tu grupo de ida y vuelta.</p>
+            <a class="btn btn-go btn-sm" data-wa="destino" data-destino="Mendoza, Argentina" href="#contacto" data-i="d9_a">Quiero ir a Mendoza</a>
           </div>
         </article>
         <article class="dest">
-          <div class="dest-art" data-escena="mapa"><span class="dest-badge">A pedido</span></div>
-          <div class="dest-body"><h3>Otros destinos</h3><span class="dest-loc"><svg aria-hidden="true"><use href="#i-globe"/></svg>Fuera de Chile</span><p>¿Pensando en otro destino fuera del país? Cuéntanos la idea y revisamos si podemos coordinarlo.</p><a class="btn btn-ghost btn-sm" data-wa="especial" href="#contacto">Consultar</a></div>
+          <div class="dest-art" data-escena="mapa"><span class="dest-badge" data-i="d10_b">A pedido</span></div>
+          <div class="dest-body"><h3 data-i="d10_h">Otros destinos</h3><span class="dest-loc" data-i="d10_loc"><svg aria-hidden="true"><use href="#i-globe"/></svg>Fuera de Chile</span><p data-i="d10_p">¿Pensando en otro destino fuera del país? Cuéntanos la idea y revisamos si podemos coordinarlo.</p><a class="btn btn-ghost btn-sm" data-wa="especial" href="#contacto" data-i="d10_a">Consultar</a></div>
         </article>
       </div>
-      <p class="intl-note"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>Los pasos fronterizos pueden cerrar por nieve o mal clima, sobre todo en invierno. Por eso confirmamos fechas y documentos con anticipación y te mantenemos informado antes de salir. Lee nuestra <a href="blog/santiago-a-mendoza-paso-los-libertadores-guia.html" data-blog="mendoza" style="color:var(--go2);text-decoration:underline">guía para viajar de Santiago a Mendoza</a>.</span></p>
+      <p class="intl-note"><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-i="intl_note">Los pasos fronterizos pueden cerrar por nieve o mal clima, sobre todo en invierno. Por eso confirmamos fechas y documentos con anticipación y te mantenemos informado antes de salir. Lee nuestra <a href="/blog/santiago-a-mendoza-paso-los-libertadores-guia.html" data-blog="mendoza" style="color:var(--go2);text-decoration:underline">guía para viajar de Santiago a Mendoza</a>.</span></p>
     </div>
   </div>
 </section>
@@ -993,31 +1040,31 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
 <section class="sec eden" id="el-eden" aria-labelledby="eden-title">
   <div class="wrap eden-grid">
     <div class="eden-photos reveal">
-      <figure class="p1"><img src="img/eden/rio.webp" alt="Río Maipo junto al Camping El Edén" width="502" height="900" loading="lazy"></figure>
-      <figure class="p2"><img src="img/eden/piscina.webp" alt="Piscina del Camping El Edén" width="900" height="503" loading="lazy"></figure>
-      <figure class="p3"><img src="img/eden/noche.webp" alt="El Camping El Edén de noche" width="502" height="900" loading="lazy"></figure>
-      <div class="eden-logo"><img src="img/eden/logo-eden.png" alt="Logo de Camping El Edén" width="76" height="76" loading="lazy"></div>
+      <figure class="p1"><img src="/img/eden/rio.webp" alt="Río Maipo junto al Camping El Edén" width="502" height="900" loading="lazy" data-ia="alt:eden_alt1"></figure>
+      <figure class="p2"><img src="/img/eden/piscina.webp" alt="Piscina del Camping El Edén" width="900" height="503" loading="lazy" data-ia="alt:eden_alt2"></figure>
+      <figure class="p3"><img src="/img/eden/noche.webp" alt="El Camping El Edén de noche" width="502" height="900" loading="lazy" data-ia="alt:eden_alt3"></figure>
+      <div class="eden-logo"><img src="/img/eden/logo-eden.png" alt="Logo de Camping El Edén" width="76" height="76" loading="lazy" data-ia="alt:eden_alt4"></div>
     </div>
     <div class="eden-copy reveal d1">
-      <span class="kicker">Nuestro cliente principal</span>
-      <h2 id="eden-title">Un día de río y piscina, a una hora de Santiago <span class="grad-text">(y sin manejar)</span></h2>
-      <p>El Camping El Edén, en Isla de Maipo, está a orillas del río Maipo. GestixGo es su aliado de transporte: llevamos a familias, grupos y turistas extranjeros desde Santiago hasta el camping y de vuelta, para que disfruten sin preocuparse de manejar.</p>
+      <span class="kicker" data-i="eden_k">Nuestro cliente principal</span>
+      <h2 id="eden-title" data-i="eden_h">Un día de río y piscina, a una hora de Santiago <span class="grad-text">(y sin manejar)</span></h2>
+      <p data-i="eden_p">El Camping El Edén, en Isla de Maipo, está a orillas del río Maipo. GestixGo es su aliado de transporte: llevamos a familias, grupos y turistas extranjeros desde Santiago hasta el camping y de vuelta, para que disfruten sin preocuparse de manejar.</p>
       <ul class="eden-facts">
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Calle Crucero 488, sector La Villita, Isla de Maipo (unos 55 km desde Santiago centro).</span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Piscinas para adultos y niños, quinchos, tinajas de agua caliente, sauna y áreas verdes.</span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Traslados para grupos, celebraciones y turistas que visitan Chile.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i="eden_l1">Calle Crucero 488, sector La Villita, Isla de Maipo (unos 55 km desde Santiago centro).</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i="eden_l2">Piscinas para adultos y niños, quinchos, tinajas de agua caliente, sauna y áreas verdes.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i="eden_l3">Traslados para grupos, celebraciones y turistas que visitan Chile.</span></li>
       </ul>
       <div class="eden-links">
         <a class="web-card" href="https://campingeleden.cl/" target="_blank" rel="noopener">
           <span class="ic"><svg aria-hidden="true"><use href="#i-globe"/></svg></span>
-          <span><b>campingeleden.cl</b><small>Visita la web oficial, revisa servicios y reserva</small></span>
+          <span><b>campingeleden.cl</b><small data-i="eden_web">Visita la web oficial, revisa servicios y reserva</small></span>
         </a>
       </div>
       <div class="eden-links">
         <a class="social" href="https://www.instagram.com/camping.el.eden/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>@camping.el.eden</a>
         <a class="social" href="https://www.facebook.com/eledencampingislamaipo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a>
       </div>
-      <a class="btn btn-go" data-wa="eden" href="#contacto"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quiero ir al Edén</a>
+      <a class="btn btn-go" data-wa="eden" href="#contacto" data-i="eden_cta"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quiero ir al Edén</a>
     </div>
   </div>
 </section>
@@ -1026,56 +1073,56 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
 <section class="sec software" id="software" aria-labelledby="soft-title">
   <div class="wrap soft-grid">
     <div class="reveal">
-      <span class="kicker">Tecnología propia</span>
-      <h2 id="soft-title" style="font-size:clamp(1.9rem,4vw,2.9rem)">Cada viaje, controlado <span class="grad-text">de principio a fin</span></h2>
-      <p class="by">Desarrollado por <a href="https://gestixpro.cl/" target="_blank" rel="noopener">GestixPro</a>, nuestra empresa hermana.</p>
-      <p style="color:var(--white)">Trabajamos con un software de gestión de transporte único en su tipo. Por eso sabemos siempre dónde va tu servicio y nada queda en un chat perdido.</p>
-      <p style="color:var(--muted)">Mientras muchas empresas de transporte aún coordinan con grupos de WhatsApp y planillas Excel, en GestixGo cada servicio vive en un solo sistema: se programa, se asigna, se registra y se liquida sin perder información en el camino.</p>
+      <span class="kicker" data-i="soft_k">Tecnología propia</span>
+      <h2 id="soft-title" style="font-size:clamp(1.9rem,4vw,2.9rem)" data-i="soft_h">Cada viaje, controlado <span class="grad-text">de principio a fin</span></h2>
+      <p class="by" data-i="soft_by">Desarrollado por <a href="https://gestixpro.cl/" target="_blank" rel="noopener">GestixPro</a>, nuestra empresa hermana.</p>
+      <p style="color:var(--white)" data-i="soft_p1">Trabajamos con un software de gestión de transporte único en su tipo. Por eso sabemos siempre dónde va tu servicio y nada queda en un chat perdido.</p>
+      <p style="color:var(--muted)" data-i="soft_p2">Mientras muchas empresas de transporte aún coordinan con grupos de WhatsApp y planillas Excel, en GestixGo cada servicio vive en un solo sistema: se programa, se asigna, se registra y se liquida sin perder información en el camino.</p>
       <ul class="feat">
-        <li><span class="ic"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><span><b>Programación de servicios</b><span>Agenda de viajes por cliente, fecha, origen y destino.</span></span></li>
-        <li><span class="ic"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span><b>Conductores y vehículos</b><span>Asignación de cada viaje al conductor y vehículo adecuado.</span></span></li>
-        <li><span class="ic"><svg aria-hidden="true"><use href="#i-route"/></svg></span><span><b>Registro de inicio y término</b><span>Cada viaje queda registrado, sin depender de mensajes sueltos.</span></span></li>
-        <li><span class="ic"><svg aria-hidden="true"><use href="#i-wallet"/></svg></span><span><b>Liquidaciones y reportes</b><span>Totales por período, por cliente y por conductor, listos para revisar.</span></span></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><span><b data-i="soft_f1">Programación de servicios</b><span data-i="soft_f1p">Agenda de viajes por cliente, fecha, origen y destino.</span></span></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span><b data-i="soft_f2">Conductores y vehículos</b><span data-i="soft_f2p">Asignación de cada viaje al conductor y vehículo adecuado.</span></span></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="#i-route"/></svg></span><span><b data-i="soft_f3">Registro de inicio y término</b><span data-i="soft_f3p">Cada viaje queda registrado, sin depender de mensajes sueltos.</span></span></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="#i-wallet"/></svg></span><span><b data-i="soft_f4">Liquidaciones y reportes</b><span data-i="soft_f4p">Totales por período, por cliente y por conductor, listos para revisar.</span></span></li>
       </ul>
-      <span class="soon">Próximamente para otras empresas</span>
-      <p style="color:var(--muted)">Pronto otras empresas de transporte podrán registrarse y usar el software con un <strong style="color:var(--white)">plan de prueba</strong>. Inscríbete en la lista de espera y te avisamos primero.</p>
+      <span class="soon" data-i="soft_soon">Próximamente para otras empresas</span>
+      <p style="color:var(--muted)" data-i="soft_soon_p">Pronto otras empresas de transporte podrán registrarse y usar el software con un <strong style="color:var(--white)">plan de prueba</strong>. Inscríbete en la lista de espera y te avisamos primero.</p>
       <div class="trial">
-        <a class="btn btn-go" data-wa="software" href="#contacto">Quiero probarlo en mi empresa</a>
-        <small>Sé de los primeros en usarlo. Sin compromiso.</small>
+        <a class="btn btn-go" data-wa="software" href="#contacto" data-i="soft_cta">Quiero probarlo en mi empresa</a>
+        <small data-i="soft_cta_s">Sé de los primeros en usarlo. Sin compromiso.</small>
       </div>
     </div>
     <div class="reveal d1">
-      <div class="app" id="app" aria-label="Vista referencial del software de gestión de GestixGo" role="img">
-        <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>app.gestixgo · Panel de operaciones</span></div>
+      <div class="app" id="app" aria-label="Vista referencial del software de gestión de GestixGo" role="img" data-ia="aria-label:app_label">
+        <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span data-i="app_t">app.gestixgo · Panel de operaciones</span></div>
         <div class="app-body">
-          <div class="app-side" role="tablist" aria-label="Módulos del software">
-            <button role="tab" aria-selected="true" data-panel="ap1"><svg aria-hidden="true"><use href="#i-cal"/></svg><span>Servicios</span></button>
-            <button role="tab" aria-selected="false" data-panel="ap2"><svg aria-hidden="true"><use href="#i-users"/></svg><span>Conductores</span></button>
-            <button role="tab" aria-selected="false" data-panel="ap3"><svg aria-hidden="true"><use href="#i-chart"/></svg><span>Reportes</span></button>
+          <div class="app-side" role="tablist" aria-label="Módulos del software" data-ia="aria-label:app_mods">
+            <button role="tab" aria-selected="true" data-panel="ap1"><svg aria-hidden="true"><use href="#i-cal"/></svg><span data-i="app_m1">Servicios</span></button>
+            <button role="tab" aria-selected="false" data-panel="ap2"><svg aria-hidden="true"><use href="#i-users"/></svg><span data-i="app_m2">Conductores</span></button>
+            <button role="tab" aria-selected="false" data-panel="ap3"><svg aria-hidden="true"><use href="#i-chart"/></svg><span data-i="app_m3">Reportes</span></button>
           </div>
           <div class="app-main">
             <div class="app-panel" id="ap1">
-              <div class="kpis"><div class="kpi"><small>Hoy</small><b>Programados</b></div><div class="kpi"><small>Ahora</small><b>En ruta</b></div><div class="kpi"><small>Cierre</small><b>Finalizados</b></div></div>
+              <div class="kpis"><div class="kpi"><small data-i="app_hoy">Hoy</small><b data-i="app_prog">Programados</b></div><div class="kpi"><small data-i="app_ahora">Ahora</small><b data-i="app_ruta">En ruta</b></div><div class="kpi"><small data-i="app_cierre">Cierre</small><b data-i="app_fin">Finalizados</b></div></div>
               <div class="rows">
-                <div class="r"><span><b>Santiago → Camping El Edén</b><small>Grupo familiar · 09:00</small></span><span class="st go">En ruta</span></div>
-                <div class="r"><span><b>Traslado de personal · Turno A</b><small>Ruta fija · 07:30</small></span><span class="st ok">Finalizado</span></div>
-                <div class="r"><span><b>Encomienda · Providencia → Maipú</b><small>Retiro 11:00</small></span><span class="st wait">Programado</span></div>
-                <div class="r"><span><b>Viaje especial · Santiago → Mendoza</b><small>Grupo · salida temprano</small></span><span class="st wait">Programado</span></div>
+                <div class="r"><span><b>Santiago → Camping El Edén</b><small data-i="app_s1s">Grupo familiar · 09:00</small></span><span class="st go" data-i="app_ruta1">En ruta</span></div>
+                <div class="r"><span><b data-i="app_s2">Traslado de personal · Turno A</b><small data-i="app_s2s">Ruta fija · 07:30</small></span><span class="st ok" data-i="app_fin1">Finalizado</span></div>
+                <div class="r"><span><b data-i="app_s3">Encomienda · Providencia → Maipú</b><small data-i="app_s3s">Retiro 11:00</small></span><span class="st wait" data-i="app_prog1">Programado</span></div>
+                <div class="r"><span><b data-i="app_s4">Viaje especial · Santiago → Mendoza</b><small data-i="app_s4s">Grupo · salida temprano</small></span><span class="st wait" data-i="app_prog1">Programado</span></div>
               </div>
             </div>
             <div class="app-panel" id="ap2" hidden>
               <div class="rows">
-                <div class="r"><span><b>Conductor 01 · Van</b><small>Licencia A2 · Documentos al día</small></span><span class="st ok">Disponible</span></div>
-                <div class="r"><span><b>Conductor 02 · Sedán</b><small>Licencia A1 · Documentos al día</small></span><span class="st go">En servicio</span></div>
-                <div class="r"><span><b>Conductor 03 · SUV</b><small>Licencia A1 · Revisión técnica por vencer</small></span><span class="st wait">Alerta</span></div>
-                <div class="r"><span><b>Conductor 04 · Minibús</b><small>Licencia A3 · Documentos al día</small></span><span class="st ok">Disponible</span></div>
+                <div class="r"><span><b data-i="app_c1">Conductor 01 · Van</b><small data-i="app_c1s">Licencia A2 · Documentos al día</small></span><span class="st ok" data-i="app_disp">Disponible</span></div>
+                <div class="r"><span><b data-i="app_c2">Conductor 02 · Sedán</b><small data-i="app_c2s">Licencia A1 · Documentos al día</small></span><span class="st go" data-i="app_serv">En servicio</span></div>
+                <div class="r"><span><b data-i="app_c3">Conductor 03 · SUV</b><small data-i="app_c3s">Licencia A1 · Revisión técnica por vencer</small></span><span class="st wait" data-i="app_alerta">Alerta</span></div>
+                <div class="r"><span><b data-i="app_c4">Conductor 04 · Minibús</b><small data-i="app_c4s">Licencia A3 · Documentos al día</small></span><span class="st ok" data-i="app_disp">Disponible</span></div>
               </div>
             </div>
             <div class="app-panel" id="ap3" hidden>
-              <div class="kpis"><div class="kpi"><small>Período</small><b>Mensual</b></div><div class="kpi"><small>Por</small><b>Cliente</b></div><div class="kpi"><small>Por</small><b>Conductor</b></div></div>
+              <div class="kpis"><div class="kpi"><small data-i="app_per">Período</small><b data-i="app_mens">Mensual</b></div><div class="kpi"><small data-i="app_por">Por</small><b data-i="app_cli">Cliente</b></div><div class="kpi"><small data-i="app_por">Por</small><b data-i="app_cond">Conductor</b></div></div>
               <div class="chart"><svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gradChart" x1="0" x2="1"><stop offset="0" stop-color="#FF6B1A"/><stop offset="1" stop-color="#FFB020"/></linearGradient></defs><path class="l" d="M5 85 L45 70 L85 75 L125 50 L165 58 L205 34 L245 40 L295 14"/></svg></div>
             </div>
-            <p class="app-note">Vista referencial del sistema</p>
+            <p class="app-note" data-i="app_ref">Vista referencial del sistema</p>
           </div>
         </div>
       </div>
@@ -1087,14 +1134,14 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
 <section class="sec" id="como-funciona" aria-labelledby="proc-title">
   <div class="wrap">
     <div class="sec-head center reveal">
-      <span class="kicker">Cómo funciona</span>
-      <h2 id="proc-title">De la cotización al destino, <span class="grad-text">en 4 pasos</span></h2>
+      <span class="kicker" data-i="proc_k">Cómo funciona</span>
+      <h2 id="proc-title" data-i="proc_h">De la cotización al destino, <span class="grad-text">en 4 pasos</span></h2>
     </div>
     <div class="steps">
-      <div class="step reveal"><span class="n">01</span><h3>Cuéntanos tu viaje</h3><p>Escríbenos por WhatsApp o completa el formulario con el servicio, la fecha, el origen, el destino y los pasajeros.</p></div>
-      <div class="step reveal d1"><span class="n">02</span><h3>Recibe tu propuesta</h3><p>Te enviamos la cotización y, si es un viaje especial, el itinerario propuesto con horarios y paradas.</p></div>
-      <div class="step reveal d2"><span class="n">03</span><h3>Confirmamos el servicio</h3><p>Programamos el viaje en nuestro sistema y asignamos el conductor y el vehículo adecuados.</p></div>
-      <div class="step reveal d3"><span class="n">04</span><h3>¡A viajar!</h3><p>El servicio queda registrado de principio a fin, y tienes contacto directo con nosotros durante el viaje.</p></div>
+      <div class="step reveal"><span class="n">01</span><h3 data-i="p1_h">Cuéntanos tu viaje</h3><p data-i="p1_p">Escríbenos por WhatsApp o completa el formulario con el servicio, la fecha, el origen, el destino y los pasajeros.</p></div>
+      <div class="step reveal d1"><span class="n">02</span><h3 data-i="p2_h">Recibe tu propuesta</h3><p data-i="p2_p">Te enviamos la cotización y, si es un viaje especial, el itinerario propuesto con horarios y paradas.</p></div>
+      <div class="step reveal d2"><span class="n">03</span><h3 data-i="p3_h">Confirmamos el servicio</h3><p data-i="p3_p">Programamos el viaje en nuestro sistema y asignamos el conductor y el vehículo adecuados.</p></div>
+      <div class="step reveal d3"><span class="n">04</span><h3 data-i="p4_h">¡A viajar!</h3><p data-i="p4_p">El servicio queda registrado de principio a fin, y tienes contacto directo con nosotros durante el viaje.</p></div>
     </div>
   </div>
 </section>
@@ -1103,16 +1150,16 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
 <section class="sec" id="por-que" aria-labelledby="why-title" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker">Por qué GestixGo</span>
-      <h2 id="why-title">Transporte con <span class="grad-text">orden y tecnología</span></h2>
+      <span class="kicker" data-i="why_k">Por qué GestixGo</span>
+      <h2 id="why-title" data-i="why_h">Transporte con <span class="grad-text">orden y tecnología</span></h2>
     </div>
     <div class="why">
-      <div class="why-item reveal"><svg aria-hidden="true"><use href="#i-cpu"/></svg><span><b>Software de gestión propio</b><span>Cada servicio programado, asignado y registrado en un solo sistema.</span></span></div>
-      <div class="why-item reveal d1"><svg aria-hidden="true"><use href="#i-pin"/></svg><span><b>Base en Santiago</b><span>Coordinamos desde la capital hacia regiones y el extranjero.</span></span></div>
-      <div class="why-item reveal d2"><svg aria-hidden="true"><use href="#i-route"/></svg><span><b>Viajes a la medida</b><span>Rutas, horarios y paradas pensados para tu grupo, no al revés.</span></span></div>
-      <div class="why-item reveal"><svg aria-hidden="true"><use href="#i-shield"/></svg><span><b>Conductores con documentos al día</b><span>Pedimos licencia profesional y documentación vigente del vehículo.</span></span></div>
-      <div class="why-item reveal d1"><svg aria-hidden="true"><use href="#i-chat"/></svg><span><b>Atención directa</b><span>Hablas con nosotros por WhatsApp, sin centrales ni esperas eternas.</span></span></div>
-      <div class="why-item reveal d2"><svg aria-hidden="true"><use href="#i-globe"/></svg><span><b>Turistas extranjeros bienvenidos</b><span>Acompañamos a quienes visitan Chile en sus traslados y paseos.</span></span></div>
+      <div class="why-item reveal"><svg aria-hidden="true"><use href="#i-cpu"/></svg><span><b data-i="why1">Software de gestión propio</b><span data-i="why1p">Cada servicio programado, asignado y registrado en un solo sistema.</span></span></div>
+      <div class="why-item reveal d1"><svg aria-hidden="true"><use href="#i-pin"/></svg><span><b data-i="why2">Base en Santiago</b><span data-i="why2p">Coordinamos desde la capital hacia regiones y el extranjero.</span></span></div>
+      <div class="why-item reveal d2"><svg aria-hidden="true"><use href="#i-route"/></svg><span><b data-i="why3">Viajes a la medida</b><span data-i="why3p">Rutas, horarios y paradas pensados para tu grupo, no al revés.</span></span></div>
+      <div class="why-item reveal"><svg aria-hidden="true"><use href="#i-shield"/></svg><span><b data-i="why4">Conductores con documentos al día</b><span data-i="why4p">Pedimos licencia profesional y documentación vigente del vehículo.</span></span></div>
+      <div class="why-item reveal d1"><svg aria-hidden="true"><use href="#i-chat"/></svg><span><b data-i="why5">Atención directa</b><span data-i="why5p">Hablas con nosotros por WhatsApp, sin centrales ni esperas eternas.</span></span></div>
+      <div class="why-item reveal d2"><svg aria-hidden="true"><use href="#i-globe"/></svg><span><b data-i="why6">Turistas extranjeros bienvenidos</b><span data-i="why6p">Acompañamos a quienes visitan Chile en sus traslados y paseos.</span></span></div>
     </div>
   </div>
 </section>
@@ -1121,55 +1168,55 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
 <section class="sec" id="conductores" aria-labelledby="drv-title" style="background:var(--bg2);border-block:1px solid var(--line)">
   <div class="wrap drivers-grid">
     <div class="reveal">
-      <span class="kicker">Únete al equipo</span>
-      <h2 id="drv-title" style="font-size:clamp(1.9rem,4vw,2.8rem)">Tu auto puede <span class="grad-text">trabajar por ti</span></h2>
-      <p style="color:var(--muted)">Súmate con tu vehículo y recibe viajes ya coordinados: tú manejas, nosotros conseguimos los clientes. Turismo, traslados, transporte de personal y encomiendas en Santiago y viajes especiales.</p>
+      <span class="kicker" data-i="drv_k">Únete al equipo</span>
+      <h2 id="drv-title" style="font-size:clamp(1.9rem,4vw,2.8rem)" data-i="drv_h">Tu auto puede <span class="grad-text">trabajar por ti</span></h2>
+      <p style="color:var(--muted)" data-i="drv_p">Súmate con tu vehículo y recibe viajes ya coordinados: tú manejas, nosotros conseguimos los clientes. Turismo, traslados, transporte de personal y encomiendas en Santiago y viajes especiales.</p>
       <div class="perks">
-        <div class="perk"><svg aria-hidden="true"><use href="#i-cal"/></svg><b>Servicios coordinados</b><span>Recibes viajes ya programados en nuestro sistema.</span></div>
-        <div class="perk"><svg aria-hidden="true"><use href="#i-car"/></svg><b>Con tu vehículo</b><span>Trabajas con tu auto, SUV, van o minibús.</span></div>
-        <div class="perk"><svg aria-hidden="true"><use href="#i-wallet"/></svg><b>Cuentas claras</b><span>Cada viaje queda registrado y es fácil de revisar.</span></div>
-        <div class="perk"><svg aria-hidden="true"><use href="#i-route"/></svg><b>Variedad de rutas</b><span>Turismo, traslados, personal y encomiendas.</span></div>
+        <div class="perk"><svg aria-hidden="true"><use href="#i-cal"/></svg><b data-i="drv1">Servicios coordinados</b><span data-i="drv1p">Recibes viajes ya programados en nuestro sistema.</span></div>
+        <div class="perk"><svg aria-hidden="true"><use href="#i-car"/></svg><b data-i="drv2">Con tu vehículo</b><span data-i="drv2p">Trabajas con tu auto, SUV, van o minibús.</span></div>
+        <div class="perk"><svg aria-hidden="true"><use href="#i-wallet"/></svg><b data-i="drv3">Cuentas claras</b><span data-i="drv3p">Cada viaje queda registrado y es fácil de revisar.</span></div>
+        <div class="perk"><svg aria-hidden="true"><use href="#i-route"/></svg><b data-i="drv4">Variedad de rutas</b><span data-i="drv4p">Turismo, traslados, personal y encomiendas.</span></div>
       </div>
       <div class="req">
-        <h3><svg aria-hidden="true"><use href="#i-shield"/></svg>Requisitos para postular</h3>
+        <h3 data-i="req_h"><svg aria-hidden="true"><use href="#i-shield"/></svg>Requisitos para postular</h3>
         <ul>
-          <li>Licencia de conducir profesional acorde a tu vehículo (A1, A2 o A3, según corresponda).</li>
-          <li>Vehículo con permiso de circulación, revisión técnica y SOAP vigentes.</li>
-          <li>Inicio de actividades en el SII para emitir boleta o factura.</li>
-          <li>Buena disposición, puntualidad y trato amable con los pasajeros.</li>
+          <li data-i="req1">Licencia de conducir profesional acorde a tu vehículo (A1, A2 o A3, según corresponda).</li>
+          <li data-i="req2">Vehículo con permiso de circulación, revisión técnica y SOAP vigentes.</li>
+          <li data-i="req3">Inicio de actividades en el SII para emitir boleta o factura.</li>
+          <li data-i="req4">Buena disposición, puntualidad y trato amable con los pasajeros.</li>
         </ul>
-        <p>Revisamos cada postulación y te contactamos para validar tus documentos.</p>
+        <p data-i="req_n">Revisamos cada postulación y te contactamos para validar tus documentos.</p>
       </div>
     </div>
     <div class="reveal d1">
       <form class="form-card" id="formConductor" novalidate aria-labelledby="fc-title">
-        <h3 id="fc-title">Postula como conductor</h3>
-        <p>Completa tus datos y se abrirá WhatsApp con tu postulación lista para enviar.</p>
+        <h3 id="fc-title" data-i="fc_h">Postula como conductor</h3>
+        <p data-i="fc_p">Completa tus datos y se abrirá WhatsApp con tu postulación lista para enviar.</p>
         <div class="fgrid">
-          <div class="field"><label for="cNombre">Nombre completo</label><input id="cNombre" name="nombre" autocomplete="name" required><span class="msg" aria-live="polite"></span></div>
-          <div class="field"><label for="cTel">Teléfono</label><input id="cTel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required><span class="msg" aria-live="polite"></span></div>
-          <div class="field"><label for="cComuna">Comuna</label>
-            <div class="autocompletar"><input id="cComuna" name="comuna" autocomplete="off" placeholder="Ej.: La Florida" required role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="cComunaLista"><ul class="autocompletar-lista" id="cComunaLista" role="listbox" aria-label="Sugerencias de comunas" hidden></ul></div>
+          <div class="field"><label for="cNombre" data-i="fc_nom">Nombre completo</label><input id="cNombre" name="nombre" autocomplete="name" required><span class="msg" aria-live="polite"></span></div>
+          <div class="field"><label for="cTel" data-i="f_tel">Teléfono</label><input id="cTel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required><span class="msg" aria-live="polite"></span></div>
+          <div class="field"><label for="cComuna" data-i="fc_com">Comuna</label>
+            <div class="autocompletar"><input id="cComuna" name="comuna" autocomplete="off" placeholder="Ej.: La Florida" required role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="cComunaLista" data-ia="placeholder:fc_com_ph"><ul class="autocompletar-lista" id="cComunaLista" role="listbox" aria-label="Sugerencias de comunas" hidden data-ia="aria-label:f_sug"></ul></div>
             <span class="msg" aria-live="polite"></span></div>
-          <div class="field"><label for="cLic">Licencia de conducir</label>
-            <select id="cLic" name="licencia" required><option value="">Selecciona</option><option>A1</option><option>A2</option><option>A3</option><option>Clase B (en trámite la profesional)</option></select><span class="msg" aria-live="polite"></span></div>
-          <div class="field"><label for="cVeh">Tipo de vehículo</label>
-            <select id="cVeh" name="vehiculo" required><option value="">Selecciona</option><option>Auto / sedán</option><option>SUV</option><option>Van</option><option>Minibús</option><option>Furgón de carga</option></select><span class="msg" aria-live="polite"></span></div>
-          <div class="field"><label for="cAnio">Año y capacidad <span class="opt">(opcional)</span></label><input id="cAnio" name="anio" placeholder="Ej.: 2021, 7 pasajeros"></div>
-          <fieldset class="field full"><legend>Servicios que te interesan</legend>
+          <div class="field"><label for="cLic" data-i="fc_lic">Licencia de conducir</label>
+            <select id="cLic" name="licencia" required><option value="" data-i="f_sel">Selecciona</option><option>A1</option><option>A2</option><option>A3</option><option data-i="fc_lic_b">Clase B (en trámite la profesional)</option></select><span class="msg" aria-live="polite"></span></div>
+          <div class="field"><label for="cVeh" data-i="fc_veh">Tipo de vehículo</label>
+            <select id="cVeh" name="vehiculo" required><option value="" data-i="f_sel">Selecciona</option><option data-i="fc_v1">Auto / sedán</option><option>SUV</option><option>Van</option><option data-i="fc_v4">Minibús</option><option data-i="fc_v5">Furgón de carga</option></select><span class="msg" aria-live="polite"></span></div>
+          <div class="field"><label for="cAnio" data-i="fc_anio">Año y capacidad <span class="opt">(opcional)</span></label><input id="cAnio" name="anio" placeholder="Ej.: 2021, 7 pasajeros" data-ia="placeholder:fc_anio_ph"></div>
+          <fieldset class="field full"><legend data-i="fc_serv">Servicios que te interesan</legend>
             <div class="checks">
-              <label><input type="checkbox" name="cServ" value="Turismo"> Turismo</label>
-              <label><input type="checkbox" name="cServ" value="Traslado de pasajeros"> Pasajeros</label>
-              <label><input type="checkbox" name="cServ" value="Transporte de personal"> Personal</label>
-              <label><input type="checkbox" name="cServ" value="Encomiendas"> Encomiendas</label>
-              <label><input type="checkbox" name="cServ" value="Viajes especiales"> Viajes especiales</label>
+              <label data-i="fc_s1"><input type="checkbox" name="cServ" value="Turismo"> Turismo</label>
+              <label data-i="fc_s2"><input type="checkbox" name="cServ" value="Traslado de pasajeros"> Pasajeros</label>
+              <label data-i="fc_s3"><input type="checkbox" name="cServ" value="Transporte de personal"> Personal</label>
+              <label data-i="fc_s4"><input type="checkbox" name="cServ" value="Encomiendas"> Encomiendas</label>
+              <label data-i="fc_s5"><input type="checkbox" name="cServ" value="Viajes especiales"> Viajes especiales</label>
             </div>
           </fieldset>
-          <div class="field full"><label for="cMsg">Comentarios <span class="opt">(opcional)</span></label><textarea id="cMsg" name="mensaje" placeholder="Disponibilidad horaria, experiencia, etc."></textarea></div>
+          <div class="field full"><label for="cMsg" data-i="fc_coment">Comentarios <span class="opt">(opcional)</span></label><textarea id="cMsg" name="mensaje" placeholder="Disponibilidad horaria, experiencia, etc." data-ia="placeholder:fc_com2_ph"></textarea></div>
         </div>
         <div class="form-foot">
-          <button class="btn btn-go" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar postulación por WhatsApp</button>
-          <p class="legal-mini">Al enviar aceptas nuestra <a href="#politica-de-privacidad" data-privacidad>Política de privacidad</a>. No incluyas números de documentos ni antecedentes personales en este formulario.</p>
+          <button class="btn btn-go" type="submit" data-i="fc_btn"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar postulación por WhatsApp</button>
+          <p class="legal-mini" data-i="fc_legal">Al enviar aceptas nuestra <a href="#politica-de-privacidad" data-privacidad>Política de privacidad</a>. No incluyas números de documentos ni antecedentes personales en este formulario.</p>
         </div>
         <div class="form-ok" role="status"></div>
       </form>
@@ -1182,25 +1229,25 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="kicker">Blog</span>
-      <h2 id="blog-title">Ideas y guías para <span class="grad-text">viajar y mover tu negocio</span></h2>
-      <p>Destinos, consejos de viaje, requisitos para conductores y gestión del transporte.</p>
+      <h2 id="blog-title" data-i="blog_h">Ideas y guías para <span class="grad-text">viajar y mover tu negocio</span></h2>
+      <p data-i="blog_p">Destinos, consejos de viaje, requisitos para conductores y gestión del transporte.</p>
     </div>
     <div class="blog-grid">
-      <a class="post reveal" href="blog/escapadas-desde-santiago-destinos-un-dia-fin-de-semana.html" data-blog="escapadas">
-        <div class="post-cover"><img src="img/blog/escapadas.svg" alt="Ilustración de una ruta por la cordillera y el valle central" width="1200" height="630" loading="lazy"></div>
-        <div class="post-body"><span class="post-cat">Turismo</span><h3>Escapadas desde Santiago: 6 destinos para un día o un fin de semana</h3><p>Isla de Maipo, Cajón del Maipo, la costa y los valles del vino, con datos para planificar.</p><span class="post-meta"><span>4 de diciembre de 2026 · 6 min</span><b>Leer</b></span></div>
+      <a class="post reveal" href="/blog/escapadas-desde-santiago-destinos-un-dia-fin-de-semana.html" data-blog="escapadas">
+        <div class="post-cover"><img src="/img/blog/escapadas.svg" alt="Ilustración de una ruta por la cordillera y el valle central" width="1200" height="630" loading="lazy" data-ia="alt:b1_alt"></div>
+        <div class="post-body"><span class="post-cat" data-i="b1_c">Turismo</span><h3 data-i="b1_t">Escapadas desde Santiago: 6 destinos para un día o un fin de semana</h3><p data-i="b1_p">Isla de Maipo, Cajón del Maipo, la costa y los valles del vino, con datos para planificar.</p><span class="post-meta"><span data-i="b1_d">4 de diciembre de 2026 · 6 min</span><b data-i="leer">Leer</b></span></div>
       </a>
-      <a class="post reveal d1" href="blog/santiago-a-mendoza-paso-los-libertadores-guia.html" data-blog="mendoza">
-        <div class="post-cover"><img src="img/blog/mendoza.svg" alt="Ilustración de la ruta Santiago Mendoza cruzando los Andes" width="1200" height="630" loading="lazy"></div>
-        <div class="post-body"><span class="post-cat">Viajes internacionales</span><h3>De Santiago a Mendoza por el Paso Los Libertadores: guía práctica</h3><p>Documentos, horarios del paso, cierres por nieve y qué no llevar en la maleta.</p><span class="post-meta"><span>3 de diciembre de 2026 · 6 min</span><b>Leer</b></span></div>
+      <a class="post reveal d1" href="/blog/santiago-a-mendoza-paso-los-libertadores-guia.html" data-blog="mendoza">
+        <div class="post-cover"><img src="/img/blog/mendoza.svg" alt="Ilustración de la ruta Santiago Mendoza cruzando los Andes" width="1200" height="630" loading="lazy" data-ia="alt:b2_alt"></div>
+        <div class="post-body"><span class="post-cat" data-i="b2_c">Viajes internacionales</span><h3 data-i="b2_t">De Santiago a Mendoza por el Paso Los Libertadores: guía práctica</h3><p data-i="b2_p">Documentos, horarios del paso, cierres por nieve y qué no llevar en la maleta.</p><span class="post-meta"><span data-i="b2_d">3 de diciembre de 2026 · 6 min</span><b data-i="leer">Leer</b></span></div>
       </a>
-      <a class="post reveal d2" href="blog/requisitos-conductor-transporte-pasajeros-chile.html" data-blog="conductor">
-        <div class="post-cover"><img src="img/blog/conductor.svg" alt="Ilustración de una van en carretera y una licencia profesional" width="1200" height="630" loading="lazy"></div>
-        <div class="post-body"><span class="post-cat">Conductores</span><h3>Qué necesitas para trabajar como conductor de pasajeros en Chile</h3><p>Licencias A1, A2 y A3, documentos del vehículo y cómo emitir boleta.</p><span class="post-meta"><span>2 de diciembre de 2026 · 5 min</span><b>Leer</b></span></div>
+      <a class="post reveal d2" href="/blog/requisitos-conductor-transporte-pasajeros-chile.html" data-blog="conductor">
+        <div class="post-cover"><img src="/img/blog/conductor.svg" alt="Ilustración de una van en carretera y una licencia profesional" width="1200" height="630" loading="lazy" data-ia="alt:b3_alt"></div>
+        <div class="post-body"><span class="post-cat" data-i="b3_c">Conductores</span><h3 data-i="b3_t">Qué necesitas para trabajar como conductor de pasajeros en Chile</h3><p data-i="b3_p">Licencias A1, A2 y A3, documentos del vehículo y cómo emitir boleta.</p><span class="post-meta"><span data-i="b3_d">2 de diciembre de 2026 · 5 min</span><b data-i="leer">Leer</b></span></div>
       </a>
-      <a class="post reveal d3" href="blog/del-excel-al-software-gestion-empresa-de-transporte.html" data-blog="software">
-        <div class="post-cover"><img src="img/blog/software.svg" alt="Ilustración de un panel de software reemplazando una planilla" width="1200" height="630" loading="lazy"></div>
-        <div class="post-body"><span class="post-cat">Software</span><h3>Del Excel al software: cómo ordenar una empresa de transporte</h3><p>Por qué los grupos de WhatsApp y las planillas se quedan cortos, y qué automatizar primero.</p><span class="post-meta"><span>1 de diciembre de 2026 · 5 min</span><b>Leer</b></span></div>
+      <a class="post reveal d3" href="/blog/del-excel-al-software-gestion-empresa-de-transporte.html" data-blog="software">
+        <div class="post-cover"><img src="/img/blog/software.svg" alt="Ilustración de un panel de software reemplazando una planilla" width="1200" height="630" loading="lazy" data-ia="alt:b4_alt"></div>
+        <div class="post-body"><span class="post-cat">Software</span><h3 data-i="b4_t">Del Excel al software: cómo ordenar una empresa de transporte</h3><p data-i="b4_p">Por qué los grupos de WhatsApp y las planillas se quedan cortos, y qué automatizar primero.</p><span class="post-meta"><span data-i="b4_d">1 de diciembre de 2026 · 5 min</span><b data-i="leer">Leer</b></span></div>
       </a>
     </div>
   </div>
@@ -1210,17 +1257,17 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
 <section class="sec" id="faq" aria-labelledby="faq-title" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head center reveal">
-      <span class="kicker">Preguntas frecuentes</span>
-      <h2 id="faq-title">Lo que más nos preguntan</h2>
+      <span class="kicker" data-i="faq_k">Preguntas frecuentes</span>
+      <h2 id="faq-title" data-i="faq_h">Lo que más nos preguntan</h2>
     </div>
     <div class="faq">
-      <div class="qa reveal"><button aria-expanded="false" aria-controls="q1" id="q1b">¿Desde dónde opera GestixGo?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></button><div class="ans" id="q1" role="region" aria-labelledby="q1b"><div><p>Nuestra base de operaciones está en Santiago. Desde ahí coordinamos traslados en la Región Metropolitana y viajes especiales a otras regiones de Chile y al extranjero, como Mendoza en Argentina.</p></div></div></div>
-      <div class="qa reveal"><button aria-expanded="false" aria-controls="q2" id="q2b">¿Cómo cotizo un viaje?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></button><div class="ans" id="q2" role="region" aria-labelledby="q2b"><div><p>Escríbenos por WhatsApp o completa el formulario de contacto con el tipo de servicio, la fecha, el origen, el destino y la cantidad de pasajeros. Te respondemos con la propuesta.</p></div></div></div>
-      <div class="qa reveal"><button aria-expanded="false" aria-controls="q3" id="q3b">¿Hacen viajes a Argentina?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></button><div class="ans" id="q3" role="region" aria-labelledby="q3b"><div><p>Sí, coordinamos viajes especiales fuera de Chile, por ejemplo a Mendoza. Conviene cotizar con anticipación, porque el paso fronterizo puede cerrar por nieve o mal clima. Todos los pasajeros deben llevar su cédula de identidad o pasaporte vigente.</p></div></div></div>
-      <div class="qa reveal"><button aria-expanded="false" aria-controls="q4" id="q4b">¿Llevan a turistas extranjeros al Camping El Edén?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></button><div class="ans" id="q4" role="region" aria-labelledby="q4b"><div><p>Sí. Hacemos traslados desde Santiago hasta el Camping El Edén, en Isla de Maipo, para chilenos y turistas extranjeros. Escríbenos con la fecha y la cantidad de personas.</p></div></div></div>
-      <div class="qa reveal"><button aria-expanded="false" aria-controls="q5" id="q5b">¿Envían encomiendas a regiones?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></button><div class="ans" id="q5" role="region" aria-labelledby="q5b"><div><p>Cuéntanos el origen, el destino y el tipo de paquete, y te confirmamos la cobertura y el plazo antes de coordinar el envío.</p></div></div></div>
-      <div class="qa reveal"><button aria-expanded="false" aria-controls="q6" id="q6b">¿Puedo trabajar con GestixGo usando mi propio vehículo?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></button><div class="ans" id="q6" role="region" aria-labelledby="q6b"><div><p>Sí. Buscamos conductores con vehículo propio, licencia profesional acorde al vehículo y documentación al día. Postula desde la sección <a href="#conductores" style="color:var(--go2);text-decoration:underline">Conductores</a>.</p></div></div></div>
-      <div class="qa reveal"><button aria-expanded="false" aria-controls="q7" id="q7b">¿Otras empresas pueden usar el software de GestixGo?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></button><div class="ans" id="q7" role="region" aria-labelledby="q7b"><div><p>Sí, próximamente. Otras empresas de transporte podrán registrarse para usar el software con un plan de prueba. Puedes inscribirte desde ya en la lista de espera.</p></div></div></div>
+      <div class="qa reveal"><button aria-expanded="false" aria-controls="q1" id="q1b" data-i="q1">¿Desde dónde opera GestixGo?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></button><div class="ans" id="q1" role="region" aria-labelledby="q1b"><div><p data-i="a1">Nuestra base de operaciones está en Santiago. Desde ahí coordinamos traslados en la Región Metropolitana y viajes especiales a otras regiones de Chile y al extranjero, como Mendoza en Argentina.</p></div></div></div>
+      <div class="qa reveal"><button aria-expanded="false" aria-controls="q2" id="q2b" data-i="q2">¿Cómo cotizo un viaje?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></button><div class="ans" id="q2" role="region" aria-labelledby="q2b"><div><p data-i="a2">Escríbenos por WhatsApp o completa el formulario de contacto con el tipo de servicio, la fecha, el origen, el destino y la cantidad de pasajeros. Te respondemos con la propuesta.</p></div></div></div>
+      <div class="qa reveal"><button aria-expanded="false" aria-controls="q3" id="q3b" data-i="q3">¿Hacen viajes a Argentina?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></button><div class="ans" id="q3" role="region" aria-labelledby="q3b"><div><p data-i="a3">Sí, coordinamos viajes especiales fuera de Chile, por ejemplo a Mendoza. Conviene cotizar con anticipación, porque el paso fronterizo puede cerrar por nieve o mal clima. Todos los pasajeros deben llevar su cédula de identidad o pasaporte vigente.</p></div></div></div>
+      <div class="qa reveal"><button aria-expanded="false" aria-controls="q4" id="q4b" data-i="q4">¿Llevan a turistas extranjeros al Camping El Edén?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></button><div class="ans" id="q4" role="region" aria-labelledby="q4b"><div><p data-i="a4">Sí. Hacemos traslados desde Santiago hasta el Camping El Edén, en Isla de Maipo, para chilenos y turistas extranjeros. Escríbenos con la fecha y la cantidad de personas.</p></div></div></div>
+      <div class="qa reveal"><button aria-expanded="false" aria-controls="q5" id="q5b" data-i="q5">¿Envían encomiendas a regiones?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></button><div class="ans" id="q5" role="region" aria-labelledby="q5b"><div><p data-i="a5">Cuéntanos el origen, el destino y el tipo de paquete, y te confirmamos la cobertura y el plazo antes de coordinar el envío.</p></div></div></div>
+      <div class="qa reveal"><button aria-expanded="false" aria-controls="q6" id="q6b" data-i="q6">¿Puedo trabajar con GestixGo usando mi propio vehículo?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></button><div class="ans" id="q6" role="region" aria-labelledby="q6b"><div><p data-i="a6">Sí. Buscamos conductores con vehículo propio, licencia profesional acorde al vehículo y documentación al día. Postula desde la sección <a href="#conductores" style="color:var(--go2);text-decoration:underline">Conductores</a>.</p></div></div></div>
+      <div class="qa reveal"><button aria-expanded="false" aria-controls="q7" id="q7b" data-i="q7">¿Otras empresas pueden usar el software de GestixGo?<span class="pm"><svg aria-hidden="true"><use href="#i-plus"/></svg></span></button><div class="ans" id="q7" role="region" aria-labelledby="q7b"><div><p data-i="a7">Sí, próximamente. Otras empresas de transporte podrán registrarse para usar el software con un plan de prueba. Puedes inscribirte desde ya en la lista de espera.</p></div></div></div>
     </div>
   </div>
 </section>
@@ -1229,38 +1276,38 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
 <section class="sec" id="contacto" aria-labelledby="ct-title" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker">Contacto</span>
-      <h2 id="ct-title">Cotiza tu viaje <span class="grad-text">en minutos</span></h2>
-      <p>Cotizar es gratis y sin compromiso. Completa el formulario y se abrirá WhatsApp con tu solicitud lista para enviar, o escríbenos directamente.</p>
+      <span class="kicker" data-i="ct_k">Contacto</span>
+      <h2 id="ct-title" data-i="ct_h">Cotiza tu viaje <span class="grad-text">en minutos</span></h2>
+      <p data-i="ct_p">Cotizar es gratis y sin compromiso. Completa el formulario y se abrirá WhatsApp con tu solicitud lista para enviar, o escríbenos directamente.</p>
     </div>
     <div class="contact-grid">
       <div class="c-side reveal">
         <div class="c-item"><span class="ic"><svg aria-hidden="true"><use href="#i-wa"/></svg></span><span><b>WhatsApp</b><a data-wa="general" href="#contacto" id="waVisible">+56 9 7523 3425</a></span></div>
-        <div class="c-item"><span class="ic"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span><b>Base de operaciones</b><span>Santiago, Región Metropolitana, Chile</span></span></div>
-        <div class="c-item"><span class="ic"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><span><b>Cobertura</b><span>Región Metropolitana, regiones de Chile y viajes especiales al extranjero (ej.: Mendoza)</span></span></div>
-        <div class="c-item"><span class="ic"><svg aria-hidden="true"><use href="#i-cpu"/></svg></span><span><b>¿Tienes una empresa de transporte?</b><a data-wa="software" href="#contacto">Únete a la lista de espera del software</a></span></div>
+        <div class="c-item"><span class="ic"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span><b data-i="ct_base">Base de operaciones</b><span data-i="ct_base_v">Santiago, Región Metropolitana, Chile</span></span></div>
+        <div class="c-item"><span class="ic"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><span><b data-i="ct_cob">Cobertura</b><span data-i="ct_cob_v">Región Metropolitana, regiones de Chile y viajes especiales al extranjero (ej.: Mendoza)</span></span></div>
+        <div class="c-item"><span class="ic"><svg aria-hidden="true"><use href="#i-cpu"/></svg></span><span><b data-i="ct_emp">¿Tienes una empresa de transporte?</b><a data-wa="software" href="#contacto" data-i="ct_emp_a">Únete a la lista de espera del software</a></span></div>
       </div>
       <form class="form-card reveal d1" id="formContacto" novalidate aria-labelledby="ct-form-title">
-        <h3 id="ct-form-title">Solicitud de cotización</h3>
+        <h3 id="ct-form-title" data-i="f_h">Solicitud de cotización</h3>
         <div class="fgrid">
-          <div class="field"><label for="fNombre">Nombre</label><input id="fNombre" name="nombre" autocomplete="name" required><span class="msg" aria-live="polite"></span></div>
-          <div class="field"><label for="fTel">Teléfono</label><input id="fTel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required><span class="msg" aria-live="polite"></span></div>
-          <div class="field"><label for="fEmail">Correo <span class="opt">(opcional)</span></label><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="tu@correo.cl"><span class="msg" aria-live="polite"></span></div>
-          <div class="field"><label for="fServ">Servicio</label>
+          <div class="field"><label for="fNombre" data-i="f_nom">Nombre</label><input id="fNombre" name="nombre" autocomplete="name" required><span class="msg" aria-live="polite"></span></div>
+          <div class="field"><label for="fTel" data-i="f_tel">Teléfono</label><input id="fTel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required><span class="msg" aria-live="polite"></span></div>
+          <div class="field"><label for="fEmail" data-i="f_mail">Correo <span class="opt">(opcional)</span></label><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="tu@correo.cl" data-ia="placeholder:f_mail_ph"><span class="msg" aria-live="polite"></span></div>
+          <div class="field"><label for="fServ" data-i="f_serv">Servicio</label>
             <select id="fServ" name="servicio" required>
-              <option value="">Selecciona un servicio</option>
-              <option>Turismo</option><option>Transporte de pasajeros</option><option>Encomiendas</option><option>Transporte de personal</option><option>Viaje especial (Chile o extranjero)</option><option>Traslado al Camping El Edén</option><option>Software de gestión (lista de espera)</option>
+              <option value="" data-i="f_serv0">Selecciona un servicio</option>
+              <option data-i="f_serv1">Turismo</option><option data-i="f_serv2">Transporte de pasajeros</option><option data-i="f_serv3">Encomiendas</option><option data-i="f_serv4">Transporte de personal</option><option data-i="f_serv5">Viaje especial (Chile o extranjero)</option><option data-i="f_serv6">Traslado al Camping El Edén</option><option data-i="f_serv7">Software de gestión (lista de espera)</option>
             </select><span class="msg" aria-live="polite"></span></div>
-          <div class="field"><label for="fComuna">Comuna de origen <span class="opt">(opcional)</span></label>
-            <div class="autocompletar"><input id="fComuna" name="comuna" autocomplete="off" placeholder="Ej.: Providencia" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="fComunaLista"><ul class="autocompletar-lista" id="fComunaLista" role="listbox" aria-label="Sugerencias de comunas" hidden></ul></div></div>
-          <div class="field"><label for="fDestino">Destino <span class="opt">(opcional)</span></label><input id="fDestino" name="destino" placeholder="Ej.: Mendoza"></div>
-          <div class="field"><label for="fFecha">Fecha <span class="opt">(opcional)</span></label><input id="fFecha" name="fecha" type="date"><span class="msg" aria-live="polite"></span></div>
-          <div class="field"><label for="fPax">Pasajeros o bultos <span class="opt">(opcional)</span></label><input id="fPax" name="pasajeros" inputmode="numeric" placeholder="Ej.: 6"></div>
-          <div class="field full"><label for="fMsg">Mensaje <span class="opt">(opcional)</span></label><textarea id="fMsg" name="mensaje" placeholder="Horario, paradas, equipaje, ida y vuelta, etc."></textarea></div>
+          <div class="field"><label for="fComuna" data-i="f_com">Comuna de origen <span class="opt">(opcional)</span></label>
+            <div class="autocompletar"><input id="fComuna" name="comuna" autocomplete="off" placeholder="Ej.: Providencia" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="fComunaLista" data-ia="placeholder:f_com_ph"><ul class="autocompletar-lista" id="fComunaLista" role="listbox" aria-label="Sugerencias de comunas" hidden data-ia="aria-label:f_sug"></ul></div></div>
+          <div class="field"><label for="fDestino" data-i="f_dest">Destino <span class="opt">(opcional)</span></label><input id="fDestino" name="destino" placeholder="Ej.: Mendoza" data-ia="placeholder:f_dest_ph"></div>
+          <div class="field"><label for="fFecha" data-i="f_fecha">Fecha <span class="opt">(opcional)</span></label><input id="fFecha" name="fecha" type="date"><span class="msg" aria-live="polite"></span></div>
+          <div class="field"><label for="fPax" data-i="f_pas">Pasajeros o bultos <span class="opt">(opcional)</span></label><input id="fPax" name="pasajeros" inputmode="numeric" placeholder="Ej.: 6" data-ia="placeholder:f_pas_ph"></div>
+          <div class="field full"><label for="fMsg" data-i="f_msg">Mensaje <span class="opt">(opcional)</span></label><textarea id="fMsg" name="mensaje" placeholder="Horario, paradas, equipaje, ida y vuelta, etc." data-ia="placeholder:f_msg_ph"></textarea></div>
         </div>
         <div class="form-foot">
-          <button class="btn btn-go" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar y recibir mi cotización</button>
-          <p class="legal-mini">Tus datos se usan solo para responder tu solicitud. Revisa nuestra <a href="#politica-de-privacidad" data-privacidad>Política de privacidad</a>.</p>
+          <button class="btn btn-go" type="submit" data-i="f_btn"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar y recibir mi cotización</button>
+          <p class="legal-mini" data-i="f_legal">Tus datos se usan solo para responder tu solicitud. Revisa nuestra <a href="#politica-de-privacidad" data-privacidad>Política de privacidad</a>.</p>
         </div>
         <div class="form-ok" role="status"></div>
       </form>
@@ -1272,11 +1319,11 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
 <section class="cta-final" aria-labelledby="cta-title">
   <div class="wrap">
     <div class="cta-box reveal">
-      <h2 id="cta-title">Escríbenos hoy y en minutos tienes tu cotización.</h2>
-      <p>Gratis y sin compromiso. Turismo, traslados, transporte de personal y encomiendas desde Santiago, con un servicio ordenado de principio a fin.</p>
+      <h2 id="cta-title" data-i="cta_h">Escríbenos hoy y en minutos tienes tu cotización.</h2>
+      <p data-i="cta_p">Gratis y sin compromiso. Turismo, traslados, transporte de personal y encomiendas desde Santiago, con un servicio ordenado de principio a fin.</p>
       <div class="btns">
-        <a class="btn btn-ink" data-wa="general" href="#contacto"><svg aria-hidden="true"><use href="#i-wa"/></svg>Cotiza tu viaje por WhatsApp</a>
-        <a class="btn btn-line" href="#conductores">Quiero ser conductor</a>
+        <a class="btn btn-ink" data-wa="general" href="#contacto" data-i="h_cta"><svg aria-hidden="true"><use href="#i-wa"/></svg>Cotiza tu viaje por WhatsApp</a>
+        <a class="btn btn-line" href="#conductores" data-i="cta_drv">Quiero ser conductor</a>
       </div>
     </div>
   </div>
@@ -1288,12 +1335,12 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
   <div class="wrap">
     <div class="f-grid">
       <div class="f-brand">
-        <a href="#inicio" class="logo" aria-label="GestixGo, Transporte de Pasajeros, ir al inicio"><span class="wm">Gestix<span>Go</span></span><small>Transporte de Pasajeros</small></a>
-        <p>Transporte de pasajeros, turismo, transporte de personal y encomiendas con base en Santiago, y viajes especiales dentro y fuera de Chile.</p>
+        <a href="#inicio" class="logo" aria-label="GestixGo, Transporte de Pasajeros, ir al inicio" data-ia="aria-label:logo_label"><span class="wm">Gestix<span>Go</span></span><small data-i="logo_s">Transporte de Pasajeros</small></a>
+        <p data-i="ft_p">Transporte de pasajeros, turismo, transporte de personal y encomiendas con base en Santiago, y viajes especiales dentro y fuera de Chile.</p>
       </div>
-      <div class="f-col"><h4>Servicios</h4><ul><li><a href="#servicios">Turismo</a></li><li><a href="#servicios">Transporte de pasajeros</a></li><li><a href="#servicios">Transporte de personal</a></li><li><a href="#servicios">Encomiendas</a></li><li><a href="#destinos">Viajes especiales</a></li></ul></div>
-      <div class="f-col"><h4>GestixGo</h4><ul><li><a href="#el-eden">Camping El Edén</a></li><li><a href="#software">Software de gestión</a></li><li><a href="#conductores">Trabaja con nosotros</a></li><li><a href="#blog">Blog</a></li><li><a href="#faq">Preguntas frecuentes</a></li></ul></div>
-      <div class="f-col"><h4>Contacto</h4><ul><li><a data-wa="general" href="#contacto">WhatsApp +56 9 7523 3425</a></li><li>Santiago, Chile</li><li><a href="#politica-de-privacidad" data-privacidad>Política de privacidad</a></li><li id="cookiePrefsLi" hidden><button type="button" class="linklike" id="cookiePrefs">Preferencias de cookies</button></li></ul></div>
+      <div class="f-col"><h4 data-i="ft_serv">Servicios</h4><ul><li><a href="#servicios" data-i="ft_s1">Turismo</a></li><li><a href="#servicios" data-i="ft_s2">Transporte de pasajeros</a></li><li><a href="#servicios" data-i="ft_s3">Transporte de personal</a></li><li><a href="#servicios" data-i="ft_s4">Encomiendas</a></li><li><a href="#destinos" data-i="ft_s5">Viajes especiales</a></li></ul></div>
+      <div class="f-col"><h4>GestixGo</h4><ul><li><a href="#el-eden">Camping El Edén</a></li><li><a href="#software" data-i="ft_soft">Software de gestión</a></li><li><a href="#conductores" data-i="ft_trab">Trabaja con nosotros</a></li><li><a href="#blog">Blog</a></li><li><a href="#faq" data-i="ft_faq">Preguntas frecuentes</a></li></ul></div>
+      <div class="f-col"><h4 data-i="ft_cont">Contacto</h4><ul><li><a data-wa="general" href="#contacto">WhatsApp +56 9 7523 3425</a></li><li>Santiago, Chile</li><li><a href="#politica-de-privacidad" data-privacidad data-i="ft_pp">Política de privacidad</a></li><li id="cookiePrefsLi" hidden><button type="button" class="linklike" id="cookiePrefs" data-i="ft_ck">Preferencias de cookies</button></li></ul></div>
     </div>
     <!-- FAMILIA GESTIX · inicio (bloque compartido: mismo código en las 3 webs; solo cambia la tarjeta "Estás aquí") -->
     <div class="gxf" role="group" aria-labelledby="gxf-titulo">
@@ -1306,29 +1353,29 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
     </div>
     <!-- FAMILIA GESTIX · fin -->
     <div class="footer-bottom">
-      <p>© <span id="year"></span> <span class="marca-txt">Gestix<span class="go">Go</span></span>. Todos los derechos reservados.</p>
-      <p>Hecho con <span class="corazon">🧡</span> en Santiago, Chile · Desarrollado por <a class="marca-txt" href="https://gestixpro.cl/" target="_blank" rel="noopener">Gestix<span class="pro">Pro</span></a></p>
+      <p data-i="ft_copy">© <span id="year"></span> <span class="marca-txt">Gestix<span class="go">Go</span></span>. Todos los derechos reservados.</p>
+      <p data-i="ft_hecho">Hecho con <span class="corazon">🧡</span> en Santiago, Chile · Desarrollado por <a class="marca-txt" href="https://gestixpro.cl/" target="_blank" rel="noopener">Gestix<span class="pro">Pro</span></a></p>
     </div>
   </div>
 </footer>
 
 <!-- Flotantes -->
-<button class="to-top" id="toTop" aria-label="Volver al inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<a class="wa-float" data-wa="general" href="#contacto" aria-label="Escríbenos por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
-<a class="gx-badge" href="https://gestixpro.cl/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Desarrollado por GestixPro</a>
+<button class="to-top" id="toTop" aria-label="Volver al inicio" data-ia="aria-label:top_label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<a class="wa-float" data-wa="general" href="#contacto" aria-label="Escríbenos por WhatsApp" data-ia="aria-label:wa_label"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+<a class="gx-badge" href="https://gestixpro.cl/" target="_blank" rel="noopener" data-i="gx_badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Desarrollado por GestixPro</a>
 
 <!-- Aviso de cookies (solo si hay IDs de publicidad) -->
-<div class="cookies" id="cookies" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
-  <p>Usamos cookies de medición y publicidad solo si las aceptas, para conocer qué anuncios funcionan. Más detalles en la <a href="#politica-de-privacidad" data-privacidad>Política de privacidad</a>.</p>
-  <div class="row"><button class="btn btn-ghost" id="ckNo" type="button">Rechazar</button><button class="btn btn-ghost" id="ckSi" type="button">Aceptar</button></div>
+<div class="cookies" id="cookies" role="dialog" aria-live="polite" aria-label="Aviso de cookies" data-ia="aria-label:ck_label">
+  <p data-i="ck_p">Usamos cookies de medición y publicidad solo si las aceptas, para conocer qué anuncios funcionan. Más detalles en la <a href="#politica-de-privacidad" data-privacidad>Política de privacidad</a>.</p>
+  <div class="row"><button class="btn btn-ghost" id="ckNo" type="button" data-i="ck_no">Rechazar</button><button class="btn btn-ghost" id="ckSi" type="button" data-i="ck_si">Aceptar</button></div>
 </div>
 
 <!-- Modal de artículos -->
 <dialog class="modal" id="blogModal" aria-labelledby="bmTitle">
   <div class="m-head"><span class="t">Blog GestixGo</span>
     <div class="m-actions">
-      <button type="button" class="gx-share-btn" data-gx-compartir data-url="auto" aria-label="Compartir este artículo" title="Compartir"><svg aria-hidden="true"><use href="#i-share"/></svg></button>
-      <button class="m-close" type="button" data-close aria-label="Cerrar artículo"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      <button type="button" class="gx-share-btn" data-gx-compartir data-url="auto" aria-label="Compartir este artículo" title="Compartir" data-ia="aria-label:bm_share,title:bm_share_t"><svg aria-hidden="true"><use href="#i-share"/></svg></button>
+      <button class="m-close" type="button" data-close aria-label="Cerrar artículo" data-ia="aria-label:bm_close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
   </div>
   <div class="m-scroll" id="bmBody"></div>
@@ -1338,6 +1385,7 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
 <dialog class="modal" id="politica-de-privacidad" aria-labelledby="ppTitle">
   <div class="m-head"><span class="t">Documento legal</span><button class="m-close" type="button" data-close aria-label="Cerrar política de privacidad"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
   <div class="m-scroll">
+    <p class="pp-aviso" hidden></p>
     <h2 id="ppTitle">Política de privacidad</h2>
     <p class="meta">Última actualización: 4 de diciembre de 2026</p>
     <nav class="toc" aria-label="Índice de la política"><b>Índice</b>
@@ -1396,17 +1444,1122 @@ dialog.modal::backdrop{background:rgba(3,5,10,.75);backdrop-filter:blur(6px)}
 
 /* ================= CONFIGURACIÓN ================= */
 const WHATSAPP = '56975233425';
+/* ================= IDIOMAS =================
+   Español es la fuente (este archivo). Las páginas /en/ y /pt/ se generan con tools/generar_idiomas.py:
+   cada elemento con data-i="clave" toma su texto de I18N.en / I18N.pt, y data-ia="atributo:clave" hace lo mismo
+   con atributos (alt, aria-label, placeholder...). I18N.es solo guarda los textos que arma el JavaScript.
+   Al agregar o cambiar un texto visible, agrega su data-i y su traducción en I18N.en y I18N.pt. */
+const IDIOMA = window.IDIOMA_PAGINA || 'es';
+var I18N = {
+  es: {
+    "lang_label": "Idioma",
+    "menu_open": "Abrir menú",
+    "menu_close": "Cerrar menú",
+    "wa_general": "Hola GestixGo, quiero cotizar un servicio de transporte.",
+    "wa_turismo": "Hola GestixGo, quiero cotizar un tour o viaje turístico.",
+    "wa_pasajeros": "Hola GestixGo, quiero cotizar un traslado de pasajeros.",
+    "wa_encomiendas": "Hola GestixGo, quiero cotizar un envío de encomienda.",
+    "wa_personal": "Hola GestixGo, quiero cotizar transporte de personal para mi empresa.",
+    "wa_especial": "Hola GestixGo, quiero cotizar un viaje especial.",
+    "wa_destino": "Hola GestixGo, quiero cotizar un viaje a {destino}.",
+    "wa_eden": "Hola GestixGo, quiero cotizar un traslado al Camping El Edén, en Isla de Maipo.",
+    "wa_software": "Hola GestixGo, tengo una empresa de transporte y quiero saber más del software de gestión y su plan de prueba.",
+    "wa_conductor": "Hola GestixGo, tengo vehículo propio y quiero postular como conductor.",
+    "wa_destino_def": "un destino",
+    "err_req": "Este campo es obligatorio.",
+    "err_mail": "Revisa el formato del correo.",
+    "err_tel": "Ingresa un teléfono válido.",
+    "err_fecha": "Elige una fecha desde hoy en adelante.",
+    "form_ok": "Se abrió WhatsApp con tu mensaje listo. Solo presiona enviar para que lo recibamos. Si no se abrió, revisa que tu navegador permita ventanas emergentes.",
+    "m_cot": "Hola GestixGo, quiero cotizar: ",
+    "m_nombre": "Nombre",
+    "m_tel": "Teléfono",
+    "m_correo": "Correo",
+    "m_origen": "Comuna de origen",
+    "m_destino": "Destino",
+    "m_fecha": "Fecha",
+    "m_pas": "Pasajeros o bultos",
+    "m_comuna": "Comuna",
+    "m_lic": "Licencia",
+    "m_veh": "Vehículo",
+    "m_anio": "Año y capacidad",
+    "m_serv": "Servicios de interés",
+    "dest_tags": ["Isla de Maipo", "Región Metropolitana", "Región de Valparaíso", "Patagonia", "Norte de Chile", "Ruta del vino", "Región de La Araucanía", "Región de Coquimbo", "Argentina"],
+    "art_cta_t": "¿Quieres coordinar un viaje o un servicio con nosotros?",
+    "art_cta_p": "Escríbenos y te respondemos a la brevedad.",
+    "art_cta_btn": "Escribir por WhatsApp"
+  },
+  en: {
+    "meta_title": "GestixGo | Private transfers, tours and parcels from Santiago, Chile",
+    "meta_desc": "GestixGo is a transport company based in Santiago, Chile: tours, passenger transfers, staff transport and parcels, with special trips across Chile and abroad, and its own management software.",
+    "og_title": "GestixGo | Sit back and enjoy the ride. We’ll do the driving.",
+    "og_desc": "Tours, passenger transfers, staff transport and parcels. Special trips across Chile and to Mendoza, with our own management software.",
+    "tw_desc": "Tours, transfers, staff transport and parcels from Santiago, Chile, with our own management software.",
+    "ld_desc": "Transport company based in Santiago, Chile: tours, passenger transfers, staff transport, parcels and special trips in Chile and abroad.",
+    "lang_label": "Language",
+    "menu_open": "Open menu",
+    "menu_close": "Close menu",
+    "pp_aviso": "This privacy policy is published in Spanish, which is its governing version under Chilean law. If you have any questions, message us on WhatsApp in English.",
+    "wa_general": "Hi GestixGo, I’d like a quote for a transport service.",
+    "wa_turismo": "Hi GestixGo, I’d like a quote for a tour or sightseeing trip.",
+    "wa_pasajeros": "Hi GestixGo, I’d like a quote for a passenger transfer.",
+    "wa_encomiendas": "Hi GestixGo, I’d like a quote to send a parcel.",
+    "wa_personal": "Hi GestixGo, I’d like a quote for staff transport for my company.",
+    "wa_especial": "Hi GestixGo, I’d like a quote for a special trip.",
+    "wa_destino": "Hi GestixGo, I’d like a quote for a trip to {destino}.",
+    "wa_eden": "Hi GestixGo, I’d like a quote for a transfer to Camping El Edén, in Isla de Maipo.",
+    "wa_software": "Hi GestixGo, I run a transport company and I’d like to know more about the management software and its trial plan.",
+    "wa_conductor": "Hi GestixGo, I have my own vehicle and I’d like to apply as a driver.",
+    "wa_destino_def": "a destination",
+    "err_req": "This field is required.",
+    "err_mail": "Please check the email format.",
+    "err_tel": "Please enter a valid phone number.",
+    "err_fecha": "Please choose a date from today onward.",
+    "form_ok": "WhatsApp opened with your message ready. Just press send so we receive it. If it didn’t open, check that your browser allows pop-up windows.",
+    "m_cot": "Hi GestixGo, I’d like a quote for: ",
+    "m_nombre": "Name",
+    "m_tel": "Phone",
+    "m_correo": "Email",
+    "m_origen": "District of origin",
+    "m_destino": "Destination",
+    "m_fecha": "Date",
+    "m_pas": "Passengers or packages",
+    "m_comuna": "District",
+    "m_lic": "License",
+    "m_veh": "Vehicle",
+    "m_anio": "Year and capacity",
+    "m_serv": "Services of interest",
+    "dest_tags": ["Isla de Maipo", "Santiago Metropolitan Region", "Valparaíso Region", "Patagonia", "Northern Chile", "Wine route", "La Araucanía Region", "Coquimbo Region", "Argentina"],
+    "art_cta_t": "Would you like to arrange a trip or a service with us?",
+    "art_cta_p": "Message us and we’ll get back to you shortly.",
+    "art_cta_btn": "Message us on WhatsApp",
+    "skip": "Skip to content",
+    "logo_label": "GestixGo, Passenger Transport, go to top",
+    "logo_s": "Passenger Transport",
+    "nav_label": "Main navigation",
+    "nav_serv": "Services",
+    "nav_dest": "Destinations",
+    "nav_cond": "Drivers",
+    "nav_cont": "Contact",
+    "nav_cta": "Get a quote",
+    "mm_label": "Mobile menu",
+    "mm_wa": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><use href=\"#i-wa\"/></svg>Get a quote on WhatsApp",
+    "h_badge": "<b>New</b> Private transfers based in Santiago",
+    "h_l1": "Sit back and",
+    "h_l2": "enjoy the ride.",
+    "h_l3": "We’ll do",
+    "h_l4": "the driving.",
+    "h_sub": "Transfers, tours and special trips from Santiago for families, groups, companies and travelers. Get a free quote on WhatsApp and receive a clear proposal, no hassle.",
+    "h_cta": "<svg aria-hidden=\"true\"><use href=\"#i-wa\"/></svg>Get a quote for your trip on WhatsApp",
+    "h_cta2": "See destinations and services <svg aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg>",
+    "chip_b": "Our own software",
+    "chip_s": "Developed by <a class=\"chip-gp\" href=\"https://gestixpro.cl/\" target=\"_blank\" rel=\"noopener\">Gestix<span>Pro</span></a>",
+    "trip_t": "Scheduled service",
+    "trip_live": "On the way",
+    "trip_seg": "Tracked in our system",
+    "board_label": "Destinations we cover",
+    "board_t": "<span class=\"dot\" aria-hidden=\"true\"></span>Destinations we cover",
+    "board_tag": "Santiago Metropolitan Region",
+    "board_sr": "Camping El Edén, Cajón del Maipo, Valparaíso, Torres del Paine, San Pedro de Atacama and Mendoza, among others.",
+    "svc_k": "Services",
+    "svc_h": "What do you need <span class=\"grad-text\">to move today?</span>",
+    "svc_p": "Tell us where you’re leaving from, where you’re going and when. We take care of the rest, from Santiago to wherever you need.",
+    "svc1_tag": "Tourism",
+    "svc1_h": "Explore without worrying about driving",
+    "svc1_p": "Tours and day trips to the most popular spots near Santiago and all over Chile. Nobody in the group misses the view or the wine tasting.",
+    "svc1_l1": "Day trips and weekend getaways",
+    "svc1_l2": "Wineries, mountains, coast and campgrounds",
+    "svc1_l3": "Itineraries tailored to your group",
+    "svc1_a": "Get a tour quote <svg aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg>",
+    "svc2_tag": "Passenger transport",
+    "svc2_h": "Arrive on time, no taxis or parking",
+    "svc2_p": "Private transfers for individuals, families and groups: airport, bus terminals, events, weddings and scheduled trips.",
+    "svc2_l1": "Airport and bus terminal transfers",
+    "svc2_l2": "Events, celebrations and outings",
+    "svc2_l3": "Door-to-door trips",
+    "svc2_a": "Get a transfer quote <svg aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg>",
+    "svc3_tag": "Parcels",
+    "svc3_h": "Your package, from A to B, with delivery confirmation",
+    "svc3_p": "We pick up and deliver your packages with direct coordination, so you know when they arrive.",
+    "svc3_l1": "Same-day pickup and delivery, subject to availability",
+    "svc3_l2": "Ideal for small businesses and entrepreneurs",
+    "svc3_l3": "Scheduled or one-off deliveries",
+    "svc3_a": "Get a delivery quote <svg aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg>",
+    "svc4_tag": "Staff transport",
+    "svc4_h": "Your team arrives on time, every day",
+    "svc4_p": "Employee transport for companies, work sites, shifts and corporate events, with planned routes and schedules.",
+    "svc4_l1": "Fixed routes for each shift",
+    "svc4_l2": "Recurring or one-off services",
+    "svc4_l3": "A record of every trip for your control",
+    "svc4_a": "Get a quote for my company <svg aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg>",
+    "svc5_tag": "Special trips in Chile and abroad",
+    "svc5_h": "Something out of the ordinary? We plan it with you",
+    "svc5_p": "We arrange trips all over the country and abroad: from a day in Valparaíso or the Cajón del Maipo to Patagonia, northern Chile or a trip to Mendoza, Argentina.",
+    "svc5_l1": "Trips to other regions and to Argentina (e.g. Mendoza)",
+    "svc5_l2": "Groups, families, schools and companies",
+    "svc5_l3": "Planning of schedules, stops and logistics",
+    "svc5_a": "See destinations <svg aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg>",
+    "dest_k": "Special trips",
+    "dest_h": "Where do you want to go <span class=\"grad-text\">this weekend?</span>",
+    "dest_p": "Pick your destination and get a free quote. Have another one in mind? Tell us and we’ll plan the route with you.",
+    "dest_tabs": "Destination type",
+    "dest_tab1": "In Chile",
+    "dest_tab2": "Outside Chile",
+    "eden_alt": "Camping El Edén on the banks of the Maipo River, in Isla de Maipo",
+    "dest_main": "Main client",
+    "d1_loc": "<svg aria-hidden=\"true\"><use href=\"#i-pin\"/></svg>Isla de Maipo · one hour from Santiago",
+    "d1_p": "Pools, barbecue areas, hot tubs and green spaces on the banks of the Maipo River. We take you there and bring you back, so all you have to do is relax.",
+    "d_go": "Take me there",
+    "d2_b": "Santiago Metropolitan Region",
+    "d2_p": "Mountains, rivers and viewpoints just minutes from the city.",
+    "d3_b": "Valparaíso Region",
+    "d3_h": "Valparaíso and Viña del Mar",
+    "d3_loc": "<svg aria-hidden=\"true\"><use href=\"#i-pin\"/></svg>Central coast",
+    "d3_p": "Hills, funiculars, beaches and great food in one day.",
+    "d4_b": "Patagonia",
+    "d4_loc": "<svg aria-hidden=\"true\"><use href=\"#i-pin\"/></svg>Magallanes Region",
+    "d4_p": "We help you coordinate the trip, the transfers and the logistics around your itinerary.",
+    "d5_b": "O’Higgins Region",
+    "d5_p": "A wine route without worrying about who’s driving.",
+    "d6_b": "Northern Chile",
+    "d6_loc": "<svg aria-hidden=\"true\"><use href=\"#i-pin\"/></svg>Antofagasta Region",
+    "d6_p": "Desert, salt flats and clear skies: we coordinate your trip.",
+    "d7_b": "Southern Chile",
+    "d7_h": "Pucón and Villarrica",
+    "d7_loc": "<svg aria-hidden=\"true\"><use href=\"#i-pin\"/></svg>La Araucanía Region",
+    "d7_p": "Lakes, volcanoes and hot springs for a group trip.",
+    "d8_loc": "<svg aria-hidden=\"true\"><use href=\"#i-pin\"/></svg>Vicuña and Pisco Elqui",
+    "d8_b": "Coquimbo Region",
+    "d8_p": "Valley views, pisco and stargazing.",
+    "d9_loc": "<svg aria-hidden=\"true\"><use href=\"#i-pin\"/></svg>Via the Los Libertadores Pass · Cristo Redentor",
+    "d9_p": "Wineries, food, shopping and the Andes along one of the most beautiful crossings on the continent. We coordinate your group’s round trip.",
+    "d9_a": "I want to go to Mendoza",
+    "d10_b": "On request",
+    "d10_h": "Other destinations",
+    "d10_loc": "<svg aria-hidden=\"true\"><use href=\"#i-globe\"/></svg>Outside Chile",
+    "d10_p": "Thinking of another destination abroad? Tell us your idea and we’ll check whether we can arrange it.",
+    "d10_a": "Ask us",
+    "intl_note": "Border crossings can close due to snow or bad weather, especially in winter. That’s why we confirm dates and documents in advance and keep you informed before departure. Read our <a href=\"/blog/santiago-a-mendoza-paso-los-libertadores-guia.html\" data-blog=\"mendoza\" style=\"color:var(--go2);text-decoration:underline\">guide to traveling from Santiago to Mendoza</a>.",
+    "eden_alt1": "Maipo River next to Camping El Edén",
+    "eden_alt2": "Pool at Camping El Edén",
+    "eden_alt3": "Camping El Edén at night",
+    "eden_alt4": "Camping El Edén logo",
+    "eden_k": "Our main client",
+    "eden_h": "A day of river and pools, one hour from Santiago <span class=\"grad-text\">(and no driving)</span>",
+    "eden_p": "Camping El Edén, in Isla de Maipo, sits on the banks of the Maipo River. GestixGo is its transport partner: we take families, groups and international visitors from Santiago to the campground and back, so they can enjoy the day without worrying about driving.",
+    "eden_l1": "Calle Crucero 488, La Villita area, Isla de Maipo (about 55 km from downtown Santiago).",
+    "eden_l2": "Pools for adults and children, barbecue areas, hot tubs, sauna and green spaces.",
+    "eden_l3": "Transfers for groups, celebrations and visitors to Chile.",
+    "eden_web": "Visit the official website, check services and book",
+    "eden_cta": "<svg aria-hidden=\"true\"><use href=\"#i-wa\"/></svg>I want to go to El Edén",
+    "soft_k": "Our own technology",
+    "soft_h": "Every trip, tracked <span class=\"grad-text\">from start to finish</span>",
+    "soft_by": "Developed by <a href=\"https://gestixpro.cl/\" target=\"_blank\" rel=\"noopener\">GestixPro</a>, our sister company.",
+    "soft_p1": "We work with one-of-a-kind transport management software. That’s why we always know where your service is and nothing gets lost in a chat.",
+    "soft_p2": "While many transport companies still coordinate through WhatsApp groups and Excel spreadsheets, at GestixGo every service lives in a single system: it’s scheduled, assigned, logged and settled without losing information along the way.",
+    "soft_f1": "Service scheduling",
+    "soft_f1p": "Trip calendar by client, date, origin and destination.",
+    "soft_f2": "Drivers and vehicles",
+    "soft_f2p": "Each trip assigned to the right driver and vehicle.",
+    "soft_f3": "Start and end logging",
+    "soft_f3p": "Every trip is logged, without relying on scattered messages.",
+    "soft_f4": "Settlements and reports",
+    "soft_f4p": "Totals by period, client and driver, ready to review.",
+    "soft_soon": "Coming soon for other companies",
+    "soft_soon_p": "Soon other transport companies will be able to sign up and use the software with a <strong style=\"color:var(--white)\">trial plan</strong>. Join the waiting list and we’ll let you know first.",
+    "soft_cta": "I want to try it in my company",
+    "soft_cta_s": "Be one of the first to use it. No commitment.",
+    "app_label": "Sample view of GestixGo’s management software",
+    "app_t": "app.gestixgo · Operations dashboard",
+    "app_mods": "Software modules",
+    "app_m1": "Services",
+    "app_m2": "Drivers",
+    "app_m3": "Reports",
+    "app_hoy": "Today",
+    "app_prog": "Scheduled",
+    "app_ahora": "Now",
+    "app_ruta": "On the way",
+    "app_cierre": "Closing",
+    "app_fin": "Completed",
+    "app_s1s": "Family group · 09:00",
+    "app_ruta1": "On the way",
+    "app_s2": "Staff transport · Shift A",
+    "app_s2s": "Fixed route · 07:30",
+    "app_fin1": "Completed",
+    "app_s3": "Parcel · Providencia → Maipú",
+    "app_s3s": "Pickup 11:00",
+    "app_prog1": "Scheduled",
+    "app_s4": "Special trip · Santiago → Mendoza",
+    "app_s4s": "Group · early departure",
+    "app_c1": "Driver 01 · Van",
+    "app_c1s": "A2 license · Documents up to date",
+    "app_disp": "Available",
+    "app_c2": "Driver 02 · Sedan",
+    "app_c2s": "A1 license · Documents up to date",
+    "app_serv": "On duty",
+    "app_c3": "Driver 03 · SUV",
+    "app_c3s": "A1 license · Vehicle inspection due soon",
+    "app_alerta": "Alert",
+    "app_c4": "Driver 04 · Minibus",
+    "app_c4s": "A3 license · Documents up to date",
+    "app_per": "Period",
+    "app_mens": "Monthly",
+    "app_por": "By",
+    "app_cli": "Client",
+    "app_cond": "Driver",
+    "app_ref": "Sample view of the system",
+    "proc_k": "How it works",
+    "proc_h": "From quote to destination <span class=\"grad-text\">in 4 steps</span>",
+    "p1_h": "Tell us about your trip",
+    "p1_p": "Message us on WhatsApp or fill in the form with the service, date, origin, destination and passengers.",
+    "p2_h": "Get your proposal",
+    "p2_p": "We send you the quote and, for special trips, a proposed itinerary with times and stops.",
+    "p3_h": "We confirm the service",
+    "p3_p": "We schedule the trip in our system and assign the right driver and vehicle.",
+    "p4_h": "Let’s go!",
+    "p4_p": "The service is logged from start to finish, and you have direct contact with us throughout the trip.",
+    "why_k": "Why GestixGo",
+    "why_h": "Transport with <span class=\"grad-text\">order and technology</span>",
+    "why1": "Our own management software",
+    "why1p": "Every service scheduled, assigned and logged in a single system.",
+    "why2": "Based in Santiago",
+    "why2p": "We coordinate from the capital to other regions and abroad.",
+    "why3": "Tailor-made trips",
+    "why3p": "Routes, schedules and stops designed around your group, not the other way around.",
+    "why4": "Drivers with up-to-date documents",
+    "why4p": "We require a professional license and current vehicle paperwork.",
+    "why5": "Direct service",
+    "why5p": "You talk to us on WhatsApp, no call centers or endless waits.",
+    "why6": "International visitors welcome",
+    "why6p": "We support visitors to Chile with their transfers and outings.",
+    "drv_k": "Join the team",
+    "drv_h": "Let your car <span class=\"grad-text\">work for you</span>",
+    "drv_p": "Join with your vehicle and get trips that are already arranged: you drive, we find the clients. Tourism, transfers, staff transport and parcels in Santiago, plus special trips.",
+    "drv1": "Coordinated services",
+    "drv1p": "You receive trips already scheduled in our system.",
+    "drv2": "With your own vehicle",
+    "drv2p": "You work with your car, SUV, van or minibus.",
+    "drv3": "Clear accounts",
+    "drv3p": "Every trip is logged and easy to check.",
+    "drv4": "A variety of routes",
+    "drv4p": "Tourism, transfers, staff transport and parcels.",
+    "req_h": "<svg aria-hidden=\"true\"><use href=\"#i-shield\"/></svg>Requirements to apply",
+    "req1": "A professional driver’s license suited to your vehicle (Chilean class A1, A2 or A3, as applicable).",
+    "req2": "Vehicle with current registration permit, technical inspection and SOAP insurance.",
+    "req3": "Registered with Chile’s tax service (SII) to issue receipts or invoices.",
+    "req4": "A positive attitude, punctuality and a friendly manner with passengers.",
+    "req_n": "We review every application and contact you to verify your documents.",
+    "fc_h": "Apply as a driver",
+    "fc_p": "Fill in your details and WhatsApp will open with your application ready to send.",
+    "fc_nom": "Full name",
+    "f_tel": "Phone",
+    "fc_com": "District (comuna)",
+    "fc_com_ph": "E.g. La Florida",
+    "f_sug": "District suggestions",
+    "fc_lic": "Driver’s license",
+    "f_sel": "Select",
+    "fc_lic_b": "Class B (professional license in progress)",
+    "fc_veh": "Vehicle type",
+    "fc_v1": "Car / sedan",
+    "fc_v4": "Minibus",
+    "fc_v5": "Cargo van",
+    "fc_anio": "Year and capacity <span class=\"opt\">(optional)</span>",
+    "fc_anio_ph": "E.g. 2021, 7 passengers",
+    "fc_serv": "Services you’re interested in",
+    "fc_s1": "<input type=\"checkbox\" name=\"cServ\" value=\"Tourism\"> Tourism",
+    "fc_s2": "<input type=\"checkbox\" name=\"cServ\" value=\"Passenger transfers\"> Passengers",
+    "fc_s3": "<input type=\"checkbox\" name=\"cServ\" value=\"Staff transport\"> Staff",
+    "fc_s4": "<input type=\"checkbox\" name=\"cServ\" value=\"Parcels\"> Parcels",
+    "fc_s5": "<input type=\"checkbox\" name=\"cServ\" value=\"Special trips\"> Special trips",
+    "fc_coment": "Comments <span class=\"opt\">(optional)</span>",
+    "fc_com2_ph": "Availability, experience, etc.",
+    "fc_btn": "<svg aria-hidden=\"true\"><use href=\"#i-wa\"/></svg>Send application via WhatsApp",
+    "fc_legal": "By sending, you accept our <a href=\"#politica-de-privacidad\" data-privacidad>Privacy policy</a>. Please don’t include ID numbers or personal records in this form.",
+    "blog_h": "Ideas and guides to <span class=\"grad-text\">travel and keep your business moving</span>",
+    "blog_p": "Destinations, travel tips, driver requirements and transport management.",
+    "b1_alt": "Illustration of a route through the mountains and the central valley",
+    "b1_c": "Tourism",
+    "b1_t": "Getaways from Santiago: 6 destinations for a day or a weekend",
+    "b1_p": "Isla de Maipo, Cajón del Maipo, the coast and the wine valleys, with tips to plan your trip.",
+    "b1_d": "December 4, 2026 · 6 min",
+    "leer": "Read",
+    "b2_alt": "Illustration of the Santiago–Mendoza route across the Andes",
+    "b2_c": "International travel",
+    "b2_t": "From Santiago to Mendoza via the Los Libertadores Pass: a practical guide",
+    "b2_p": "Documents, border hours, snow closures and what not to pack.",
+    "b2_d": "December 3, 2026 · 6 min",
+    "b3_alt": "Illustration of a van on the road and a professional license",
+    "b3_c": "Drivers",
+    "b3_t": "What you need to work as a passenger driver in Chile",
+    "b3_p": "A1, A2 and A3 licenses, vehicle documents and how to issue receipts.",
+    "b3_d": "December 2, 2026 · 5 min",
+    "b4_alt": "Illustration of a software dashboard replacing a spreadsheet",
+    "b4_t": "From Excel to software: how to organize a transport company",
+    "b4_p": "Why WhatsApp groups and spreadsheets fall short, and what to automate first.",
+    "b4_d": "December 1, 2026 · 5 min",
+    "faq_k": "Frequently asked questions",
+    "faq_h": "What people ask us most",
+    "q1": "Where is GestixGo based?<span class=\"pm\"><svg aria-hidden=\"true\"><use href=\"#i-plus\"/></svg></span>",
+    "a1": "Our base of operations is in Santiago. From there we coordinate transfers within the Santiago Metropolitan Region and special trips to other regions of Chile and abroad, such as Mendoza in Argentina.",
+    "q2": "How do I get a quote for a trip?<span class=\"pm\"><svg aria-hidden=\"true\"><use href=\"#i-plus\"/></svg></span>",
+    "a2": "Message us on WhatsApp or fill in the contact form with the type of service, date, origin, destination and number of passengers. We’ll reply with a proposal.",
+    "q3": "Do you do trips to Argentina?<span class=\"pm\"><svg aria-hidden=\"true\"><use href=\"#i-plus\"/></svg></span>",
+    "a3": "Yes, we coordinate special trips outside Chile, for example to Mendoza. It’s best to book in advance, since the border crossing can close due to snow or bad weather. All passengers must carry a valid national ID card or passport.",
+    "q4": "Do you take international visitors to Camping El Edén?<span class=\"pm\"><svg aria-hidden=\"true\"><use href=\"#i-plus\"/></svg></span>",
+    "a4": "Yes. We provide transfers from Santiago to Camping El Edén, in Isla de Maipo, for both locals and international visitors. Message us with the date and the number of people.",
+    "q5": "Do you ship parcels to other regions?<span class=\"pm\"><svg aria-hidden=\"true\"><use href=\"#i-plus\"/></svg></span>",
+    "a5": "Tell us the origin, the destination and the type of package, and we’ll confirm coverage and delivery time before arranging the shipment.",
+    "q6": "Can I work with GestixGo using my own vehicle?<span class=\"pm\"><svg aria-hidden=\"true\"><use href=\"#i-plus\"/></svg></span>",
+    "a6": "Yes. We’re looking for drivers with their own vehicle, a professional license suited to it and up-to-date documents. Apply in the <a href=\"#conductores\" style=\"color:var(--go2);text-decoration:underline\">Drivers</a> section.",
+    "q7": "Can other companies use GestixGo’s software?<span class=\"pm\"><svg aria-hidden=\"true\"><use href=\"#i-plus\"/></svg></span>",
+    "a7": "Yes, soon. Other transport companies will be able to sign up and use the software with a trial plan. You can join the waiting list right now.",
+    "ct_k": "Contact",
+    "ct_h": "Get your trip quote <span class=\"grad-text\">in minutes</span>",
+    "ct_p": "Quotes are free and with no commitment. Fill in the form and WhatsApp will open with your request ready to send, or message us directly.",
+    "ct_base": "Base of operations",
+    "ct_base_v": "Santiago, Metropolitan Region, Chile",
+    "ct_cob": "Coverage",
+    "ct_cob_v": "Santiago Metropolitan Region, other regions of Chile and special trips abroad (e.g. Mendoza)",
+    "ct_emp": "Do you run a transport company?",
+    "ct_emp_a": "Join the software waiting list",
+    "f_h": "Quote request",
+    "f_nom": "Name",
+    "f_mail": "Email <span class=\"opt\">(optional)</span>",
+    "f_mail_ph": "you@email.com",
+    "f_serv": "Service",
+    "f_serv0": "Select a service",
+    "f_serv1": "Tourism",
+    "f_serv2": "Passenger transport",
+    "f_serv3": "Parcels",
+    "f_serv4": "Staff transport",
+    "f_serv5": "Special trip (Chile or abroad)",
+    "f_serv6": "Transfer to Camping El Edén",
+    "f_serv7": "Management software (waiting list)",
+    "f_com": "District of origin <span class=\"opt\">(optional)</span>",
+    "f_com_ph": "E.g. Providencia",
+    "f_dest": "Destination <span class=\"opt\">(optional)</span>",
+    "f_dest_ph": "E.g. Mendoza",
+    "f_fecha": "Date <span class=\"opt\">(optional)</span>",
+    "f_pas": "Passengers or packages <span class=\"opt\">(optional)</span>",
+    "f_pas_ph": "E.g. 6",
+    "f_msg": "Message <span class=\"opt\">(optional)</span>",
+    "f_msg_ph": "Times, stops, luggage, round trip, etc.",
+    "f_btn": "<svg aria-hidden=\"true\"><use href=\"#i-wa\"/></svg>Send and get my quote",
+    "f_legal": "Your details are only used to reply to your request. See our <a href=\"#politica-de-privacidad\" data-privacidad>Privacy policy</a>.",
+    "cta_h": "Message us today and get your quote in minutes.",
+    "cta_p": "Free and with no commitment. Tourism, transfers, staff transport and parcels from Santiago, with a well-organized service from start to finish.",
+    "cta_drv": "I want to be a driver",
+    "ft_p": "Passenger transport, tourism, staff transport and parcels based in Santiago, plus special trips in Chile and abroad.",
+    "ft_serv": "Services",
+    "ft_s1": "Tourism",
+    "ft_s2": "Passenger transport",
+    "ft_s3": "Staff transport",
+    "ft_s4": "Parcels",
+    "ft_s5": "Special trips",
+    "ft_soft": "Management software",
+    "ft_trab": "Work with us",
+    "ft_faq": "FAQ",
+    "ft_cont": "Contact",
+    "ft_pp": "Privacy policy",
+    "ft_ck": "Cookie preferences",
+    "ft_copy": "© <span id=\"year\"></span> <span class=\"marca-txt\">Gestix<span class=\"go\">Go</span></span>. All rights reserved.",
+    "ft_hecho": "Made with <span class=\"corazon\">🧡</span> in Santiago, Chile · Developed by <a class=\"marca-txt\" href=\"https://gestixpro.cl/\" target=\"_blank\" rel=\"noopener\">Gestix<span class=\"pro\">Pro</span></a>",
+    "top_label": "Back to top",
+    "wa_label": "Message us on WhatsApp",
+    "gx_badge": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 7l-5 5 5 5M16 7l5 5-5 5\"/></svg>Developed by GestixPro",
+    "ck_label": "Cookie notice",
+    "ck_p": "We only use measurement and advertising cookies if you accept them, to learn which ads work. More details in our <a href=\"#politica-de-privacidad\" data-privacidad>Privacy policy</a>.",
+    "ck_no": "Decline",
+    "ck_si": "Accept",
+    "bm_share": "Share this article",
+    "bm_share_t": "Share",
+    "bm_close": "Close article",
+    "wd_valpo": "Valparaíso and Viña del Mar",
+    "wd_pucon": "Pucón and Villarrica"
+  },
+  pt: {
+    "meta_title": "GestixGo | Traslados privados, passeios e encomendas a partir de Santiago do Chile",
+    "meta_desc": "A GestixGo é uma empresa de transporte com base em Santiago do Chile: passeios, traslado de passageiros, transporte de funcionários e encomendas, com viagens especiais dentro e fora do Chile e software de gestão próprio.",
+    "og_title": "GestixGo | Aproveite a viagem. Nós cuidamos da direção.",
+    "og_desc": "Passeios, traslado de passageiros, transporte de funcionários e encomendas. Viagens especiais dentro do Chile e para Mendoza, com software de gestão próprio.",
+    "tw_desc": "Passeios, traslados, transporte de funcionários e encomendas a partir de Santiago do Chile, com software de gestão próprio.",
+    "ld_desc": "Empresa de transporte com base em Santiago do Chile: passeios, traslado de passageiros, transporte de funcionários, encomendas e viagens especiais dentro e fora do Chile.",
+    "lang_label": "Idioma",
+    "menu_open": "Abrir menu",
+    "menu_close": "Fechar menu",
+    "pp_aviso": "Esta política de privacidade é publicada em espanhol, que é a versão válida segundo a lei chilena. Se tiver dúvidas, fale com a gente pelo WhatsApp em português.",
+    "wa_general": "Olá, GestixGo! Quero um orçamento para um serviço de transporte.",
+    "wa_turismo": "Olá, GestixGo! Quero um orçamento para um passeio ou viagem turística.",
+    "wa_pasajeros": "Olá, GestixGo! Quero um orçamento para um traslado de passageiros.",
+    "wa_encomiendas": "Olá, GestixGo! Quero um orçamento para enviar uma encomenda.",
+    "wa_personal": "Olá, GestixGo! Quero um orçamento de transporte de funcionários para a minha empresa.",
+    "wa_especial": "Olá, GestixGo! Quero um orçamento para uma viagem especial.",
+    "wa_destino": "Olá, GestixGo! Quero um orçamento para uma viagem a {destino}.",
+    "wa_eden": "Olá, GestixGo! Quero um orçamento para um traslado ao Camping El Edén, em Isla de Maipo.",
+    "wa_software": "Olá, GestixGo! Tenho uma empresa de transporte e quero saber mais sobre o software de gestão e o plano de teste.",
+    "wa_conductor": "Olá, GestixGo! Tenho veículo próprio e quero me candidatar como motorista.",
+    "wa_destino_def": "um destino",
+    "err_req": "Este campo é obrigatório.",
+    "err_mail": "Confira o formato do e-mail.",
+    "err_tel": "Informe um telefone válido.",
+    "err_fecha": "Escolha uma data a partir de hoje.",
+    "form_ok": "O WhatsApp abriu com a sua mensagem pronta. É só tocar em enviar para recebermos. Se não abriu, verifique se o seu navegador permite janelas pop-up.",
+    "m_cot": "Olá, GestixGo! Quero um orçamento para: ",
+    "m_nombre": "Nome",
+    "m_tel": "Telefone",
+    "m_correo": "E-mail",
+    "m_origen": "Comuna de origem",
+    "m_destino": "Destino",
+    "m_fecha": "Data",
+    "m_pas": "Passageiros ou volumes",
+    "m_comuna": "Comuna",
+    "m_lic": "Carteira",
+    "m_veh": "Veículo",
+    "m_anio": "Ano e capacidade",
+    "m_serv": "Serviços de interesse",
+    "dest_tags": ["Isla de Maipo", "Região Metropolitana", "Região de Valparaíso", "Patagônia", "Norte do Chile", "Rota do vinho", "Região da Araucanía", "Região de Coquimbo", "Argentina"],
+    "art_cta_t": "Quer coordenar uma viagem ou um serviço com a gente?",
+    "art_cta_p": "Escreva para a gente e respondemos o quanto antes.",
+    "art_cta_btn": "Falar pelo WhatsApp",
+    "skip": "Pular para o conteúdo",
+    "logo_label": "GestixGo, Transporte de Passageiros, ir ao início",
+    "logo_s": "Transporte de Passageiros",
+    "nav_label": "Navegação principal",
+    "nav_serv": "Serviços",
+    "nav_dest": "Destinos",
+    "nav_cond": "Motoristas",
+    "nav_cont": "Contato",
+    "nav_cta": "Pedir orçamento",
+    "mm_label": "Menu móvel",
+    "mm_wa": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><use href=\"#i-wa\"/></svg>Peça seu orçamento pelo WhatsApp",
+    "h_badge": "<b>Novo</b> Traslados privados a partir de Santiago",
+    "h_l1": "Aproveite",
+    "h_l2": "a viagem.",
+    "h_l3": "Nós cuidamos",
+    "h_l4": "da direção.",
+    "h_sub": "Traslados, passeios e viagens especiais a partir de Santiago, para famílias, grupos, empresas e turistas. Peça seu orçamento grátis pelo WhatsApp e receba sua proposta sem complicação.",
+    "h_cta": "<svg aria-hidden=\"true\"><use href=\"#i-wa\"/></svg>Peça o orçamento da sua viagem pelo WhatsApp",
+    "h_cta2": "Ver destinos e serviços <svg aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg>",
+    "chip_b": "Software próprio",
+    "chip_s": "Desenvolvido pela <a class=\"chip-gp\" href=\"https://gestixpro.cl/\" target=\"_blank\" rel=\"noopener\">Gestix<span>Pro</span></a>",
+    "trip_t": "Serviço agendado",
+    "trip_live": "A caminho",
+    "trip_seg": "Acompanhado no sistema",
+    "board_label": "Destinos que atendemos",
+    "board_t": "<span class=\"dot\" aria-hidden=\"true\"></span>Destinos que atendemos",
+    "board_tag": "Região Metropolitana de Santiago",
+    "board_sr": "Camping El Edén, Cajón del Maipo, Valparaíso, Torres del Paine, San Pedro de Atacama e Mendoza, entre outros.",
+    "svc_k": "Serviços",
+    "svc_h": "O que você precisa <span class=\"grad-text\">transportar hoje?</span>",
+    "svc_p": "Conte para a gente de onde você sai, para onde vai e quando. Nós cuidamos do resto, de Santiago até onde você precisar.",
+    "svc1_tag": "Turismo",
+    "svc1_h": "Passeie sem se preocupar em dirigir",
+    "svc1_p": "Passeios e excursões aos lugares mais procurados perto de Santiago e em todo o Chile. Ninguém do grupo perde a vista nem a degustação.",
+    "svc1_l1": "Bate-voltas e fins de semana",
+    "svc1_l2": "Vinícolas, montanha, litoral e campings",
+    "svc1_l3": "Roteiros sob medida para o grupo",
+    "svc1_a": "Orçar um passeio <svg aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg>",
+    "svc2_tag": "Transporte de passageiros",
+    "svc2_h": "Chegue na hora, sem táxi nem estacionamento",
+    "svc2_p": "Traslados privados para pessoas, famílias e grupos: aeroporto, rodoviárias, eventos, casamentos e viagens agendadas.",
+    "svc2_l1": "Traslados para o aeroporto e rodoviárias",
+    "svc2_l2": "Eventos, comemorações e passeios",
+    "svc2_l3": "Viagens porta a porta",
+    "svc2_a": "Orçar traslado <svg aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg>",
+    "svc3_tag": "Encomendas",
+    "svc3_h": "Sua encomenda, de um ponto a outro, com aviso de entrega",
+    "svc3_p": "Retiramos e entregamos seus pacotes com coordenação direta, para você saber quando chegam.",
+    "svc3_l1": "Retirada e entrega no mesmo dia, conforme disponibilidade",
+    "svc3_l2": "Ideal para pequenas empresas e empreendedores",
+    "svc3_l3": "Envios programados ou pontuais",
+    "svc3_a": "Orçar envio <svg aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg>",
+    "svc4_tag": "Transporte de funcionários",
+    "svc4_h": "Sua equipe chega pontual, todos os dias",
+    "svc4_p": "Transporte de funcionários para empresas, obras, turnos e eventos corporativos, com rotas e horários planejados.",
+    "svc4_l1": "Rotas fixas por turno",
+    "svc4_l2": "Serviços recorrentes ou por evento",
+    "svc4_l3": "Registro de cada viagem para o seu controle",
+    "svc4_a": "Orçar para minha empresa <svg aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg>",
+    "svc5_tag": "Viagens especiais dentro e fora do Chile",
+    "svc5_h": "Uma viagem fora do comum? Montamos com você",
+    "svc5_p": "Organizamos viagens para diversos pontos do país e do exterior: de um dia em Valparaíso ou no Cajón del Maipo até a Patagônia, o norte do Chile ou uma viagem a Mendoza, na Argentina.",
+    "svc5_l1": "Viagens para outras regiões e para a Argentina (ex.: Mendoza)",
+    "svc5_l2": "Grupos, famílias, escolas e empresas",
+    "svc5_l3": "Planejamento de horários, paradas e logística",
+    "svc5_a": "Ver destinos <svg aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg>",
+    "dest_k": "Viagens especiais",
+    "dest_h": "Para onde você quer ir <span class=\"grad-text\">neste fim de semana?</span>",
+    "dest_p": "Escolha seu destino e peça um orçamento grátis. Tem outro em mente? Conte para a gente e montamos a rota com você.",
+    "dest_tabs": "Tipo de destino",
+    "dest_tab1": "Dentro do Chile",
+    "dest_tab2": "Fora do Chile",
+    "eden_alt": "Camping El Edén às margens do rio Maipo, em Isla de Maipo",
+    "dest_main": "Cliente principal",
+    "d1_loc": "<svg aria-hidden=\"true\"><use href=\"#i-pin\"/></svg>Isla de Maipo · a uma hora de Santiago",
+    "d1_p": "Piscinas, churrasqueiras, ofurôs e áreas verdes às margens do rio Maipo. Levamos e trazemos você de volta, para você só se preocupar em descansar.",
+    "d_go": "Quero ir",
+    "d2_b": "Região Metropolitana",
+    "d2_p": "Cordilheira, rios e mirantes a poucos minutos da cidade.",
+    "d3_b": "Região de Valparaíso",
+    "d3_h": "Valparaíso e Viña del Mar",
+    "d3_loc": "<svg aria-hidden=\"true\"><use href=\"#i-pin\"/></svg>Litoral central",
+    "d3_p": "Morros, elevadores, praia e gastronomia em um dia.",
+    "d4_b": "Patagônia",
+    "d4_loc": "<svg aria-hidden=\"true\"><use href=\"#i-pin\"/></svg>Região de Magalhães",
+    "d4_p": "Ajudamos você a coordenar a viagem, os traslados e a logística conforme o seu roteiro.",
+    "d5_b": "Região de O’Higgins",
+    "d5_p": "Rota do vinho sem se preocupar com quem dirige.",
+    "d6_b": "Norte do Chile",
+    "d6_loc": "<svg aria-hidden=\"true\"><use href=\"#i-pin\"/></svg>Região de Antofagasta",
+    "d6_p": "Deserto, salares e céus limpos: coordenamos a sua viagem.",
+    "d7_b": "Sul do Chile",
+    "d7_h": "Pucón e Villarrica",
+    "d7_loc": "<svg aria-hidden=\"true\"><use href=\"#i-pin\"/></svg>Região da Araucanía",
+    "d7_p": "Lagos, vulcões e termas para uma viagem em grupo.",
+    "d8_loc": "<svg aria-hidden=\"true\"><use href=\"#i-pin\"/></svg>Vicuña e Pisco Elqui",
+    "d8_b": "Região de Coquimbo",
+    "d8_p": "Vale, pisco e observação de estrelas.",
+    "d9_loc": "<svg aria-hidden=\"true\"><use href=\"#i-pin\"/></svg>Pelo Paso Los Libertadores · Cristo Redentor",
+    "d9_p": "Vinícolas, gastronomia, compras e a Cordilheira dos Andes em uma das travessias mais bonitas do continente. Coordenamos a viagem de ida e volta do seu grupo.",
+    "d9_a": "Quero ir para Mendoza",
+    "d10_b": "Sob consulta",
+    "d10_h": "Outros destinos",
+    "d10_loc": "<svg aria-hidden=\"true\"><use href=\"#i-globe\"/></svg>Fora do Chile",
+    "d10_p": "Pensando em outro destino fora do país? Conte a ideia e verificamos se podemos organizar.",
+    "d10_a": "Consultar",
+    "intl_note": "As passagens de fronteira podem fechar por neve ou mau tempo, sobretudo no inverno. Por isso confirmamos datas e documentos com antecedência e mantemos você informado antes da saída. Leia o nosso <a href=\"/blog/santiago-a-mendoza-paso-los-libertadores-guia.html\" data-blog=\"mendoza\" style=\"color:var(--go2);text-decoration:underline\">guia para viajar de Santiago a Mendoza</a>.",
+    "eden_alt1": "Rio Maipo ao lado do Camping El Edén",
+    "eden_alt2": "Piscina do Camping El Edén",
+    "eden_alt3": "O Camping El Edén à noite",
+    "eden_alt4": "Logo do Camping El Edén",
+    "eden_k": "Nosso cliente principal",
+    "eden_h": "Um dia de rio e piscina, a uma hora de Santiago <span class=\"grad-text\">(e sem dirigir)</span>",
+    "eden_p": "O Camping El Edén, em Isla de Maipo, fica às margens do rio Maipo. A GestixGo é sua parceira de transporte: levamos famílias, grupos e turistas estrangeiros de Santiago até o camping e de volta, para que aproveitem sem se preocupar em dirigir.",
+    "eden_l1": "Calle Crucero 488, setor La Villita, Isla de Maipo (cerca de 55 km do centro de Santiago).",
+    "eden_l2": "Piscinas para adultos e crianças, churrasqueiras, ofurôs de água quente, sauna e áreas verdes.",
+    "eden_l3": "Traslados para grupos, comemorações e turistas que visitam o Chile.",
+    "eden_web": "Visite o site oficial, confira os serviços e reserve",
+    "eden_cta": "<svg aria-hidden=\"true\"><use href=\"#i-wa\"/></svg>Quero ir ao El Edén",
+    "soft_k": "Tecnologia própria",
+    "soft_h": "Cada viagem, controlada <span class=\"grad-text\">do início ao fim</span>",
+    "soft_by": "Desenvolvido pela <a href=\"https://gestixpro.cl/\" target=\"_blank\" rel=\"noopener\">GestixPro</a>, nossa empresa irmã.",
+    "soft_p1": "Trabalhamos com um software de gestão de transporte único no seu tipo. Por isso sabemos sempre onde está o seu serviço e nada se perde em um chat.",
+    "soft_p2": "Enquanto muitas empresas de transporte ainda coordenam por grupos de WhatsApp e planilhas Excel, na GestixGo cada serviço fica em um único sistema: é agendado, atribuído, registrado e liquidado sem perder informação no caminho.",
+    "soft_f1": "Agendamento de serviços",
+    "soft_f1p": "Agenda de viagens por cliente, data, origem e destino.",
+    "soft_f2": "Motoristas e veículos",
+    "soft_f2p": "Cada viagem atribuída ao motorista e ao veículo adequados.",
+    "soft_f3": "Registro de início e fim",
+    "soft_f3p": "Cada viagem fica registrada, sem depender de mensagens soltas.",
+    "soft_f4": "Acertos e relatórios",
+    "soft_f4p": "Totais por período, por cliente e por motorista, prontos para revisar.",
+    "soft_soon": "Em breve para outras empresas",
+    "soft_soon_p": "Em breve outras empresas de transporte poderão se cadastrar e usar o software com um <strong style=\"color:var(--white)\">plano de teste</strong>. Entre na lista de espera e avisamos você primeiro.",
+    "soft_cta": "Quero testar na minha empresa",
+    "soft_cta_s": "Seja um dos primeiros a usar. Sem compromisso.",
+    "app_label": "Visualização ilustrativa do software de gestão da GestixGo",
+    "app_t": "app.gestixgo · Painel de operações",
+    "app_mods": "Módulos do software",
+    "app_m1": "Serviços",
+    "app_m2": "Motoristas",
+    "app_m3": "Relatórios",
+    "app_hoy": "Hoje",
+    "app_prog": "Agendados",
+    "app_ahora": "Agora",
+    "app_ruta": "A caminho",
+    "app_cierre": "Fechamento",
+    "app_fin": "Finalizados",
+    "app_s1s": "Grupo familiar · 09:00",
+    "app_ruta1": "A caminho",
+    "app_s2": "Transporte de funcionários · Turno A",
+    "app_s2s": "Rota fixa · 07:30",
+    "app_fin1": "Finalizado",
+    "app_s3": "Encomenda · Providencia → Maipú",
+    "app_s3s": "Retirada 11:00",
+    "app_prog1": "Agendado",
+    "app_s4": "Viagem especial · Santiago → Mendoza",
+    "app_s4s": "Grupo · saída cedo",
+    "app_c1": "Motorista 01 · Van",
+    "app_c1s": "Carteira A2 · Documentos em dia",
+    "app_disp": "Disponível",
+    "app_c2": "Motorista 02 · Sedã",
+    "app_c2s": "Carteira A1 · Documentos em dia",
+    "app_serv": "Em serviço",
+    "app_c3": "Motorista 03 · SUV",
+    "app_c3s": "Carteira A1 · Vistoria técnica a vencer",
+    "app_alerta": "Alerta",
+    "app_c4": "Motorista 04 · Micro-ônibus",
+    "app_c4s": "Carteira A3 · Documentos em dia",
+    "app_per": "Período",
+    "app_mens": "Mensal",
+    "app_por": "Por",
+    "app_cli": "Cliente",
+    "app_cond": "Motorista",
+    "app_ref": "Visualização ilustrativa do sistema",
+    "proc_k": "Como funciona",
+    "proc_h": "Do orçamento ao destino <span class=\"grad-text\">em 4 passos</span>",
+    "p1_h": "Conte sobre a sua viagem",
+    "p1_p": "Escreva pelo WhatsApp ou preencha o formulário com o serviço, a data, a origem, o destino e os passageiros.",
+    "p2_h": "Receba a sua proposta",
+    "p2_p": "Enviamos o orçamento e, se for uma viagem especial, o roteiro proposto com horários e paradas.",
+    "p3_h": "Confirmamos o serviço",
+    "p3_p": "Agendamos a viagem no nosso sistema e designamos o motorista e o veículo adequados.",
+    "p4_h": "Boa viagem!",
+    "p4_p": "O serviço fica registrado do início ao fim, e você tem contato direto com a gente durante a viagem.",
+    "why_k": "Por que a GestixGo",
+    "why_h": "Transporte com <span class=\"grad-text\">organização e tecnologia</span>",
+    "why1": "Software de gestão próprio",
+    "why1p": "Cada serviço agendado, atribuído e registrado em um único sistema.",
+    "why2": "Base em Santiago",
+    "why2p": "Coordenamos a partir da capital para outras regiões e o exterior.",
+    "why3": "Viagens sob medida",
+    "why3p": "Rotas, horários e paradas pensados para o seu grupo, e não o contrário.",
+    "why4": "Motoristas com documentos em dia",
+    "why4p": "Exigimos carteira profissional e documentação do veículo em dia.",
+    "why5": "Atendimento direto",
+    "why5p": "Você fala com a gente pelo WhatsApp, sem centrais nem esperas intermináveis.",
+    "why6": "Turistas estrangeiros são bem-vindos",
+    "why6p": "Acompanhamos quem visita o Chile em seus traslados e passeios.",
+    "drv_k": "Junte-se à equipe",
+    "drv_h": "Seu carro pode <span class=\"grad-text\">trabalhar por você</span>",
+    "drv_p": "Venha com o seu veículo e receba viagens já coordenadas: você dirige, nós conseguimos os clientes. Turismo, traslados, transporte de funcionários e encomendas em Santiago, além de viagens especiais.",
+    "drv1": "Serviços coordenados",
+    "drv1p": "Você recebe viagens já agendadas no nosso sistema.",
+    "drv2": "Com o seu veículo",
+    "drv2p": "Você trabalha com o seu carro, SUV, van ou micro-ônibus.",
+    "drv3": "Contas claras",
+    "drv3p": "Cada viagem fica registrada e é fácil de conferir.",
+    "drv4": "Variedade de rotas",
+    "drv4p": "Turismo, traslados, funcionários e encomendas.",
+    "req_h": "<svg aria-hidden=\"true\"><use href=\"#i-shield\"/></svg>Requisitos para se candidatar",
+    "req1": "Carteira de motorista profissional de acordo com o seu veículo (classe A1, A2 ou A3 chilena, conforme o caso).",
+    "req2": "Veículo com licenciamento, vistoria técnica e seguro obrigatório SOAP em dia.",
+    "req3": "Cadastro de atividades no SII (Receita do Chile) para emitir recibo ou nota fiscal.",
+    "req4": "Boa disposição, pontualidade e trato gentil com os passageiros.",
+    "req_n": "Analisamos cada candidatura e entramos em contato para validar seus documentos.",
+    "fc_h": "Candidate-se como motorista",
+    "fc_p": "Preencha seus dados e o WhatsApp abrirá com a sua candidatura pronta para enviar.",
+    "fc_nom": "Nome completo",
+    "f_tel": "Telefone",
+    "fc_com": "Comuna (bairro)",
+    "fc_com_ph": "Ex.: La Florida",
+    "f_sug": "Sugestões de comunas",
+    "fc_lic": "Carteira de motorista",
+    "f_sel": "Selecione",
+    "fc_lic_b": "Classe B (profissional em andamento)",
+    "fc_veh": "Tipo de veículo",
+    "fc_v1": "Carro / sedã",
+    "fc_v4": "Micro-ônibus",
+    "fc_v5": "Furgão de carga",
+    "fc_anio": "Ano e capacidade <span class=\"opt\">(opcional)</span>",
+    "fc_anio_ph": "Ex.: 2021, 7 passageiros",
+    "fc_serv": "Serviços de seu interesse",
+    "fc_s1": "<input type=\"checkbox\" name=\"cServ\" value=\"Turismo\"> Turismo",
+    "fc_s2": "<input type=\"checkbox\" name=\"cServ\" value=\"Traslado de passageiros\"> Passageiros",
+    "fc_s3": "<input type=\"checkbox\" name=\"cServ\" value=\"Transporte de funcionários\"> Funcionários",
+    "fc_s4": "<input type=\"checkbox\" name=\"cServ\" value=\"Encomendas\"> Encomendas",
+    "fc_s5": "<input type=\"checkbox\" name=\"cServ\" value=\"Viagens especiais\"> Viagens especiais",
+    "fc_coment": "Comentários <span class=\"opt\">(opcional)</span>",
+    "fc_com2_ph": "Disponibilidade de horário, experiência etc.",
+    "fc_btn": "<svg aria-hidden=\"true\"><use href=\"#i-wa\"/></svg>Enviar candidatura pelo WhatsApp",
+    "fc_legal": "Ao enviar, você aceita a nossa <a href=\"#politica-de-privacidad\" data-privacidad>Política de privacidade</a>. Não inclua números de documentos nem antecedentes pessoais neste formulário.",
+    "blog_h": "Ideias e guias para <span class=\"grad-text\">viajar e movimentar seu negócio</span>",
+    "blog_p": "Destinos, dicas de viagem, requisitos para motoristas e gestão do transporte.",
+    "b1_alt": "Ilustração de uma rota pela cordilheira e pelo vale central",
+    "b1_c": "Turismo",
+    "b1_t": "Passeios a partir de Santiago: 6 destinos para um dia ou um fim de semana",
+    "b1_p": "Isla de Maipo, Cajón del Maipo, o litoral e os vales do vinho, com dicas para planejar.",
+    "b1_d": "4 de dezembro de 2026 · 6 min",
+    "leer": "Ler",
+    "b2_alt": "Ilustração da rota Santiago–Mendoza atravessando os Andes",
+    "b2_c": "Viagens internacionais",
+    "b2_t": "De Santiago a Mendoza pelo Paso Los Libertadores: guia prático",
+    "b2_p": "Documentos, horários da fronteira, fechamentos por neve e o que não levar na mala.",
+    "b2_d": "3 de dezembro de 2026 · 6 min",
+    "b3_alt": "Ilustração de uma van na estrada e uma carteira profissional",
+    "b3_c": "Motoristas",
+    "b3_t": "O que você precisa para trabalhar como motorista de passageiros no Chile",
+    "b3_p": "Carteiras A1, A2 e A3, documentos do veículo e como emitir recibo.",
+    "b3_d": "2 de dezembro de 2026 · 5 min",
+    "b4_alt": "Ilustração de um painel de software substituindo uma planilha",
+    "b4_t": "Do Excel ao software: como organizar uma empresa de transporte",
+    "b4_p": "Por que os grupos de WhatsApp e as planilhas não dão conta, e o que automatizar primeiro.",
+    "b4_d": "1º de dezembro de 2026 · 5 min",
+    "faq_k": "Perguntas frequentes",
+    "faq_h": "O que mais nos perguntam",
+    "q1": "De onde a GestixGo opera?<span class=\"pm\"><svg aria-hidden=\"true\"><use href=\"#i-plus\"/></svg></span>",
+    "a1": "Nossa base de operações fica em Santiago. De lá coordenamos traslados na Região Metropolitana e viagens especiais para outras regiões do Chile e para o exterior, como Mendoza, na Argentina.",
+    "q2": "Como peço um orçamento?<span class=\"pm\"><svg aria-hidden=\"true\"><use href=\"#i-plus\"/></svg></span>",
+    "a2": "Escreva pelo WhatsApp ou preencha o formulário de contato com o tipo de serviço, a data, a origem, o destino e a quantidade de passageiros. Respondemos com a proposta.",
+    "q3": "Vocês fazem viagens para a Argentina?<span class=\"pm\"><svg aria-hidden=\"true\"><use href=\"#i-plus\"/></svg></span>",
+    "a3": "Sim, coordenamos viagens especiais fora do Chile, por exemplo para Mendoza. Vale a pena pedir o orçamento com antecedência, porque a passagem de fronteira pode fechar por neve ou mau tempo. Todos os passageiros devem levar documento de identidade ou passaporte válido.",
+    "q4": "Vocês levam turistas estrangeiros ao Camping El Edén?<span class=\"pm\"><svg aria-hidden=\"true\"><use href=\"#i-plus\"/></svg></span>",
+    "a4": "Sim. Fazemos traslados de Santiago até o Camping El Edén, em Isla de Maipo, para chilenos e turistas estrangeiros. Escreva para a gente com a data e a quantidade de pessoas.",
+    "q5": "Vocês enviam encomendas para outras regiões?<span class=\"pm\"><svg aria-hidden=\"true\"><use href=\"#i-plus\"/></svg></span>",
+    "a5": "Informe a origem, o destino e o tipo de pacote, e confirmamos a cobertura e o prazo antes de coordenar o envio.",
+    "q6": "Posso trabalhar com a GestixGo usando o meu próprio veículo?<span class=\"pm\"><svg aria-hidden=\"true\"><use href=\"#i-plus\"/></svg></span>",
+    "a6": "Sim. Buscamos motoristas com veículo próprio, carteira profissional de acordo com o veículo e documentação em dia. Candidate-se na seção <a href=\"#conductores\" style=\"color:var(--go2);text-decoration:underline\">Motoristas</a>.",
+    "q7": "Outras empresas podem usar o software da GestixGo?<span class=\"pm\"><svg aria-hidden=\"true\"><use href=\"#i-plus\"/></svg></span>",
+    "a7": "Sim, em breve. Outras empresas de transporte poderão se cadastrar para usar o software com um plano de teste. Você já pode entrar na lista de espera.",
+    "ct_k": "Contato",
+    "ct_h": "Peça o orçamento da sua viagem <span class=\"grad-text\">em minutos</span>",
+    "ct_p": "O orçamento é grátis e sem compromisso. Preencha o formulário e o WhatsApp abrirá com a sua solicitação pronta para enviar, ou fale direto com a gente.",
+    "ct_base": "Base de operações",
+    "ct_base_v": "Santiago, Região Metropolitana, Chile",
+    "ct_cob": "Cobertura",
+    "ct_cob_v": "Região Metropolitana, outras regiões do Chile e viagens especiais ao exterior (ex.: Mendoza)",
+    "ct_emp": "Você tem uma empresa de transporte?",
+    "ct_emp_a": "Entre na lista de espera do software",
+    "f_h": "Solicitação de orçamento",
+    "f_nom": "Nome",
+    "f_mail": "E-mail <span class=\"opt\">(opcional)</span>",
+    "f_mail_ph": "voce@email.com",
+    "f_serv": "Serviço",
+    "f_serv0": "Selecione um serviço",
+    "f_serv1": "Turismo",
+    "f_serv2": "Transporte de passageiros",
+    "f_serv3": "Encomendas",
+    "f_serv4": "Transporte de funcionários",
+    "f_serv5": "Viagem especial (Chile ou exterior)",
+    "f_serv6": "Traslado ao Camping El Edén",
+    "f_serv7": "Software de gestão (lista de espera)",
+    "f_com": "Comuna de origem <span class=\"opt\">(opcional)</span>",
+    "f_com_ph": "Ex.: Providencia",
+    "f_dest": "Destino <span class=\"opt\">(opcional)</span>",
+    "f_dest_ph": "Ex.: Mendoza",
+    "f_fecha": "Data <span class=\"opt\">(opcional)</span>",
+    "f_pas": "Passageiros ou volumes <span class=\"opt\">(opcional)</span>",
+    "f_pas_ph": "Ex.: 6",
+    "f_msg": "Mensagem <span class=\"opt\">(opcional)</span>",
+    "f_msg_ph": "Horário, paradas, bagagem, ida e volta etc.",
+    "f_btn": "<svg aria-hidden=\"true\"><use href=\"#i-wa\"/></svg>Enviar e receber meu orçamento",
+    "f_legal": "Seus dados são usados apenas para responder à sua solicitação. Confira a nossa <a href=\"#politica-de-privacidad\" data-privacidad>Política de privacidade</a>.",
+    "cta_h": "Escreva para a gente hoje e receba seu orçamento em minutos.",
+    "cta_p": "Grátis e sem compromisso. Turismo, traslados, transporte de funcionários e encomendas a partir de Santiago, com um serviço organizado do início ao fim.",
+    "cta_drv": "Quero ser motorista",
+    "ft_p": "Transporte de passageiros, turismo, transporte de funcionários e encomendas a partir de Santiago, e viagens especiais dentro e fora do Chile.",
+    "ft_serv": "Serviços",
+    "ft_s1": "Turismo",
+    "ft_s2": "Transporte de passageiros",
+    "ft_s3": "Transporte de funcionários",
+    "ft_s4": "Encomendas",
+    "ft_s5": "Viagens especiais",
+    "ft_soft": "Software de gestão",
+    "ft_trab": "Trabalhe conosco",
+    "ft_faq": "Perguntas frequentes",
+    "ft_cont": "Contato",
+    "ft_pp": "Política de privacidade",
+    "ft_ck": "Preferências de cookies",
+    "ft_copy": "© <span id=\"year\"></span> <span class=\"marca-txt\">Gestix<span class=\"go\">Go</span></span>. Todos os direitos reservados.",
+    "ft_hecho": "Feito com <span class=\"corazon\">🧡</span> em Santiago, Chile · Desenvolvido pela <a class=\"marca-txt\" href=\"https://gestixpro.cl/\" target=\"_blank\" rel=\"noopener\">Gestix<span class=\"pro\">Pro</span></a>",
+    "top_label": "Voltar ao topo",
+    "wa_label": "Fale com a gente pelo WhatsApp",
+    "gx_badge": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 7l-5 5 5 5M16 7l5 5-5 5\"/></svg>Desenvolvido pela GestixPro",
+    "ck_label": "Aviso de cookies",
+    "ck_p": "Usamos cookies de medição e publicidade somente se você aceitar, para saber quais anúncios funcionam. Mais detalhes na <a href=\"#politica-de-privacidad\" data-privacidad>Política de privacidade</a>.",
+    "ck_no": "Recusar",
+    "ck_si": "Aceitar",
+    "bm_share": "Compartilhar este artigo",
+    "bm_share_t": "Compartilhar",
+    "bm_close": "Fechar artigo",
+    "wd_valpo": "Valparaíso e Viña del Mar",
+    "wd_pucon": "Pucón e Villarrica"
+  }
+};
+/* Artículos del blog traducidos (el original en español está en ARTICLES, más abajo) */
+const ARTICLES_I18N = {
+  en: {
+    escapadas: {
+      cat: "Tourism",
+      date: "December 4, 2026 · 6 min read",
+      title: "Getaways from Santiago: 6 destinations for a day or a weekend",
+      html: `
+      <p>One of the great advantages of living in Santiago, or visiting it, is that within one or two hours you can be in the mountains, by a river, facing the ocean or touring vineyards. The problem is almost always the same: who drives, where to park and how the whole group gets back without being worn out. Here are six destinations you can visit in a day or over a weekend, with practical tips to plan your trip.</p>
+
+      <h4>1. Isla de Maipo and Camping El Edén</h4>
+      <p>About 55 kilometers from downtown Santiago, roughly an hour by car along the Autopista del Sol, Isla de Maipo combines countryside, vineyards and the Maipo River. That’s where you’ll find <strong>Camping El Edén</strong>, in the La Villita area, with pools for adults and children, barbecue areas, hot tubs, a sauna and green spaces on the riverbank. It’s ideal for celebrations, group outings and visitors who want a day in nature without going too far from the city. You can check its services at <a href="https://campingeleden.cl/" target="_blank" rel="noopener">campingeleden.cl</a>.</p>
+
+      <h4>2. Cajón del Maipo</h4>
+      <p>To the east, following the Maipo River up into the Andes, the Cajón del Maipo offers viewpoints, hikes, hot springs and towns such as San José de Maipo. It’s a classic way to escape the summer heat and to see snow in winter. Some high-mountain areas may have access restrictions due to the weather, so it’s worth checking conditions before you go.</p>
+
+      <h4>3. Valparaíso and Viña del Mar</h4>
+      <p>About 120 kilometers from Santiago, the central coast is perfect for a full day: hills, funiculars and murals in Valparaíso, whose historic quarter is a UNESCO World Heritage Site, and beaches, boulevards and great food in Viña del Mar. Going with a coordinated transfer saves you from hunting for parking, which can take a long time in high season.</p>
+
+      <h4>4. Casablanca Valley</h4>
+      <p>On the way to the coast, along Route 68, the Casablanca Valley is home to wineries known for their white wines. You can combine it with a visit to Valparaíso or do a route of two or three wineries in one day. With hired transport, nobody in the group has to skip the tasting.</p>
+
+      <h4>5. Colchagua Valley</h4>
+      <p>Heading south, in the O’Higgins Region, Santa Cruz and the Colchagua Valley are one of the best-known wine routes in Chile. Because of the distance, it works best as a long day trip or a weekend, staying overnight in the area.</p>
+
+      <h4>6. Central coast: Isla Negra and surroundings</h4>
+      <p>If you’re looking for a quieter stretch of coast, the shoreline of the Valparaíso Region, with towns such as Isla Negra, El Quisco or Algarrobo, is a good option to spend the day by the sea or rent a cabin for the weekend.</p>
+
+      <h4>Tips for planning your getaway</h4>
+      <ul>
+        <li><strong>Leave early:</strong> you avoid traffic and make the most of the day, especially on long weekends.</li>
+        <li><strong>Check the weather and the roads:</strong> conditions in the mountains change quickly.</li>
+        <li><strong>Set stops and return times:</strong> that way the group knows how much time it has at each place.</li>
+        <li><strong>Travel with coordinated transport:</strong> nobody drives tired and everyone gets back together.</li>
+      </ul>
+      <p>At GestixGo we coordinate transfers from Santiago to these and other destinations for families, groups of friends, companies and international visitors.</p>
+    `
+    },
+    mendoza: {
+      cat: "International travel",
+      date: "December 3, 2026 · 6 min read",
+      title: "From Santiago to Mendoza via the Los Libertadores Pass: a practical guide",
+      html: `
+      <p>Mendoza is one of the favorite international destinations for people living in Santiago: wineries, food, shopping and the Andes along the way. The overland trip crosses the <strong>Los Libertadores International Pass</strong>, also known as Cristo Redentor, and takes some planning. Here’s what you need to know.</p>
+
+      <h4>Distance and route</h4>
+      <p>Santiago and Mendoza are about 380 kilometers apart. From Santiago you head toward Los Andes and then climb Route 60-CH to the border complex, cross the Andes through the Cristo Redentor tunnel and descend along National Route 7 to Mendoza. The total travel time depends heavily on the wait at the border, which can be considerable on long weekends and during holidays.</p>
+
+      <h4>Opening hours and pass status</h4>
+      <p>The usual opening hours of the Los Libertadores Border Complex are 08:00 to 20:00 Chilean time, although in certain seasons it may stay open longer. These hours can change, and the pass may close because of snow, ice, wind or landslides, especially in winter. <strong>Before leaving, always check the status of the pass on the official channels.</strong> In winter, snow chains may also be required.</p>
+
+      <h4>Documents to cross</h4>
+      <ul>
+        <li><strong>Valid national ID card or passport</strong> for every passenger.</li>
+        <li><strong>Minors:</strong> if they are not traveling with both parents, they need a notarized authorization from the parent who is not traveling. Check the current requirements with Chile’s PDI (Investigations Police) before the trip.</li>
+        <li><strong>International visitors:</strong> must carry their passport and check whether they need a visa to enter Argentina based on their nationality.</li>
+      </ul>
+      <p>If you travel with GestixGo, we take care of the vehicle and driver documentation.</p>
+
+      <h4>Agricultural and livestock controls</h4>
+      <p>Both Chile and Argentina control the entry of animal and plant products to protect their agriculture. Avoid carrying fruit, vegetables, meat, dairy products, seeds or plants, and declare any product on the corresponding form. Failing to declare it can lead to fines.</p>
+
+      <h4>Travel tips</h4>
+      <ul>
+        <li><strong>Leave early</strong> to arrive in daylight and avoid the busiest hours at the border.</li>
+        <li><strong>Bring warm clothes</strong> even in summer: the temperature drops considerably high in the Andes.</li>
+        <li><strong>Stay hydrated and eat light:</strong> the altitude can make some people feel unwell.</li>
+        <li><strong>Carry cash and a card enabled</strong> for use abroad.</li>
+        <li><strong>Have backup dates:</strong> if the pass closes, it’s better to reschedule than to wait for hours on the road.</li>
+      </ul>
+
+      <h4>Travel to Mendoza with GestixGo</h4>
+      <p>We coordinate special group trips from Santiago to Mendoza and back, with planned schedules and stops. We recommend requesting a quote in advance, especially for long weekends and holidays.</p>
+    `
+    },
+    conductor: {
+      cat: "Drivers",
+      date: "December 2, 2026 · 5 min read",
+      title: "What you need to work as a passenger driver in Chile",
+      html: `
+      <p>If you have your own vehicle and want to work in passenger transport, tourism or staff transfers, there are requirements you must meet. Knowing them saves you trouble and opens up more work opportunities. Here’s a summary.</p>
+
+      <h4>1. The right professional license</h4>
+      <p>To drive passenger vehicles for pay in Chile you need a <strong>class A professional driver’s license</strong>. The class depends on the vehicle:</p>
+      <ul>
+        <li><strong>A1:</strong> taxis.</li>
+        <li><strong>A2:</strong> taxis, ambulances and public and private passenger vehicles that carry 10 to 17 passengers, not counting the driver.</li>
+        <li><strong>A3:</strong> taxis, school transport, ambulances and passenger vehicles with no seat limit, such as buses.</li>
+      </ul>
+      <p>To get a professional license, among other requirements, you must be at least 20 years old, have held a class B license for at least 2 years and pass a course at a professional driving school. For the A3 you must also have held the A1 or A2 for at least 2 years. The process is done at the Traffic Department (Dirección de Tránsito) of your municipality. Check the current requirements on ChileAtiende before you start.</p>
+
+      <h4>2. Vehicle documents up to date</h4>
+      <ul>
+        <li>Valid vehicle registration permit (permiso de circulación).</li>
+        <li>Valid technical inspection and emissions certificate.</li>
+        <li>Mandatory personal accident insurance (SOAP).</li>
+      </ul>
+      <p>Depending on the type of service, the vehicle may also need to be listed in the relevant registry of the Ministry of Transport. We recommend checking your case with the Regional Transport Office (Seremi de Transportes) in your region. It’s also a good idea to consider additional insurance that covers passengers.</p>
+
+      <h4>3. Receipts or invoices for your services</h4>
+      <p>If you work independently, you need to <strong>register your business activity with the SII</strong> (Chile’s tax service) to issue fee receipts (boletas de honorarios) or invoices, depending on how you set yourself up. If you’re unsure which option suits you, ask an accountant.</p>
+
+      <h4>4. What no regulation mentions</h4>
+      <p>Punctuality, a clean vehicle, good driving and a friendly manner are what make a passenger call you again. In tourism, knowing the routes and travel times well also makes a difference.</p>
+
+      <h4>Apply as a driver at GestixGo</h4>
+      <p>We’re looking for drivers with their own vehicle for tourism, transfers, staff transport and parcels in Santiago, and for special trips. Services are coordinated in our management software, so you have your trips scheduled and each one is logged. Apply in the drivers section of our website.</p>
+    `
+    },
+    software: {
+      cat: "Software",
+      date: "December 1, 2026 · 5 min read",
+      title: "From Excel to software: how to organize a transport company",
+      html: `
+      <p>In many transport companies, daily operations work more or less like this: the driver posts in a WhatsApp group when each trip starts and ends, someone copies that information into an Excel spreadsheet, and at the end of the month the services are added up to calculate payments and commissions. It works while the company is small. When clients, drivers and trips grow, the problems begin.</p>
+
+      <h4>The hidden costs of managing with WhatsApp and Excel</h4>
+      <ul>
+        <li><strong>Lost messages:</strong> in a group with dozens of messages a day, a start or end notice is easily missed.</li>
+        <li><strong>Double data entry:</strong> copying by hand from WhatsApp to the spreadsheet takes time and causes errors.</li>
+        <li><strong>One spreadsheet per client or branch:</strong> the information ends up scattered and it’s hard to get an overview.</li>
+        <li><strong>Slow, disputed settlements:</strong> working out at the end of the month how much each driver gets paid, after commissions, becomes a task of hours and leads to discrepancies.</li>
+        <li><strong>No alerts:</strong> nobody warns you that a vehicle’s technical inspection is about to expire.</li>
+      </ul>
+
+      <h4>What to automate first</h4>
+      <p>You don’t need to digitize everything at once. These are the modules with the biggest impact:</p>
+      <ol>
+        <li><strong>Service scheduling:</strong> a single calendar with client, date, time, origin and destination.</li>
+        <li><strong>Driver and vehicle assignment:</strong> knowing who does each trip and with which vehicle.</li>
+        <li><strong>Start and end logging:</strong> every trip marked in the system, not in a chat.</li>
+        <li><strong>Settlements:</strong> totals by period, client and driver, with commissions applied.</li>
+        <li><strong>Documents and expiry dates:</strong> licenses, technical inspections and insurance with advance notice.</li>
+      </ol>
+
+      <h4>GestixGo’s software</h4>
+      <p>At GestixGo we use our own transport management software, developed by GestixPro, our sister company. It was born from seeing up close how many transport services are coordinated today, with WhatsApp groups and spreadsheets, and from the need to have everything in one place.</p>
+      <p>Soon other transport companies will be able to sign up and use the software, with a trial plan to get to know it before deciding. If you run a transport company, you can join the waiting list and we’ll let you know when it’s available.</p>
+    `
+    }
+  },
+  pt: {
+    escapadas: {
+      cat: "Turismo",
+      date: "4 de dezembro de 2026 · 6 min de leitura",
+      title: "Passeios a partir de Santiago: 6 destinos para um dia ou um fim de semana",
+      html: `
+      <p>Uma das grandes vantagens de morar em Santiago, ou de visitar a cidade, é que em uma ou duas horas de viagem você pode estar na cordilheira, à beira de um rio, de frente para o mar ou percorrendo vinícolas. O problema quase sempre é o mesmo: quem dirige, onde estacionar e como o grupo todo volta sem cansaço. Aqui estão seis destinos que você pode conhecer em um dia ou em um fim de semana, com dicas práticas para planejar.</p>
+
+      <h4>1. Isla de Maipo e o Camping El Edén</h4>
+      <p>A cerca de 55 quilômetros do centro de Santiago, mais ou menos uma hora de carro pela Autopista del Sol, Isla de Maipo combina campo, vinícolas e o rio Maipo. Ali fica o <strong>Camping El Edén</strong>, no setor La Villita, com piscinas para adultos e crianças, churrasqueiras, ofurôs de água quente, sauna e áreas verdes às margens do rio. É ideal para comemorações, passeios em grupo e para turistas que querem um dia de natureza sem se afastar muito da cidade. Você pode conferir os serviços em <a href="https://campingeleden.cl/" target="_blank" rel="noopener">campingeleden.cl</a>.</p>
+
+      <h4>2. Cajón del Maipo</h4>
+      <p>A leste, seguindo o rio Maipo em direção à cordilheira, o Cajón del Maipo oferece mirantes, trilhas, termas e cidadezinhas como San José de Maipo. É um clássico para fugir do calor no verão e para ver neve no inverno. Algumas áreas de alta montanha podem ter restrições de acesso por causa do clima, então vale conferir as condições antes de sair.</p>
+
+      <h4>3. Valparaíso e Viña del Mar</h4>
+      <p>A cerca de 120 quilômetros de Santiago, o litoral central é perfeito para um dia inteiro: morros, elevadores e murais em Valparaíso, cujo centro histórico é Patrimônio da Humanidade, e praia, avenidas e gastronomia em Viña del Mar. Ir com traslado coordenado poupa a procura por estacionamento, que na alta temporada pode levar muito tempo.</p>
+
+      <h4>4. Vale de Casablanca</h4>
+      <p>A caminho do litoral, pela Rota 68, o Vale de Casablanca reúne vinícolas conhecidas pelos seus vinhos brancos. Dá para combinar com a visita a Valparaíso ou fazer uma rota por duas ou três vinícolas em um dia. Com transporte contratado, ninguém do grupo precisa abrir mão da degustação.</p>
+
+      <h4>5. Vale de Colchagua</h4>
+      <p>Mais ao sul, na Região de O’Higgins, Santa Cruz e o Vale de Colchagua formam uma das rotas do vinho mais conhecidas do Chile. Pela distância, funciona melhor como um bate-volta longo ou um fim de semana, com hospedagem na região.</p>
+
+      <h4>6. Litoral central: Isla Negra e arredores</h4>
+      <p>Se você procura um litoral mais tranquilo, a costa da Região de Valparaíso, com localidades como Isla Negra, El Quisco ou Algarrobo, é uma boa opção para passar o dia de frente para o mar ou alugar um chalé no fim de semana.</p>
+
+      <h4>Dicas para planejar o seu passeio</h4>
+      <ul>
+        <li><strong>Saia cedo:</strong> você evita o trânsito e aproveita melhor o dia, principalmente em feriados prolongados.</li>
+        <li><strong>Confira o clima e as estradas:</strong> na cordilheira as condições mudam rápido.</li>
+        <li><strong>Defina paradas e horários de volta:</strong> assim o grupo sabe quanto tempo tem em cada lugar.</li>
+        <li><strong>Viaje com transporte coordenado:</strong> ninguém dirige cansado e todos voltam juntos.</li>
+      </ul>
+      <p>Na GestixGo coordenamos traslados de Santiago para estes e outros destinos, para famílias, grupos de amigos, empresas e turistas estrangeiros.</p>
+    `
+    },
+    mendoza: {
+      cat: "Viagens internacionais",
+      date: "3 de dezembro de 2026 · 6 min de leitura",
+      title: "De Santiago a Mendoza pelo Paso Los Libertadores: guia prático",
+      html: `
+      <p>Mendoza é um dos destinos internacionais favoritos de quem mora em Santiago: vinícolas, gastronomia, compras e a Cordilheira dos Andes no caminho. A viagem por terra atravessa o <strong>Paso Internacional Los Libertadores</strong>, também conhecido como Cristo Redentor, e exige um pouco de planejamento. Aqui contamos o essencial.</p>
+
+      <h4>Distância e rota</h4>
+      <p>Santiago e Mendoza ficam a cerca de 380 quilômetros uma da outra. De Santiago se segue em direção a Los Andes e depois se sobe pela Rota 60-CH até o complexo de fronteira, para atravessar a cordilheira pelo túnel Cristo Redentor e descer pela Rota Nacional 7 até Mendoza. O tempo total depende muito da espera na fronteira, que em feriados prolongados e férias pode ser considerável.</p>
+
+      <h4>Horários e situação da passagem</h4>
+      <p>O horário habitual do Complexo de Fronteira Los Libertadores é das 08:00 às 20:00, horário do Chile, embora em certas temporadas possa funcionar por mais horas. Esse horário pode mudar, e a passagem pode fechar por neve, gelo, vento ou deslizamentos, principalmente no inverno. <strong>Antes de sair, sempre é preciso verificar a situação da passagem nos canais oficiais.</strong> No inverno, também pode ser exigido o uso de correntes.</p>
+
+      <h4>Documentos para atravessar</h4>
+      <ul>
+        <li><strong>Documento de identidade ou passaporte válido</strong> de todos os passageiros.</li>
+        <li><strong>Menores de idade:</strong> se não viajam com ambos os pais, precisam de uma autorização em cartório do pai ou da mãe que não viaja. Confira os requisitos vigentes na PDI (Polícia de Investigações do Chile) antes da viagem.</li>
+        <li><strong>Turistas estrangeiros:</strong> devem levar o passaporte e verificar se precisam de visto para entrar na Argentina conforme a sua nacionalidade.</li>
+      </ul>
+      <p>Se você viaja com a GestixGo, nós cuidamos da documentação do veículo e do motorista.</p>
+
+      <h4>Controles agrícolas e pecuários</h4>
+      <p>Tanto o Chile quanto a Argentina controlam a entrada de produtos de origem animal e vegetal para proteger a sua produção. Evite levar frutas, verduras, carnes, laticínios, sementes ou plantas, e declare qualquer produto no formulário correspondente. Não declarar pode gerar multas.</p>
+
+      <h4>Dicas para a viagem</h4>
+      <ul>
+        <li><strong>Saia cedo</strong> para chegar com luz do dia e evitar os horários de maior espera na fronteira.</li>
+        <li><strong>Leve agasalho</strong> mesmo no verão: na alta cordilheira a temperatura cai bastante.</li>
+        <li><strong>Beba água e coma leve:</strong> a altitude pode causar mal-estar em algumas pessoas.</li>
+        <li><strong>Tenha dinheiro em espécie e um cartão habilitado</strong> para usar no exterior.</li>
+        <li><strong>Tenha um plano B de datas:</strong> se a passagem fechar, é melhor remarcar do que esperar horas na estrada.</li>
+      </ul>
+
+      <h4>Viaje para Mendoza com a GestixGo</h4>
+      <p>Coordenamos viagens especiais em grupo de Santiago a Mendoza, de ida e volta, com horários e paradas planejados. Recomendamos pedir o orçamento com antecedência, principalmente para feriados prolongados e férias.</p>
+    `
+    },
+    conductor: {
+      cat: "Motoristas",
+      date: "2 de dezembro de 2026 · 5 min de leitura",
+      title: "O que você precisa para trabalhar como motorista de passageiros no Chile",
+      html: `
+      <p>Se você tem veículo próprio e quer trabalhar com transporte de passageiros, turismo ou traslado de funcionários, há requisitos que precisa cumprir. Conhecê-los evita problemas e abre mais oportunidades de trabalho. Aqui está um resumo.</p>
+
+      <h4>1. A carteira profissional adequada</h4>
+      <p>Para dirigir de forma remunerada veículos de transporte de pessoas no Chile, é necessária uma <strong>carteira de motorista profissional classe A</strong>. A classe depende do veículo:</p>
+      <ul>
+        <li><strong>A1:</strong> táxis.</li>
+        <li><strong>A2:</strong> táxis, ambulâncias e veículos de transporte público e privado de pessoas com capacidade de 10 a 17 passageiros, sem contar o motorista.</li>
+        <li><strong>A3:</strong> táxis, transporte escolar, ambulâncias e veículos de transporte de pessoas sem limite de assentos, como ônibus.</li>
+      </ul>
+      <p>Para obter uma carteira profissional, entre outros requisitos, é preciso ter pelo menos 20 anos, ter a carteira classe B há pelo menos 2 anos e ser aprovado no curso de uma autoescola de motoristas profissionais. Para a A3 também é exigido ter tido a A1 ou a A2 por pelo menos 2 anos. O processo é feito na Direção de Trânsito (Dirección de Tránsito) do seu município. Confira os requisitos vigentes no ChileAtiende antes de começar.</p>
+
+      <h4>2. Documentos do veículo em dia</h4>
+      <ul>
+        <li>Licenciamento do veículo (permiso de circulación) em dia.</li>
+        <li>Vistoria técnica e certificado de emissões em dia.</li>
+        <li>Seguro obrigatório de acidentes pessoais (SOAP).</li>
+      </ul>
+      <p>Dependendo do tipo de serviço, o veículo também pode precisar de inscrição no registro correspondente do Ministério dos Transportes. Recomendamos consultar o seu caso na Secretaria Regional de Transportes (Seremi de Transportes) da sua região. Também é uma boa ideia avaliar um seguro adicional que cubra os passageiros.</p>
+
+      <h4>3. Recibo ou nota fiscal pelos seus serviços</h4>
+      <p>Se você trabalha de forma independente, precisa fazer o <strong>início de atividades no SII</strong> (a Receita do Chile) para emitir recibo de honorários (boleta de honorarios) ou nota fiscal, conforme a forma como se organiza. Se tiver dúvidas sobre o que lhe convém, consulte um contador.</p>
+
+      <h4>4. O que não aparece em nenhum regulamento</h4>
+      <p>Pontualidade, um veículo limpo, boa direção e um trato gentil são o que faz um passageiro ligar de novo. No turismo, além disso, conhecer bem as rotas e os tempos de viagem faz a diferença.</p>
+
+      <h4>Candidate-se como motorista na GestixGo</h4>
+      <p>Buscamos motoristas com veículo próprio para turismo, traslados, transporte de funcionários e encomendas em Santiago, e para viagens especiais. Os serviços são coordenados no nosso software de gestão, para que você tenha suas viagens agendadas e cada uma fique registrada. Candidate-se na seção de motoristas do nosso site.</p>
+    `
+    },
+    software: {
+      cat: "Software",
+      date: "1º de dezembro de 2026 · 5 min de leitura",
+      title: "Do Excel ao software: como organizar uma empresa de transporte",
+      html: `
+      <p>Em muitas empresas de transporte, a operação diária funciona mais ou menos assim: o motorista avisa em um grupo de WhatsApp quando começa e termina cada viagem, alguém copia essa informação para uma planilha Excel, e no fim do mês os serviços são somados para calcular pagamentos e comissões. Funciona enquanto a empresa é pequena. Quando crescem os clientes, os motoristas e as viagens, começam os problemas.</p>
+
+      <h4>Os custos ocultos de gerenciar com WhatsApp e Excel</h4>
+      <ul>
+        <li><strong>Mensagens que se perdem:</strong> em um grupo com dezenas de mensagens por dia, um aviso de início ou fim passa despercebido com facilidade.</li>
+        <li><strong>Digitação dupla:</strong> copiar à mão do WhatsApp para a planilha leva tempo e gera erros.</li>
+        <li><strong>Uma planilha por cliente ou por filial:</strong> a informação fica espalhada e é difícil ter uma visão geral.</li>
+        <li><strong>Acertos lentos e discutidos:</strong> calcular no fim do mês quanto se paga a cada motorista, descontando comissões, vira uma tarefa de horas e gera divergências.</li>
+        <li><strong>Sem alertas:</strong> ninguém avisa que a vistoria técnica de um veículo está para vencer.</li>
+      </ul>
+
+      <h4>O que automatizar primeiro</h4>
+      <p>Não é preciso digitalizar tudo de uma vez. Estes são os módulos de maior impacto:</p>
+      <ol>
+        <li><strong>Agendamento de serviços:</strong> uma agenda única com cliente, data, hora, origem e destino.</li>
+        <li><strong>Atribuição de motoristas e veículos:</strong> saber quem faz cada viagem e com qual veículo.</li>
+        <li><strong>Registro de início e fim:</strong> que cada viagem fique marcada no sistema, e não em um chat.</li>
+        <li><strong>Acertos:</strong> totais por período, por cliente e por motorista, com as comissões aplicadas.</li>
+        <li><strong>Documentos e vencimentos:</strong> carteiras, vistorias técnicas e seguros com aviso prévio.</li>
+      </ol>
+
+      <h4>O software da GestixGo</h4>
+      <p>Na GestixGo usamos um software de gestão de transporte próprio, desenvolvido pela GestixPro, nossa empresa irmã. Ele nasceu de ver de perto como muitos serviços de transporte são coordenados hoje, com grupos de WhatsApp e planilhas, e da necessidade de ter tudo em um só lugar.</p>
+      <p>Em breve outras empresas de transporte poderão se cadastrar para usar o software, com um plano de teste para conhecê-lo antes de decidir. Se você tem uma empresa de transporte, pode entrar na lista de espera e avisaremos quando estiver disponível.</p>
+    `
+    }
+  }
+};
+const T = k => { const d = I18N[IDIOMA] || {}; return d[k] != null ? d[k] : (I18N.es[k] != null ? I18N.es[k] : ''); };
+
 const MENSAJES = {
-  general:    'Hola GestixGo, quiero cotizar un servicio de transporte.',
-  turismo:    'Hola GestixGo, quiero cotizar un tour o viaje turístico.',
-  pasajeros:  'Hola GestixGo, quiero cotizar un traslado de pasajeros.',
-  encomiendas:'Hola GestixGo, quiero cotizar un envío de encomienda.',
-  personal:   'Hola GestixGo, quiero cotizar transporte de personal para mi empresa.',
-  especial:   'Hola GestixGo, quiero cotizar un viaje especial.',
-  destino:    'Hola GestixGo, quiero cotizar un viaje a {destino}.',
-  eden:       'Hola GestixGo, quiero cotizar un traslado al Camping El Edén, en Isla de Maipo.',
-  software:   'Hola GestixGo, tengo una empresa de transporte y quiero saber más del software de gestión y su plan de prueba.',
-  conductor:  'Hola GestixGo, tengo vehículo propio y quiero postular como conductor.'
+  general:    T('wa_general'),
+  turismo:    T('wa_turismo'),
+  pasajeros:  T('wa_pasajeros'),
+  encomiendas:T('wa_encomiendas'),
+  personal:   T('wa_personal'),
+  especial:   T('wa_especial'),
+  destino:    T('wa_destino'),
+  eden:       T('wa_eden'),
+  software:   T('wa_software'),
+  conductor:  T('wa_conductor')
 };
 const TRACKING = {
   metaPixelId: '',            // Meta (Facebook/Instagram)
@@ -1470,7 +2623,7 @@ if (hayTracking){
 $$('[data-wa]').forEach(a => {
   const clave = a.getAttribute('data-wa');
   let texto = MENSAJES[clave] || MENSAJES.general;
-  if (clave === 'destino') texto = texto.replace('{destino}', a.getAttribute('data-destino') || 'un destino');
+  if (clave === 'destino') texto = texto.replace('{destino}', a.getAttribute('data-destino') || T('wa_destino_def'));
   a.href = waUrl(texto);
   a.target = '_blank'; a.rel = 'noopener';
   a.addEventListener('click', () => evento('Contact'));
@@ -1486,11 +2639,11 @@ function onScroll(){
 window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 toTop.addEventListener('click', () => window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}));
 const burger = $('#burger'), menu = $('#mobileMenu');
-function cerrarMenu(){ burger.setAttribute('aria-expanded','false'); burger.setAttribute('aria-label','Abrir menú'); menu.classList.remove('open'); document.body.classList.remove('no-scroll'); }
+function cerrarMenu(){ burger.setAttribute('aria-expanded','false'); burger.setAttribute('aria-label',T('menu_open')); menu.classList.remove('open'); document.body.classList.remove('no-scroll'); }
 burger.addEventListener('click', () => {
   const abrir = burger.getAttribute('aria-expanded') !== 'true';
   burger.setAttribute('aria-expanded', String(abrir));
-  burger.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú');
+  burger.setAttribute('aria-label', abrir ? T('menu_close') : T('menu_open'));
   menu.classList.toggle('open', abrir);
   document.body.classList.toggle('no-scroll', abrir);
 });
@@ -1538,6 +2691,7 @@ const DESTINOS = [
   ['TORRES DEL PAINE','Patagonia'],['SAN PEDRO DE ATACAMA','Norte de Chile'],['VALLE DE COLCHAGUA','Ruta del vino'],
   ['PUCÓN','Región de La Araucanía'],['VALLE DEL ELQUI','Región de Coquimbo'],['MENDOZA','Argentina']
 ];
+T('dest_tags').forEach((t, i) => { if (DESTINOS[i]) DESTINOS[i][1] = t; });
 const flap = $('#flap'), flapTag = $('#flapTag');
 const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 // Cada palabra va en su propio bloque: si el nombre no cabe en una línea, baja completa a la siguiente
@@ -1706,10 +2860,10 @@ function validar(form){
   $$('input, select, textarea', form).forEach(c => {
     if (c.type === 'checkbox') return;
     const v = c.value.trim(); let msg = '';
-    if (c.required && !v) msg = 'Este campo es obligatorio.';
-    else if (c.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = 'Revisa el formato del correo.';
-    else if (c.type === 'tel' && v && v.replace(/\D/g,'').length < 8) msg = 'Ingresa un teléfono válido.';
-    else if (c.type === 'date' && v){ const hoy = new Date(); hoy.setHours(0,0,0,0); if (new Date(v + 'T00:00:00') < hoy) msg = 'Elige una fecha desde hoy en adelante.'; }
+    if (c.required && !v) msg = T('err_req');
+    else if (c.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = T('err_mail');
+    else if (c.type === 'tel' && v && v.replace(/\D/g,'').length < 8) msg = T('err_tel');
+    else if (c.type === 'date' && v){ const hoy = new Date(); hoy.setHours(0,0,0,0); if (new Date(v + 'T00:00:00') < hoy) msg = T('err_fecha'); }
     marcar(c, msg); if (msg && !primero) primero = c;
   });
   if (primero) primero.focus();
@@ -1719,7 +2873,7 @@ function fechaLarga(v){ if (!v) return ''; const [a,m,d] = v.split('-'); return 
 function enviar(form, texto){
   window.open(waUrl(texto), '_blank', 'noopener');
   const ok = $('.form-ok', form);
-  ok.textContent = 'Se abrió WhatsApp con tu mensaje listo. Solo presiona enviar para que lo recibamos. Si no se abrió, revisa que tu navegador permita ventanas emergentes.';
+  ok.textContent = T('form_ok');
   ok.classList.add('show');
   evento('Lead');
 }
@@ -1727,12 +2881,13 @@ $$('form').forEach(f => $$('input, select, textarea', f).forEach(c => c.addEvent
 $('#formContacto').addEventListener('submit', e => {
   e.preventDefault(); const f = e.target; if (!validar(f)) return;
   const g = n => f.elements[n].value.trim();
-  let t = 'Hola GestixGo, quiero cotizar: ' + g('servicio') + '.\n\n• Nombre: ' + g('nombre') + '\n• Teléfono: ' + g('telefono');
-  if (g('email')) t += '\n• Correo: ' + g('email');
-  if (g('comuna')) t += '\n• Comuna de origen: ' + g('comuna');
-  if (g('destino')) t += '\n• Destino: ' + g('destino');
-  if (g('fecha')) t += '\n• Fecha: ' + fechaLarga(g('fecha'));
-  if (g('pasajeros')) t += '\n• Pasajeros o bultos: ' + g('pasajeros');
+  const L = k => '\n• ' + T(k) + ': ';
+  let t = T('m_cot') + g('servicio') + '.\n' + L('m_nombre') + g('nombre') + L('m_tel') + g('telefono');
+  if (g('email')) t += L('m_correo') + g('email');
+  if (g('comuna')) t += L('m_origen') + g('comuna');
+  if (g('destino')) t += L('m_destino') + g('destino');
+  if (g('fecha')) t += L('m_fecha') + fechaLarga(g('fecha'));
+  if (g('pasajeros')) t += L('m_pas') + g('pasajeros');
   if (g('mensaje')) t += '\n\n' + g('mensaje');
   enviar(f, t);
 });
@@ -1740,9 +2895,10 @@ $('#formConductor').addEventListener('submit', e => {
   e.preventDefault(); const f = e.target; if (!validar(f)) return;
   const g = n => f.elements[n].value.trim();
   const serv = $$('input[name="cServ"]:checked', f).map(c => c.value);
-  let t = MENSAJES.conductor + '\n\n• Nombre: ' + g('nombre') + '\n• Teléfono: ' + g('telefono') + '\n• Comuna: ' + g('comuna') + '\n• Licencia: ' + g('licencia') + '\n• Vehículo: ' + g('vehiculo');
-  if (g('anio')) t += '\n• Año y capacidad: ' + g('anio');
-  if (serv.length) t += '\n• Servicios de interés: ' + serv.join(', ');
+  const L = k => '\n• ' + T(k) + ': ';
+  let t = MENSAJES.conductor + '\n' + L('m_nombre') + g('nombre') + L('m_tel') + g('telefono') + L('m_comuna') + g('comuna') + L('m_lic') + g('licencia') + L('m_veh') + g('vehiculo');
+  if (g('anio')) t += L('m_anio') + g('anio');
+  if (serv.length) t += L('m_serv') + serv.join(', ');
   if (g('mensaje')) t += '\n\n' + g('mensaje');
   enviar(f, t);
 });
@@ -1937,12 +3093,13 @@ const bm = $('#blogModal'), bmBody = $('#bmBody');
 const GXA_HTML = '<aside class="gxa" aria-label="Publicidad de la familia Gestix"><div class="gxa-list"><a class="gxa-card pro" href="https://gestixpro.cl/" target="_blank" rel="noopener" aria-label="Publicidad: GestixPro, Agencia Digital. Visitar web"><span class="gxa-pub">Publicidad</span><span class="gxf-logo pro"><span>Gestix<b>Pro</b></span><small>Agencia Digital</small></span><span class="gxa-tag">Visitar web</span></a><a class="gxa-card home" href="https://www.gestixhome.cl/" target="_blank" rel="noopener" aria-label="Publicidad: GestixHome, Venta de Propiedades. Visitar web"><span class="gxa-pub">Publicidad</span><span class="gxf-logo home"><span>Gestix<b>Home</b></span><small>Venta de Propiedades</small></span><span class="gxa-tag">Visitar web</span></a></div></aside>';
 function esc(t){ const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
 function abrirArticulo(clave, origen){
-  const a = ARTICLES[clave]; if (!a) return;
+  if (!ARTICLES[clave]) return;
+  const a = Object.assign({}, ARTICLES[clave], (ARTICLES_I18N[IDIOMA] || {})[clave]);
   origenFoco = origen || null;
-  bmBody.innerHTML = '<span class="post-cat" style="display:block;color:var(--go2);font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">' + esc(a.cat) + '</span><h2 id="bmTitle">' + esc(a.title) + '</h2><p class="meta">' + esc(a.date) + '</p><figure class="cover"><img src="' + a.cover + '" alt="" width="1200" height="630"></figure>' + a.html +
-    '<div class="art-cta"><p><strong>¿Quieres coordinar un viaje o un servicio con nosotros?</strong> Escríbenos y te respondemos a la brevedad.</p><a class="btn btn-go" target="_blank" rel="noopener" href="' + waUrl(clave === 'software' ? MENSAJES.software : clave === 'conductor' ? MENSAJES.conductor : MENSAJES.general) + '">Escribir por WhatsApp</a></div>' + GXA_HTML;
+  bmBody.innerHTML = '<span class="post-cat" style="display:block;color:var(--go2);font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">' + esc(a.cat) + '</span><h2 id="bmTitle">' + esc(a.title) + '</h2><p class="meta">' + esc(a.date) + '</p><figure class="cover"><img src="/' + a.cover + '" alt="" width="1200" height="630"></figure>' + a.html +
+    '<div class="art-cta"><p><strong>' + T('art_cta_t') + '</strong> ' + T('art_cta_p') + '</p><a class="btn btn-go" target="_blank" rel="noopener" href="' + waUrl(clave === 'software' ? MENSAJES.software : clave === 'conductor' ? MENSAJES.conductor : MENSAJES.general) + '">' + T('art_cta_btn') + '</a></div>' + GXA_HTML;
   $$('a[href^="https://wa.me"]', bmBody).forEach(x => x.addEventListener('click', () => evento('Contact')));
-  window.gxArticuloActual = { url: 'blog/' + a.slug + '.html', titulo: a.title };
+  window.gxArticuloActual = { url: '/blog/' + a.slug + '.html', titulo: a.title };
   abrirModal(bm); bmBody.scrollTop = 0;
   history.replaceState(null, '', '#articulo-' + a.slug);
 }
@@ -1958,6 +3115,35 @@ function revisarHash(){
   else if (/^#articulo-/.test(h)){ const slug = h.slice(10); const k = Object.keys(ARTICLES).find(x => ARTICLES[x].slug === slug); if (k) abrirArticulo(k); }
 }
 revisarHash(); window.addEventListener('hashchange', revisarHash);
+
+/* ================= SELECTOR DE IDIOMA ================= */
+// Cada idioma vive en su propia dirección (/, /en/, /pt/). La elección se guarda y el script del <head> la respeta.
+const pastilla = $('.idiomas__pastilla');
+const botonesIdioma = $$('.idioma');
+function moverPastilla(){
+  const b = $('.idioma[aria-pressed="true"]'); if (!b || !pastilla) return;
+  pastilla.style.width = b.offsetWidth + 'px';
+  pastilla.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+}
+if (pastilla){ pastilla.style.transition = 'none'; moverPastilla(); requestAnimationFrame(() => requestAnimationFrame(() => { pastilla.style.transition = ''; })); }
+window.addEventListener('resize', moverPastilla);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(moverPastilla);
+botonesIdioma.forEach(b => b.addEventListener('click', () => {
+  const lang = b.dataset.lang; if (lang === IDIOMA) return;
+  try { localStorage.setItem('gg-idioma', lang); } catch(e){}
+  botonesIdioma.forEach(x => x.setAttribute('aria-pressed', String(x === b))); moverPastilla();
+  const q = new URLSearchParams(location.search); q.delete('lang');
+  const qs = q.toString();
+  const destino = (lang === 'es' ? '/' : '/' + lang + '/') + (qs ? '?' + qs : '') + location.hash;
+  if (reduce){ location.href = destino; return; }
+  document.body.classList.add('cambiando');
+  setTimeout(() => { location.href = destino; }, 220);
+}));
+// Al volver con el botón Atrás, la página no queda atenuada ni con otro idioma marcado
+window.addEventListener('pageshow', () => {
+  document.body.classList.remove('cambiando');
+  botonesIdioma.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.lang === IDIOMA))); moverPastilla();
+});
 
 /* ================= AÑO ================= */
 $('#year').textContent = new Date().getFullYear();
